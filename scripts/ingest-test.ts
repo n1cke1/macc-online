@@ -58,5 +58,17 @@ const oneWith = refMeasures[0];
 ok(!ingest(oneWith, library).errors.some((e) => e.startsWith('should-ref')), 'default severity never blocks on should-ref (warn only)');
 ok(ingest(oneWith, library, { shouldRefSeverity: 'block' }).errors.some((e) => e.startsWith('should-ref:')), "severity='block' surfaces a unique match as an error");
 
+// 5. see_also cross-links (W4c) ─────────────────────────────────────────────
+console.log('5. see_also (W4c)');
+const schemaErr = (m: Measure) => ingest(m, library).errors.filter((e) => e.startsWith('schema'));
+const withLinks = (links: unknown) => { const m = clone(seedMeasures[0]); (m as unknown as Record<string, unknown>).see_also = links; return m; };
+const good = { site: 'koregen', path: '/briefs/cbam', label: { ru: 'CBAM', en: 'CBAM' } };
+ok(schemaErr(withLinks([good])).length === 0, 'a well-formed link passes the gate');
+ok(schemaErr(withLinks([{ ...good, site: 'lock' }])).length > 0, 'unknown site is rejected (enum)');
+for (const path of ['briefs/cbam', '/briefs/cbam/', '/Briefs', '/briefs?x=1', 'https://koregen-energy.com/briefs', '/briefs//cbam'])
+  ok(schemaErr(withLinks([{ ...good, path }])).length > 0, `bad path '${path}' is rejected`);
+ok(schemaErr(withLinks([{ ...good, label: { ru: 'x' } }])).length > 0, 'label needs ru and en');
+ok(schemaErr(withLinks([{ ...good, extra: 1 }])).length > 0, 'unknown link key is rejected');
+
 console.log(`\n${failures === 0 ? 'PASS' : `FAIL (${failures})`}`);
 process.exit(failures === 0 ? 0 : 1);
