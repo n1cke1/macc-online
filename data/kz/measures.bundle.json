@@ -1,12 +1,12 @@
 {
   "country": "kz",
-  "modelVersion": "kz-1f2c76bc3ae9",
+  "modelVersion": "kz-de09a0f6e3a6",
   "library": {
     "resources": {
       "renewable": {
         "id": "renewable",
         "name": {
-          "ru": "Renewables (wind/solar/nuclear)",
+          "ru": "ВИЭ и АЭС (ветер, солнце, атом)",
           "en": "Renewables (wind/solar/nuclear)"
         },
         "unit": "tCO₂/MWh",
@@ -15,7 +15,7 @@
       "res_kz21_1": {
         "id": "res_kz21_1",
         "name": {
-          "ru": "Biogas revenue",
+          "ru": "Выручка от биогаза",
           "en": "Biogas revenue"
         },
         "unit": "mUSD/yr",
@@ -24,7 +24,7 @@
       "res_kz22_0": {
         "id": "res_kz22_0",
         "name": {
-          "ru": "Equipment O&M",
+          "ru": "Эксплуатация и ТО оборудования",
           "en": "Equipment O&M"
         },
         "unit": "mUSD/yr",
@@ -33,7 +33,7 @@
       "res_kz22_1": {
         "id": "res_kz22_1",
         "name": {
-          "ru": "Fertilizer savings",
+          "ru": "Экономия удобрений",
           "en": "Fertilizer savings"
         },
         "unit": "mUSD/yr",
@@ -42,7 +42,7 @@
       "res_kz23_0": {
         "id": "res_kz23_0",
         "name": {
-          "ru": "Pasture maintenance",
+          "ru": "Содержание пастбищ",
           "en": "Pasture maintenance"
         },
         "unit": "mUSD/yr",
@@ -51,7 +51,7 @@
       "res_kz23_1": {
         "id": "res_kz23_1",
         "name": {
-          "ru": "Feed savings",
+          "ru": "Экономия кормов",
           "en": "Feed savings"
         },
         "unit": "mUSD/yr",
@@ -60,7 +60,7 @@
       "res_kz24_0": {
         "id": "res_kz24_0",
         "name": {
-          "ru": "Tending, irrigation & fire protection",
+          "ru": "Уход, полив и противопожарная защита",
           "en": "Tending, irrigation & fire protection"
         },
         "unit": "mUSD/yr",
@@ -69,7 +69,7 @@
       "res_kz24_1": {
         "id": "res_kz24_1",
         "name": {
-          "ru": "Sequestration monitoring & verification",
+          "ru": "Мониторинг и верификация поглощения",
           "en": "Sequestration monitoring & verification"
         },
         "unit": "mUSD/yr",
@@ -78,7 +78,7 @@
       "res_kz25_0": {
         "id": "res_kz25_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -87,7 +87,7 @@
       "res_kz25_1": {
         "id": "res_kz25_1",
         "name": {
-          "ru": "Electricity revenue",
+          "ru": "Выручка от электроэнергии",
           "en": "Electricity revenue"
         },
         "unit": "mUSD/yr",
@@ -96,7 +96,7 @@
       "res_kz26_0": {
         "id": "res_kz26_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -105,7 +105,7 @@
       "res_kz26_1": {
         "id": "res_kz26_1",
         "name": {
-          "ru": "Biogas savings",
+          "ru": "Экономия за счёт биогаза",
           "en": "Biogas savings"
         },
         "unit": "mUSD/yr",
@@ -143,7 +143,7 @@
       "feed_additive": {
         "id": "feed_additive",
         "name": {
-          "ru": "Feed additive (3-NOP)",
+          "ru": "Кормовая добавка (3-NOP)",
           "en": "Feed additive (3-NOP)"
         },
         "unit": "$/head·yr",
@@ -153,7 +153,7 @@
       "methane": {
         "id": "methane",
         "name": {
-          "ru": "Methane (utilized)",
+          "ru": "Метан (утилизируемый)",
           "en": "Methane (utilized)"
         },
         "unit": "$/thousand m³",
@@ -163,7 +163,7 @@
       "res_kz1_0": {
         "id": "res_kz1_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -172,7 +172,7 @@
       "res_kz1_1": {
         "id": "res_kz1_1",
         "name": {
-          "ru": "Fuel savings",
+          "ru": "Экономия топлива",
           "en": "Fuel savings"
         },
         "unit": "mUSD/yr",
@@ -181,7 +181,7 @@
       "res_kz3_0": {
         "id": "res_kz3_0",
         "name": {
-          "ru": "Renewables O&M",
+          "ru": "Эксплуатация и ТО ВИЭ",
           "en": "Renewables O&M"
         },
         "unit": "mUSD/yr",
@@ -190,7 +190,7 @@
       "res_kz3_1": {
         "id": "res_kz3_1",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -199,7 +199,7 @@
       "res_kz4_0": {
         "id": "res_kz4_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -208,7 +208,7 @@
       "res_kz4_1": {
         "id": "res_kz4_1",
         "name": {
-          "ru": "CHP OPEX reduction",
+          "ru": "Снижение OPEX ТЭЦ",
           "en": "CHP OPEX reduction"
         },
         "unit": "mUSD/yr",
@@ -217,7 +217,7 @@
       "res_kz4_2": {
         "id": "res_kz4_2",
         "name": {
-          "ru": "Gas consumption",
+          "ru": "Потребление газа",
           "en": "Gas consumption"
         },
         "unit": "mUSD/yr",
@@ -226,7 +226,7 @@
       "res_kz4_3": {
         "id": "res_kz4_3",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -235,7 +235,7 @@
       "res_kz5_0": {
         "id": "res_kz5_0",
         "name": {
-          "ru": "Nuclear O&M",
+          "ru": "Эксплуатация и ТО АЭС",
           "en": "Nuclear O&M"
         },
         "unit": "mUSD/yr",
@@ -244,7 +244,7 @@
       "res_kz5_1": {
         "id": "res_kz5_1",
         "name": {
-          "ru": "Nuclear fuel",
+          "ru": "Ядерное топливо",
           "en": "Nuclear fuel"
         },
         "unit": "mUSD/yr",
@@ -253,7 +253,7 @@
       "res_kz5_2": {
         "id": "res_kz5_2",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -262,7 +262,7 @@
       "res_kz6_0": {
         "id": "res_kz6_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -271,7 +271,7 @@
       "res_kz6_1": {
         "id": "res_kz6_1",
         "name": {
-          "ru": "OPEX reduction of boilers & CHP",
+          "ru": "Снижение OPEX котельных и ТЭЦ",
           "en": "OPEX reduction of boilers & CHP"
         },
         "unit": "mUSD/yr",
@@ -280,7 +280,7 @@
       "res_kz6_2": {
         "id": "res_kz6_2",
         "name": {
-          "ru": "Electricity",
+          "ru": "Электроэнергия",
           "en": "Electricity"
         },
         "unit": "mUSD/yr",
@@ -289,7 +289,7 @@
       "res_kz6_3": {
         "id": "res_kz6_3",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -298,7 +298,7 @@
       "res_kz7_0": {
         "id": "res_kz7_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -307,7 +307,7 @@
       "res_kz7_1": {
         "id": "res_kz7_1",
         "name": {
-          "ru": "Electricity",
+          "ru": "Электроэнергия",
           "en": "Electricity"
         },
         "unit": "mUSD/yr",
@@ -316,7 +316,7 @@
       "res_kz7_2": {
         "id": "res_kz7_2",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -325,7 +325,7 @@
       "res_kz8_0": {
         "id": "res_kz8_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -334,7 +334,7 @@
       "res_kz8_1": {
         "id": "res_kz8_1",
         "name": {
-          "ru": "CHP OPEX reduction",
+          "ru": "Снижение OPEX ТЭЦ",
           "en": "CHP OPEX reduction"
         },
         "unit": "mUSD/yr",
@@ -343,7 +343,7 @@
       "res_kz8_2": {
         "id": "res_kz8_2",
         "name": {
-          "ru": "Gas consumption",
+          "ru": "Потребление газа",
           "en": "Gas consumption"
         },
         "unit": "mUSD/yr",
@@ -352,7 +352,7 @@
       "res_kz8_3": {
         "id": "res_kz8_3",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -361,7 +361,7 @@
       "res_kz9_0": {
         "id": "res_kz9_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -370,7 +370,7 @@
       "res_kz9_1": {
         "id": "res_kz9_1",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -379,7 +379,7 @@
       "res_kz10_0": {
         "id": "res_kz10_0",
         "name": {
-          "ru": "Electricity costs",
+          "ru": "Затраты на электроэнергию",
           "en": "Electricity costs"
         },
         "unit": "mUSD/yr",
@@ -388,7 +388,7 @@
       "res_kz10_1": {
         "id": "res_kz10_1",
         "name": {
-          "ru": "Petrol savings",
+          "ru": "Экономия бензина",
           "en": "Petrol savings"
         },
         "unit": "mUSD/yr",
@@ -397,7 +397,7 @@
       "res_kz11_0": {
         "id": "res_kz11_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -406,7 +406,7 @@
       "res_kz11_1": {
         "id": "res_kz11_1",
         "name": {
-          "ru": "Reduced boiler/CHP costs",
+          "ru": "Снижение затрат котельных и ТЭЦ",
           "en": "Reduced boiler/CHP costs"
         },
         "unit": "mUSD/yr",
@@ -415,7 +415,7 @@
       "res_kz11_2": {
         "id": "res_kz11_2",
         "name": {
-          "ru": "Reduced coal consumption",
+          "ru": "Снижение потребления угля",
           "en": "Reduced coal consumption"
         },
         "unit": "mUSD/yr",
@@ -424,7 +424,7 @@
       "res_kz12_0": {
         "id": "res_kz12_0",
         "name": {
-          "ru": "Gas-infrastructure O&M",
+          "ru": "Эксплуатация и ТО газовой инфраструктуры",
           "en": "Gas-infrastructure O&M"
         },
         "unit": "mUSD/yr",
@@ -433,7 +433,7 @@
       "res_kz12_1": {
         "id": "res_kz12_1",
         "name": {
-          "ru": "Gas consumption",
+          "ru": "Потребление газа",
           "en": "Gas consumption"
         },
         "unit": "mUSD/yr",
@@ -442,7 +442,7 @@
       "res_kz12_2": {
         "id": "res_kz12_2",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -451,7 +451,7 @@
       "res_kz13_0": {
         "id": "res_kz13_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -460,7 +460,7 @@
       "res_kz13_1": {
         "id": "res_kz13_1",
         "name": {
-          "ru": "Renewable electricity",
+          "ru": "Электроэнергия ВИЭ",
           "en": "Renewable electricity"
         },
         "unit": "mUSD/yr",
@@ -469,7 +469,7 @@
       "res_kz13_2": {
         "id": "res_kz13_2",
         "name": {
-          "ru": "Coal savings",
+          "ru": "Экономия угля",
           "en": "Coal savings"
         },
         "unit": "mUSD/yr",
@@ -478,7 +478,7 @@
       "res_kz14_0": {
         "id": "res_kz14_0",
         "name": {
-          "ru": "Monitoring & surveys",
+          "ru": "Мониторинг и обследования",
           "en": "Monitoring & surveys"
         },
         "unit": "mUSD/yr",
@@ -487,7 +487,7 @@
       "res_kz14_1": {
         "id": "res_kz14_1",
         "name": {
-          "ru": "Gas revenue",
+          "ru": "Выручка от газа",
           "en": "Gas revenue"
         },
         "unit": "mUSD/yr",
@@ -496,7 +496,7 @@
       "res_kz15_0": {
         "id": "res_kz15_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -505,7 +505,7 @@
       "res_kz15_1": {
         "id": "res_kz15_1",
         "name": {
-          "ru": "Electricity revenue",
+          "ru": "Выручка от электроэнергии",
           "en": "Electricity revenue"
         },
         "unit": "mUSD/yr",
@@ -514,7 +514,7 @@
       "res_kz17_0": {
         "id": "res_kz17_0",
         "name": {
-          "ru": "O&M and monitoring",
+          "ru": "Эксплуатация, ТО и мониторинг",
           "en": "O&M and monitoring"
         },
         "unit": "mUSD/yr",
@@ -523,7 +523,7 @@
       "res_kz17_1": {
         "id": "res_kz17_1",
         "name": {
-          "ru": "Gas savings",
+          "ru": "Экономия газа",
           "en": "Gas savings"
         },
         "unit": "mUSD/yr",
@@ -532,7 +532,7 @@
       "res_kz18_0": {
         "id": "res_kz18_0",
         "name": {
-          "ru": "Additive procurement",
+          "ru": "Закупка добавок",
           "en": "Additive procurement"
         },
         "unit": "mUSD/yr",
@@ -541,7 +541,7 @@
       "res_kz18_1": {
         "id": "res_kz18_1",
         "name": {
-          "ru": "Clinker savings",
+          "ru": "Экономия клинкера",
           "en": "Clinker savings"
         },
         "unit": "mUSD/yr",
@@ -550,7 +550,7 @@
       "res_kz19_0": {
         "id": "res_kz19_0",
         "name": {
-          "ru": "CCS operating costs",
+          "ru": "Операционные затраты CCS",
           "en": "CCS operating costs"
         },
         "unit": "mUSD/yr",
@@ -559,7 +559,7 @@
       "res_kz21_0": {
         "id": "res_kz21_0",
         "name": {
-          "ru": "O&M",
+          "ru": "Эксплуатация и ТО",
           "en": "O&M"
         },
         "unit": "mUSD/yr",
@@ -570,7 +570,7 @@
       "obj_kz6_0": {
         "id": "obj_kz6_0",
         "name": {
-          "ru": "Heat pumps",
+          "ru": "Тепловые насосы",
           "en": "Heat pumps"
         },
         "kind": "structure",
@@ -581,7 +581,7 @@
       "obj_kz6_1": {
         "id": "obj_kz6_1",
         "name": {
-          "ru": "Heat-network upgrade",
+          "ru": "Модернизация тепловых сетей",
           "en": "Heat-network upgrade"
         },
         "kind": "structure",
@@ -590,7 +590,7 @@
       "obj_kz7_0": {
         "id": "obj_kz7_0",
         "name": {
-          "ru": "Electric boilers",
+          "ru": "Электрокотлы",
           "en": "Electric boilers"
         },
         "kind": "structure",
@@ -601,7 +601,7 @@
       "obj_kz9_0": {
         "id": "obj_kz9_0",
         "name": {
-          "ru": "Generators",
+          "ru": "Генераторы",
           "en": "Generators"
         },
         "kind": "structure",
@@ -612,7 +612,7 @@
       "obj_kz10_0": {
         "id": "obj_kz10_0",
         "name": {
-          "ru": "Incremental cost of the EV fleet",
+          "ru": "Удорожание парка электромобилей",
           "en": "Incremental cost of the EV fleet"
         },
         "kind": "structure",
@@ -620,8 +620,8 @@
           {
             "key": "capex_per_vehicle",
             "label": {
-              "ru": "capex_per_vehicle",
-              "en": "capex_per_vehicle"
+              "ru": "Удельный CAPEX на автомобиль",
+              "en": "Unit CAPEX per vehicle"
             },
             "value": 5000,
             "unit": "$/авто"
@@ -631,7 +631,7 @@
       "obj_kz10_1": {
         "id": "obj_kz10_1",
         "name": {
-          "ru": "Charging infrastructure",
+          "ru": "Зарядная инфраструктура",
           "en": "Charging infrastructure"
         },
         "kind": "structure",
@@ -640,7 +640,7 @@
       "obj_kz1_0": {
         "id": "obj_kz1_0",
         "name": {
-          "ru": "Turbine & boiler upgrade",
+          "ru": "Модернизация турбин и котлов",
           "en": "Turbine & boiler upgrade"
         },
         "kind": "structure",
@@ -651,7 +651,7 @@
       "obj_kz1_1": {
         "id": "obj_kz1_1",
         "name": {
-          "ru": "Engineering & commissioning",
+          "ru": "Проектирование и пусконаладка",
           "en": "Engineering & commissioning"
         },
         "kind": "structure",
@@ -660,7 +660,7 @@
       "obj_kz7_1": {
         "id": "obj_kz7_1",
         "name": {
-          "ru": "Grid expansion",
+          "ru": "Расширение электросетей",
           "en": "Grid expansion"
         },
         "kind": "structure",
@@ -669,7 +669,7 @@
       "obj_kz11_0": {
         "id": "obj_kz11_0",
         "name": {
-          "ru": "Facade & roof insulation",
+          "ru": "Утепление фасадов и кровли",
           "en": "Facade & roof insulation"
         },
         "kind": "structure",
@@ -680,7 +680,7 @@
       "obj_kz11_1": {
         "id": "obj_kz11_1",
         "name": {
-          "ru": "Window & door replacement",
+          "ru": "Замена окон и дверей",
           "en": "Window & door replacement"
         },
         "kind": "structure",
@@ -689,7 +689,7 @@
       "obj_kz12_0": {
         "id": "obj_kz12_0",
         "name": {
-          "ru": "Trunk & distribution gas pipelines",
+          "ru": "Магистральные и распределительные газопроводы",
           "en": "Trunk & distribution gas pipelines"
         },
         "kind": "structure",
@@ -697,8 +697,8 @@
           {
             "key": "capex_ud_km",
             "label": {
-              "ru": "capex_ud_km",
-              "en": "capex_ud_km"
+              "ru": "Удельный CAPEX на км газопровода",
+              "en": "Unit CAPEX per km of pipeline"
             },
             "value": 0.5,
             "unit": "mUSD/км"
@@ -708,7 +708,7 @@
       "obj_kz12_1": {
         "id": "obj_kz12_1",
         "name": {
-          "ru": "Consumer connections",
+          "ru": "Подключение потребителей",
           "en": "Consumer connections"
         },
         "kind": "structure",
@@ -716,8 +716,8 @@
           {
             "key": "capex_ud_conn",
             "label": {
-              "ru": "capex_ud_conn",
-              "en": "capex_ud_conn"
+              "ru": "Удельный CAPEX на подключение",
+              "en": "Unit CAPEX per connection"
             },
             "value": 2,
             "unit": "тыс. $/шт"
@@ -727,7 +727,7 @@
       "obj_kz13_0": {
         "id": "obj_kz13_0",
         "name": {
-          "ru": "Electric boilers",
+          "ru": "Электрокотлы",
           "en": "Electric boilers"
         },
         "kind": "structure",
@@ -738,7 +738,7 @@
       "obj_kz13_1": {
         "id": "obj_kz13_1",
         "name": {
-          "ru": "Grid expansion",
+          "ru": "Расширение электросетей",
           "en": "Grid expansion"
         },
         "kind": "structure",
@@ -747,7 +747,7 @@
       "obj_kz13_2": {
         "id": "obj_kz13_2",
         "name": {
-          "ru": "Construction works & heat networks",
+          "ru": "СМР и тепловые сети",
           "en": "Construction works & heat networks"
         },
         "kind": "structure",
@@ -756,7 +756,7 @@
       "obj_kz13_3": {
         "id": "obj_kz13_3",
         "name": {
-          "ru": "Savings: boiler-house closures",
+          "ru": "Экономия: закрытие котельных",
           "en": "Savings: boiler-house closures"
         },
         "kind": "modernization",
@@ -765,7 +765,7 @@
       "obj_kz14_0": {
         "id": "obj_kz14_0",
         "name": {
-          "ru": "Survey & repair",
+          "ru": "Обследование и ремонт",
           "en": "Survey & repair"
         },
         "kind": "structure",
@@ -776,7 +776,7 @@
       "obj_kz14_1": {
         "id": "obj_kz14_1",
         "name": {
-          "ru": "OGI cameras & equipment",
+          "ru": "ОГИ-камеры (OGI) и оборудование",
           "en": "OGI cameras & equipment"
         },
         "kind": "structure",
@@ -787,18 +787,18 @@
       "obj_kz15_0": {
         "id": "obj_kz15_0",
         "name": {
-          "ru": "Gas-turbine plant & compressor equipment",
+          "ru": "ГТЭС и компрессорное оборудование",
           "en": "Gas-turbine plant & compressor equipment"
         },
         "kind": "structure",
         "capex_ud": 500,
-        "capex_ud_unit": "$/тыс.м³/год",
+        "capex_ud_unit": "$/(тыс. м³/год)",
         "indicators": []
       },
       "obj_kz15_1": {
         "id": "obj_kz15_1",
         "name": {
-          "ru": "Feeder infrastructure",
+          "ru": "Подводящая инфраструктура",
           "en": "Feeder infrastructure"
         },
         "kind": "structure",
@@ -807,7 +807,7 @@
       "obj_kz17_0": {
         "id": "obj_kz17_0",
         "name": {
-          "ru": "Gas-pipeline & compressor-station upgrade",
+          "ru": "Модернизация газопроводов и компрессорных станций",
           "en": "Gas-pipeline & compressor-station upgrade"
         },
         "kind": "structure",
@@ -818,7 +818,7 @@
       "obj_kz17_1": {
         "id": "obj_kz17_1",
         "name": {
-          "ru": "Satellite monitoring",
+          "ru": "Спутниковый мониторинг",
           "en": "Satellite monitoring"
         },
         "kind": "structure",
@@ -827,7 +827,7 @@
       "obj_kz18_0": {
         "id": "obj_kz18_0",
         "name": {
-          "ru": "Plant upgrade",
+          "ru": "Модернизация завода",
           "en": "Plant upgrade"
         },
         "kind": "structure",
@@ -838,18 +838,18 @@
       "obj_kz19_0": {
         "id": "obj_kz19_0",
         "name": {
-          "ru": "CO₂ capture units",
+          "ru": "Установки улавливания CO₂",
           "en": "CO₂ capture units"
         },
         "kind": "structure",
         "capex_ud": 300,
-        "capex_ud_unit": "$/т CO₂/год",
+        "capex_ud_unit": "$/(т CO₂/год)",
         "indicators": []
       },
       "obj_kz19_1": {
         "id": "obj_kz19_1",
         "name": {
-          "ru": "Transport & storage",
+          "ru": "Транспортировка и хранение",
           "en": "Transport & storage"
         },
         "kind": "structure",
@@ -858,7 +858,7 @@
       "obj_kz21_0": {
         "id": "obj_kz21_0",
         "name": {
-          "ru": "Biogas plants",
+          "ru": "Биогазовые установки",
           "en": "Biogas plants"
         },
         "kind": "structure",
@@ -869,7 +869,7 @@
       "obj_kz21_1": {
         "id": "obj_kz21_1",
         "name": {
-          "ru": "Lagoon covers & infrastructure",
+          "ru": "Покрытия лагун и инфраструктура",
           "en": "Lagoon covers & infrastructure"
         },
         "kind": "structure",
@@ -878,7 +878,7 @@
       "obj_kz22_0": {
         "id": "obj_kz22_0",
         "name": {
-          "ru": "GPS navigation & sensors",
+          "ru": "GPS-навигация и датчики",
           "en": "GPS navigation & sensors"
         },
         "kind": "structure",
@@ -889,7 +889,7 @@
       "obj_kz22_1": {
         "id": "obj_kz22_1",
         "name": {
-          "ru": "Training & agronomic support",
+          "ru": "Обучение и агрономическое сопровождение",
           "en": "Training & agronomic support"
         },
         "kind": "structure",
@@ -898,7 +898,7 @@
       "obj_kz23_0": {
         "id": "obj_kz23_0",
         "name": {
-          "ru": "Pasture restoration",
+          "ru": "Восстановление пастбищ",
           "en": "Pasture restoration"
         },
         "kind": "structure",
@@ -909,7 +909,7 @@
       "obj_kz23_1": {
         "id": "obj_kz23_1",
         "name": {
-          "ru": "Rotational-grazing infrastructure",
+          "ru": "Инфраструктура загонной пастьбы",
           "en": "Rotational-grazing infrastructure"
         },
         "kind": "structure",
@@ -918,7 +918,7 @@
       "obj_kz24_0": {
         "id": "obj_kz24_0",
         "name": {
-          "ru": "Seedlings, soil prep & planting",
+          "ru": "Саженцы, подготовка почвы и посадка",
           "en": "Seedlings, soil prep & planting"
         },
         "kind": "structure",
@@ -929,7 +929,7 @@
       "obj_kz24_1": {
         "id": "obj_kz24_1",
         "name": {
-          "ru": "Nurseries & logistics",
+          "ru": "Питомники и логистика",
           "en": "Nurseries & logistics"
         },
         "kind": "structure",
@@ -938,7 +938,7 @@
       "obj_kz25_0": {
         "id": "obj_kz25_0",
         "name": {
-          "ru": "Degassing systems",
+          "ru": "Системы дегазации",
           "en": "Degassing systems"
         },
         "kind": "structure",
@@ -949,7 +949,7 @@
       "obj_kz25_1": {
         "id": "obj_kz25_1",
         "name": {
-          "ru": "Reciprocating gas-engine generators",
+          "ru": "Газопоршневые генераторы",
           "en": "Reciprocating gas-engine generators"
         },
         "kind": "structure",
@@ -958,7 +958,7 @@
       "obj_kz26_0": {
         "id": "obj_kz26_0",
         "name": {
-          "ru": "Wastewater-treatment-plant upgrade",
+          "ru": "Модернизация очистных сооружений",
           "en": "Wastewater-treatment-plant upgrade"
         },
         "kind": "structure",
@@ -1009,8 +1009,8 @@
           {
             "key": "eff",
             "label": {
-              "ru": "eff",
-              "en": "eff"
+              "ru": "КПД",
+              "en": "Efficiency"
             },
             "value": 0.5,
             "unit": "fraction"
@@ -1020,7 +1020,7 @@
       "tech_gas_pipeline": {
         "id": "tech_gas_pipeline",
         "name": {
-          "ru": "Gas pipelines & connection",
+          "ru": "Газопроводы и подключение",
           "en": "Gas pipelines & connection"
         },
         "kind": "infrastructure",
@@ -1040,7 +1040,7 @@
       "tech_feed_dosing": {
         "id": "tech_feed_dosing",
         "name": {
-          "ru": "Dosing equipment",
+          "ru": "Дозирующее оборудование",
           "en": "Dosing equipment"
         },
         "kind": "structure",
@@ -1060,7 +1060,7 @@
       "tech_feed_training": {
         "id": "tech_feed_training",
         "name": {
-          "ru": "Training & rollout",
+          "ru": "Обучение и внедрение",
           "en": "Training & rollout"
         },
         "kind": "practice",
@@ -1080,7 +1080,7 @@
       "tech_feed_additive": {
         "id": "tech_feed_additive",
         "name": {
-          "ru": "Feed additives (3-NOP)",
+          "ru": "Кормовые добавки (3-NOP)",
           "en": "Feed additives (3-NOP)"
         },
         "kind": "practice",
@@ -1101,7 +1101,7 @@
       "tech_mine_degas": {
         "id": "tech_mine_degas",
         "name": {
-          "ru": "Degassing & utilization systems",
+          "ru": "Системы дегазации и утилизации",
           "en": "Degassing & utilization systems"
         },
         "kind": "infrastructure",
@@ -1119,7 +1119,7 @@
       "obj_kz3_0": {
         "id": "obj_kz3_0",
         "name": {
-          "ru": "Renewables",
+          "ru": "ВИЭ",
           "en": "Renewables"
         },
         "kind": "structure",
@@ -1127,8 +1127,8 @@
           {
             "key": "capex_ud_solar",
             "label": {
-              "ru": "capex_ud_solar",
-              "en": "capex_ud_solar"
+              "ru": "Удельный CAPEX СЭС",
+              "en": "Unit CAPEX, solar"
             },
             "value": 500,
             "unit": "$/кВт"
@@ -1136,8 +1136,8 @@
           {
             "key": "capex_ud_wind",
             "label": {
-              "ru": "capex_ud_wind",
-              "en": "capex_ud_wind"
+              "ru": "Удельный CAPEX ВЭС",
+              "en": "Unit CAPEX, wind"
             },
             "value": 900,
             "unit": "$/кВт"
@@ -1147,7 +1147,7 @@
       "obj_kz3_1": {
         "id": "obj_kz3_1",
         "name": {
-          "ru": "Grid & connection",
+          "ru": "Сети и присоединение",
           "en": "Grid & connection"
         },
         "kind": "structure",
@@ -1156,7 +1156,7 @@
       "obj_kz4_0": {
         "id": "obj_kz4_0",
         "name": {
-          "ru": "Renewables (solar + wind)",
+          "ru": "ВИЭ (солнце и ветер)",
           "en": "Renewables (solar + wind)"
         },
         "kind": "structure",
@@ -1164,8 +1164,8 @@
           {
             "key": "capex_ud_solar",
             "label": {
-              "ru": "capex_ud_solar",
-              "en": "capex_ud_solar"
+              "ru": "Удельный CAPEX СЭС",
+              "en": "Unit CAPEX, solar"
             },
             "value": 500,
             "unit": "$/кВт"
@@ -1173,8 +1173,8 @@
           {
             "key": "capex_ud_wind",
             "label": {
-              "ru": "capex_ud_wind",
-              "en": "capex_ud_wind"
+              "ru": "Удельный CAPEX ВЭС",
+              "en": "Unit CAPEX, wind"
             },
             "value": 900,
             "unit": "$/кВт"
@@ -1184,7 +1184,7 @@
       "obj_kz4_1": {
         "id": "obj_kz4_1",
         "name": {
-          "ru": "Gas-turbine peaker",
+          "ru": "Пиковая ГТУ",
           "en": "Gas-turbine peaker"
         },
         "kind": "structure",
@@ -1195,7 +1195,7 @@
       "obj_kz4_2": {
         "id": "obj_kz4_2",
         "name": {
-          "ru": "Avoided CHP upgrade",
+          "ru": "Отказ от модернизации ТЭЦ",
           "en": "Avoided CHP upgrade"
         },
         "kind": "modernization",
@@ -1206,7 +1206,7 @@
       "obj_kz4_3": {
         "id": "obj_kz4_3",
         "name": {
-          "ru": "Boiler house",
+          "ru": "Котельная",
           "en": "Boiler house"
         },
         "kind": "structure",
@@ -1217,7 +1217,7 @@
       "obj_kz5_0": {
         "id": "obj_kz5_0",
         "name": {
-          "ru": "Nuclear plant construction",
+          "ru": "Строительство АЭС",
           "en": "Nuclear plant construction"
         },
         "kind": "structure",
@@ -1228,7 +1228,7 @@
       "obj_kz8_0": {
         "id": "obj_kz8_0",
         "name": {
-          "ru": "Renewables (solar + wind)",
+          "ru": "ВИЭ (солнце и ветер)",
           "en": "Renewables (solar + wind)"
         },
         "kind": "structure",
@@ -1236,8 +1236,8 @@
           {
             "key": "capex_ud_solar",
             "label": {
-              "ru": "capex_ud_solar",
-              "en": "capex_ud_solar"
+              "ru": "Удельный CAPEX СЭС",
+              "en": "Unit CAPEX, solar"
             },
             "value": 500,
             "unit": "$/кВт"
@@ -1245,8 +1245,8 @@
           {
             "key": "capex_ud_wind",
             "label": {
-              "ru": "capex_ud_wind",
-              "en": "capex_ud_wind"
+              "ru": "Удельный CAPEX ВЭС",
+              "en": "Unit CAPEX, wind"
             },
             "value": 900,
             "unit": "$/кВт"
@@ -1256,7 +1256,7 @@
       "obj_kz8_1": {
         "id": "obj_kz8_1",
         "name": {
-          "ru": "Grid expansion (for peakers)",
+          "ru": "Расширение электросетей (под пиковые ГТУ)",
           "en": "Grid expansion (for peakers)"
         },
         "kind": "structure",
@@ -1265,7 +1265,7 @@
       "obj_kz8_2": {
         "id": "obj_kz8_2",
         "name": {
-          "ru": "Avoided CHP construction",
+          "ru": "Отказ от строительства ТЭЦ",
           "en": "Avoided CHP construction"
         },
         "kind": "modernization",
@@ -1276,7 +1276,7 @@
       "obj_kz8_3": {
         "id": "obj_kz8_3",
         "name": {
-          "ru": "Gas-turbine peaker",
+          "ru": "Пиковая ГТУ",
           "en": "Gas-turbine peaker"
         },
         "kind": "structure",
@@ -1287,7 +1287,7 @@
       "obj_kz8_4": {
         "id": "obj_kz8_4",
         "name": {
-          "ru": "Boiler house",
+          "ru": "Котельная",
           "en": "Boiler house"
         },
         "kind": "structure",
@@ -1314,7 +1314,7 @@
       "prod_mwh": {
         "id": "prod_mwh",
         "name": {
-          "ru": "Electricity",
+          "ru": "Электроэнергия",
           "en": "Electricity"
         },
         "unit": "MWh",
@@ -1328,7 +1328,7 @@
       "prod_heat": {
         "id": "prod_heat",
         "name": {
-          "ru": "District heat",
+          "ru": "Тепловая энергия (централизованное теплоснабжение)",
           "en": "District heat"
         },
         "unit": "тыс. Гкал",
@@ -2437,7 +2437,7 @@
         "owner_kind": "object",
         "owner_ref": "obj_kz15_0",
         "value": 500,
-        "unit": "$/тыс.м³/год",
+        "unit": "$/(тыс. м³/год)",
         "provenance": {
           "citation": "Малые ГТУ — уд. CAPEX ГТЭС/компрессии (in_15_3)",
           "confidence": "medium",
@@ -2479,7 +2479,7 @@
         "owner_kind": "object",
         "owner_ref": "obj_kz19_0",
         "value": 300,
-        "unit": "$/т CO₂/год",
+        "unit": "$/(т CO₂/год)",
         "provenance": {
           "citation": "MACC!E56 capexCcus — TRL 6-7, первые проекты",
           "confidence": "low",
@@ -2647,28 +2647,28 @@
         {
           "id": "2.cement",
           "label": {
-            "ru": "Cement production",
+            "ru": "Производство цемента",
             "en": "Cement production"
           }
         },
         {
           "id": "2.metallurgy",
           "label": {
-            "ru": "Metallurgy",
+            "ru": "Металлургия",
             "en": "Metallurgy"
           }
         },
         {
           "id": "2.eor",
           "label": {
-            "ru": "Enhanced oil recovery (CCUS)",
+            "ru": "Повышение нефтеотдачи (CCUS)",
             "en": "Enhanced oil recovery (CCUS)"
           }
         },
         {
           "id": "2.ammonia",
           "label": {
-            "ru": "Green ammonia",
+            "ru": "Зелёный аммиак",
             "en": "Green ammonia"
           }
         }
@@ -2677,28 +2677,28 @@
         {
           "id": "3.enteric",
           "label": {
-            "ru": "Cattle enteric fermentation",
+            "ru": "Кишечная ферментация КРС",
             "en": "Cattle enteric fermentation"
           }
         },
         {
           "id": "3.orchards",
           "label": {
-            "ru": "Orchard cultivation",
+            "ru": "Садоводство",
             "en": "Orchard cultivation"
           }
         },
         {
           "id": "3.manure",
           "label": {
-            "ru": "Manure management",
+            "ru": "Управление навозом",
             "en": "Manure management"
           }
         },
         {
           "id": "3.soils",
           "label": {
-            "ru": "Agricultural soils & grassland",
+            "ru": "Сельскохозяйственные почвы и пастбища",
             "en": "Agricultural soils & grassland"
           }
         }
@@ -2707,7 +2707,7 @@
         {
           "id": "4.forestry",
           "label": {
-            "ru": "Afforestation & reforestation (LULUCF)",
+            "ru": "Облесение и лесовосстановление (ЗИЗЛХ)",
             "en": "Afforestation & reforestation (LULUCF)"
           }
         }
@@ -2716,14 +2716,14 @@
         {
           "id": "5.solid_waste",
           "label": {
-            "ru": "Solid waste (landfill gas)",
+            "ru": "Твёрдые отходы (свалочный газ)",
             "en": "Solid waste (landfill gas)"
           }
         },
         {
           "id": "5.wastewater",
           "label": {
-            "ru": "Wastewater treatment",
+            "ru": "Очистка сточных вод",
             "en": "Wastewater treatment"
           }
         }
@@ -2732,35 +2732,35 @@
         {
           "id": "1.A.1.coal_power",
           "label": {
-            "ru": "Coal power generation",
+            "ru": "Угольная генерация",
             "en": "Coal power generation"
           }
         },
         {
           "id": "1.A.1.gas_power",
           "label": {
-            "ru": "Gas power generation",
+            "ru": "Газовая генерация",
             "en": "Gas power generation"
           }
         },
         {
           "id": "1.A.1.res_power",
           "label": {
-            "ru": "Renewable power generation (solar + wind)",
+            "ru": "Генерация ВИЭ (солнце и ветер)",
             "en": "Renewable power generation (solar + wind)"
           }
         },
         {
           "id": "1.A.1.nuclear_power",
           "label": {
-            "ru": "Nuclear power generation",
+            "ru": "Атомная генерация",
             "en": "Nuclear power generation"
           }
         },
         {
           "id": "1.A.1.coal_heat",
           "label": {
-            "ru": "Coal-based district heat (CHP + heat-only boilers)",
+            "ru": "Централизованное теплоснабжение на угле (ТЭЦ и котельные)",
             "en": "Coal-based district heat (CHP + heat-only boilers)"
           }
         }
@@ -2769,14 +2769,14 @@
         {
           "id": "1.B.coal_methane",
           "label": {
-            "ru": "Coal-mine methane (coalbed)",
+            "ru": "Шахтный метан (угольные пласты)",
             "en": "Coal-mine methane (coalbed)"
           }
         },
         {
           "id": "1.B.og_methane",
           "label": {
-            "ru": "Oil & gas fugitive methane (venting, flaring, leaks)",
+            "ru": "Неорганизованные выбросы метана в нефтегазе (стравливание, сжигание на факелах, утечки)",
             "en": "Oil & gas fugitive methane (venting, flaring, leaks)"
           }
         }
@@ -2803,7 +2803,7 @@
         {
           "id": "1.A.4.residential",
           "label": {
-            "ru": "Residential & municipal heat",
+            "ru": "Теплоснабжение жилого и коммунального сектора",
             "en": "Residential & municipal heat"
           }
         }
@@ -3451,6 +3451,265 @@
       "fraction": {
         "dim": {},
         "scale": 1
+      },
+      "шт": {
+        "dim": {
+          "count": 1
+        },
+        "scale": 1
+      },
+      "тыс. шт": {
+        "dim": {
+          "count": 1
+        },
+        "scale": 1000
+      },
+      "эт": {
+        "dim": {
+          "count": 1
+        },
+        "scale": 1
+      },
+      "км": {
+        "dim": {
+          "length": 1
+        },
+        "scale": 1
+      },
+      "м": {
+        "dim": {
+          "length": 1
+        },
+        "scale": 0.001
+      },
+      "км/год": {
+        "dim": {
+          "length": 1,
+          "time": -1
+        },
+        "scale": 0.00011415525114155251
+      },
+      "ткм": {
+        "dim": {
+          "mass": 1,
+          "length": 1
+        },
+        "scale": 1
+      },
+      "млрд ткм": {
+        "dim": {
+          "mass": 1,
+          "length": 1
+        },
+        "scale": 1000000000
+      },
+      "млрд м³/год": {
+        "dim": {
+          "volume": 1,
+          "time": -1
+        },
+        "scale": 114155.25114155251
+      },
+      "л/100км": {
+        "dim": {
+          "volume": 1,
+          "length": -1
+        },
+        "scale": 0.00001
+      },
+      "кгCO₂/л": {
+        "dim": {
+          "mass_co2": 1,
+          "volume": -1
+        },
+        "scale": 1
+      },
+      "тыс. т CO₂/год": {
+        "dim": {
+          "mass_co2": 1,
+          "time": -1
+        },
+        "scale": 0.1141552511415525
+      },
+      "tC/t": {
+        "dim": {
+          "mass_co2": 1,
+          "mass": -1
+        },
+        "scale": 3.6666666666666665
+      },
+      "МВт(э)": {
+        "dim": {
+          "energy": 1,
+          "time": -1
+        },
+        "scale": 1
+      },
+      "$/кВт": {
+        "dim": {
+          "currency": 1,
+          "energy": -1,
+          "time": 1
+        },
+        "scale": 1000
+      },
+      "$/кВт(т)": {
+        "dim": {
+          "currency": 1,
+          "energy": -1,
+          "time": 1
+        },
+        "scale": 1000
+      },
+      "$/кВт(э)": {
+        "dim": {
+          "currency": 1,
+          "energy": -1,
+          "time": 1
+        },
+        "scale": 1000
+      },
+      "$/кВт/год": {
+        "dim": {
+          "currency": 1,
+          "energy": -1
+        },
+        "scale": 0.1141552511415525
+      },
+      "$/авто": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1
+      },
+      "$/га": {
+        "dim": {
+          "currency": 1,
+          "area": -1
+        },
+        "scale": 1
+      },
+      "$/м²": {
+        "dim": {
+          "currency": 1,
+          "area": -1
+        },
+        "scale": 10000
+      },
+      "$/тыс. м³": {
+        "dim": {
+          "currency": 1,
+          "volume": -1
+        },
+        "scale": 0.001
+      },
+      "$/(тыс. м³/год)": {
+        "dim": {
+          "currency": 1,
+          "volume": -1,
+          "time": 1
+        },
+        "scale": 8.76
+      },
+      "$/(т CO₂/год)": {
+        "dim": {
+          "currency": 1,
+          "mass_co2": -1,
+          "time": 1
+        },
+        "scale": 8760
+      },
+      "mUSD/км": {
+        "dim": {
+          "currency": 1,
+          "length": -1
+        },
+        "scale": 1000000
+      },
+      "тыс. $/шт": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1000
+      },
+      "тыс. $/объект": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1000
+      },
+      "mUSD/завод": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1000000
+      },
+      "mUSD/установку": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1000000
+      },
+      "mUSD/полигон": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1000000
+      },
+      "mUSD/шт": {
+        "dim": {
+          "currency": 1,
+          "count": -1
+        },
+        "scale": 1000000
+      },
+      "COP": {
+        "dim": {},
+        "scale": 1
+      },
+      "коэф.": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX котла": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX ГТЭС": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX улавливания": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX установки": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX восстановления": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX дегазации": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от основного CAPEX": {
+        "dim": {},
+        "scale": 1
+      },
+      "доля от CAPEX/год": {
+        "dim": {
+          "time": -1
+        },
+        "scale": 0.00011415525114155251
       }
     },
     "bridges": {
@@ -4842,7 +5101,7 @@
           }
         },
         "escalation": {
-          "unit": "",
+          "unit": "коэф.",
           "value": 1.3,
           "provenance": {
             "citation": "Эскалация CAPEX (Расчёты!C182)",
@@ -10749,8 +11008,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "4eea01fde8106968a942bba659abb0dffbb63292",
+    "maccOnlineSha": "de7137e2697fc9bf51ed685d7f6b064807e13ba3",
     "dataRepo": "koregen-macc",
-    "dataSha": "dea1f962f13941d34a6ea553e7f9a6d4fc0ba501"
+    "dataSha": "90feaa06c86c96bddfb294acbedb5d15abe58f78"
   }
 }

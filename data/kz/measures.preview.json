@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-1f2c76bc3ae9",
+  "modelVersion": "kz-de09a0f6e3a6",
   "status": "draft preview — NOT part of the published curve and not anchored by its modelVersion; library = measures.bundle.json",
   "measures": [
     {
@@ -967,7 +967,7 @@
       "capexItems": [
         {
           "label": {
-            "ru": "Degassing & utilization systems",
+            "ru": "Системы дегазации и утилизации",
             "en": "Degassing & utilization systems"
           },
           "value": 300,
@@ -977,7 +977,7 @@
       "opexItems": [
         {
           "label": {
-            "ru": "Degassing & utilization systems",
+            "ru": "Системы дегазации и утилизации",
             "en": "Degassing & utilization systems"
           },
           "value": 12,
@@ -985,7 +985,7 @@
         },
         {
           "label": {
-            "ru": "Methane (utilized)",
+            "ru": "Метан (утилизируемый)",
             "en": "Methane (utilized)"
           },
           "value": -1.4687693259121835,
@@ -995,7 +995,7 @@
       "physicalItems": [
         {
           "label": {
-            "ru": "Degassing & utilization systems",
+            "ru": "Системы дегазации и утилизации",
             "en": "Degassing & utilization systems"
           },
           "value": 9.791795506081222,
@@ -1004,7 +1004,7 @@
         },
         {
           "label": {
-            "ru": "Methane (utilized)",
+            "ru": "Метан (утилизируемый)",
             "en": "Methane (utilized)"
           },
           "value": 9791.795506081222,
@@ -1094,7 +1094,7 @@
         },
         {
           "label": {
-            "ru": "Gas pipelines & connection",
+            "ru": "Газопроводы и подключение",
             "en": "Gas pipelines & connection"
           },
           "value": 3000,
@@ -1139,7 +1139,7 @@
         },
         {
           "label": {
-            "ru": "Gas pipelines & connection",
+            "ru": "Газопроводы и подключение",
             "en": "Gas pipelines & connection"
           },
           "value": 5000,
@@ -1420,8 +1420,8 @@
   "heldBack": [],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "4eea01fde8106968a942bba659abb0dffbb63292",
+    "maccOnlineSha": "de7137e2697fc9bf51ed685d7f6b064807e13ba3",
     "dataRepo": "koregen-macc",
-    "dataSha": "dea1f962f13941d34a6ea553e7f9a6d4fc0ba501"
+    "dataSha": "90feaa06c86c96bddfb294acbedb5d15abe58f78"
   }
 }

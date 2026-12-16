@@ -1,13 +1,13 @@
 {
-  "modelVersion": "kz-1f2c76bc3ae9",
+  "modelVersion": "kz-de09a0f6e3a6",
   "country": "kz",
-  "sourceFile": "git:koregen-macc@dea1f962f13941d34a6ea553e7f9a6d4fc0ba501",
+  "sourceFile": "git:koregen-macc@90feaa06c86c96bddfb294acbedb5d15abe58f78",
   "sourceDate": "2026-12-16",
   "horizonYear": 2035,
   "baselineYear": 2022,
   "baselineSource": "UNFCCC BTR1",
-  "inputsSha256": "6b1289ea12f6a3474cc3941a572813b3921b3ecd5d543db70ddf617752ae107a",
-  "curveSha256": "a49f3266b313eae6a63968b0197e6252dae48fbeefa37e471119bade13ec326d",
+  "inputsSha256": "240c2bad777cba9dde5a2935db35ef89308094c5297b6b95210e077cb6c7ef1f",
+  "curveSha256": "109c2c6809e6918eddc32de375daf765e6b34be8a67911c76161e453353b1a6d",
   "publishedMeasures": [
     "kz-1",
     "kz-3",
@@ -47,11 +47,11 @@
     "excelVersion": "xlsx-106bb570869a",
     "role": "provenance of the seeded measures; not in the build path; pinned by measure-golden via model.excel.json"
   },
-  "display": "Model kz-1f2c76bc3ae9 · abatement in 2035 vs 2022 BTR1 · baked 2026-12-16",
+  "display": "Model kz-de09a0f6e3a6 · abatement in 2035 vs 2022 BTR1 · baked 2026-12-16",
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "4eea01fde8106968a942bba659abb0dffbb63292",
+    "maccOnlineSha": "de7137e2697fc9bf51ed685d7f6b064807e13ba3",
     "dataRepo": "koregen-macc",
-    "dataSha": "dea1f962f13941d34a6ea553e7f9a6d4fc0ba501"
+    "dataSha": "90feaa06c86c96bddfb294acbedb5d15abe58f78"
   }
 }
