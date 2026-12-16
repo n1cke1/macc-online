@@ -1,8 +1,8 @@
 {
   "modelVersion": "kz-aae613dc7e8f",
   "country": "kz",
-  "sourceFile": "supabase:measures+graph",
-  "sourceDate": "2026-09-04",
+  "sourceFile": "git:koregen-macc@9a3a4ee8019bb94b3c03c4d6f34d107b059f2140",
+  "sourceDate": "2026-12-16",
   "horizonYear": 2035,
   "baselineYear": 2022,
   "baselineSource": "UNFCCC BTR1",
@@ -47,5 +47,11 @@
     "excelVersion": "xlsx-106bb570869a",
     "role": "provenance of the seeded measures; not in the build path; pinned by measure-golden via model.excel.json"
   },
-  "display": "Model kz-aae613dc7e8f · abatement in 2035 vs 2022 BTR1 · baked 2026-09-04"
+  "display": "Model kz-aae613dc7e8f · abatement in 2035 vs 2022 BTR1 · baked 2026-12-16",
+  "_provenance": {
+    "producer": "macc-online scripts/bake.ts",
+    "maccOnlineSha": "17b5cb236030eed4cc588d01a555d6c8bfa0d979",
+    "dataRepo": "koregen-macc",
+    "dataSha": "9a3a4ee8019bb94b3c03c4d6f34d107b059f2140"
+  }
 }

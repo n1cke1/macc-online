@@ -26,7 +26,8 @@
           "unit": "ГДж/тыс. м³",
           "value": 33.6548572,
           "provenance": {
-            "url": "https://example.org/TODO-gas-lhv",
+            "url": null,
+            "citation_status": "todo",
             "citation": "Низшая теплотворность природного газа (LHV) — TODO: подставить ГОСТ 31369/справочник",
             "confidence": "low",
             "source_type": "placeholder",
@@ -47,7 +48,8 @@
           "unit": "ГДж/т",
           "value": 20,
           "provenance": {
-            "url": "https://example.org/TODO-coal-lhv",
+            "url": null,
+            "citation_status": "todo",
             "citation": "Низшая теплотворность угля (LHV) — TODO: подставить справочник по марке",
             "confidence": "low",
             "source_type": "placeholder",
@@ -58,7 +60,8 @@
           "unit": "доля",
           "value": 0.5,
           "provenance": {
-            "url": "https://example.org/TODO-gas-efficiency",
+            "url": null,
+            "citation_status": "todo",
             "citation": "КПД газового блока (нетто) — TODO: подставить стандарт/ГОСТ",
             "confidence": "low",
             "source_type": "placeholder",
@@ -69,7 +72,8 @@
           "unit": "доля",
           "value": 0.48,
           "provenance": {
-            "url": "https://example.org/TODO-coal-efficiency",
+            "url": null,
+            "citation_status": "todo",
             "citation": "КПД угольного блока (нетто) — TODO: подставить стандарт",
             "confidence": "low",
             "source_type": "placeholder",
@@ -1658,5 +1662,11 @@
     }
   ],
   "uncomputable": [],
-  "heldBack": []
+  "heldBack": [],
+  "_provenance": {
+    "producer": "macc-online scripts/bake.ts",
+    "maccOnlineSha": "17b5cb236030eed4cc588d01a555d6c8bfa0d979",
+    "dataRepo": "koregen-macc",
+    "dataSha": "9a3a4ee8019bb94b3c03c4d6f34d107b059f2140"
+  }
 }

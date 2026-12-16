@@ -3,8 +3,8 @@
   "country": "kz",
   "modelVersion": "kz-aae613dc7e8f",
   "meta": {
-    "sourceFile": "supabase:measures+graph",
-    "sourceDate": "2026-09-04",
+    "sourceFile": "git:koregen-macc@9a3a4ee8019bb94b3c03c4d6f34d107b059f2140",
+    "sourceDate": "2026-12-16",
     "discountRate": 0.12,
     "totalEmissionsMt": 353,
     "totalEmissionsExclLulucfMt": 348.8,
@@ -3665,5 +3665,11 @@
     "discCo2Kt": 1562159.312538034,
     "weightedAvgMac": 88.37890772657262,
     "noRegretsAbatementKt": 12609.6
+  },
+  "_provenance": {
+    "producer": "macc-online scripts/bake.ts",
+    "maccOnlineSha": "17b5cb236030eed4cc588d01a555d6c8bfa0d979",
+    "dataRepo": "koregen-macc",
+    "dataSha": "9a3a4ee8019bb94b3c03c4d6f34d107b059f2140"
   }
 }
