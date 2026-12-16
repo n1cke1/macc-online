@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-598726b545d8",
+  "modelVersion": "kz-b715f45aec2d",
   "status": "draft preview — NOT part of the published curve and not anchored by its modelVersion; library = measures.bundle.json",
   "measures": [
     {
@@ -1420,8 +1420,8 @@
   "heldBack": [],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "260c396821ca8395799615bd66bced60fb702408",
+    "maccOnlineSha": "4a1d77ba5633a99263b8cb92495777a0cea47bf6",
     "dataRepo": "koregen-macc",
-    "dataSha": "1d8fff7772e38a13a0865bcdead1b9e304b641c3"
+    "dataSha": "62e643060b749b2e5b7b82b2439961d396fc247b"
   }
 }

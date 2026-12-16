@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-598726b545d8",
+  "modelVersion": "kz-b715f45aec2d",
   "library": {
     "resources": {
       "renewable": {
@@ -3640,7 +3640,7 @@
           "status_date": "2026-12-12",
           "source": {
             "repo": "koregen",
-            "ref": "w4b-discount",
+            "ref": "main",
             "commit": "ef57be83d0254cf5b1d4a85c11a4bbe64fd28bcc",
             "path": "site/lib/grid_ef.json",
             "json_path": "countries[cc=kz].koregen_avg",
@@ -3658,7 +3658,7 @@
           "status_date": "2026-12-16",
           "source": {
             "repo": "koregen",
-            "ref": "w4b-discount",
+            "ref": "main",
             "commit": "24886d5572bf99161854f0249323a7ce36bae08c",
             "path": "site/lib/discount_rate.json",
             "json_path": "countries[cc=kz].discount_rate",
@@ -10709,8 +10709,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "260c396821ca8395799615bd66bced60fb702408",
+    "maccOnlineSha": "4a1d77ba5633a99263b8cb92495777a0cea47bf6",
     "dataRepo": "koregen-macc",
-    "dataSha": "1d8fff7772e38a13a0865bcdead1b9e304b641c3"
+    "dataSha": "62e643060b749b2e5b7b82b2439961d396fc247b"
   }
 }
