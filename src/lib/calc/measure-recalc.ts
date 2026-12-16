@@ -1,6 +1,6 @@
 // Canonical curve recompute — measure-notation path (replaces the Excel HyperFormula
 // engine in the live recompute). Reads the build-time bundle (`measures.bundle.json`,
-// baked from Supabase incl. drafts), applies the live levers + per-scenario overrides
+// the published measures only; drafts sit in measures.preview.json), applies the live levers + per-scenario overrides
 // to a copy of the library/measures, and runs the SAME pure-TS calc core (`compute`)
 // the bake/MCP/editor use. So a slider move recomputes from Supabase data with no Excel
 // engine and no backend at runtime — and an MCP measure edit (which the bundle captured

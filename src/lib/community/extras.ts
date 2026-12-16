@@ -20,9 +20,10 @@ import type { Library, Measure } from '@/lib/measure/schema';
  *  Only the non-canonical ones are plotted (see computeExtras). */
 export interface CommunityData { measures: Measure[]; library: Library }
 
-/** The baked canonical curve owns every measure in the build-time bundle (kz-1…kz-27, incl
- *  drafts); only measures NOT yet baked are "extras" — i.e. ones published/edited after the
- *  last build, surfaced live until the next rebuild bakes them in. Avoids double-plotting. */
+/** The baked canonical curve owns every published measure in the build-time bundle; only
+ *  measures NOT yet baked are "extras" — i.e. ones published after the last build, surfaced
+ *  live until the next rebuild bakes them in. Avoids double-plotting. Drafts are never baked
+ *  into the public bundle (they live in measures.preview.json, which no page imports). */
 const FILE_IDS = canonicalMeasureIds;
 
 /** Synthetic numeric MaccPoint id for an extra (the file model is keyed by number). */
@@ -88,6 +89,9 @@ export function computeExtras(data: CommunityData, levers: Levers): MaccPoint[] 
   const out: MaccPoint[] = [];
   for (const m of data.measures) {
     if (FILE_IDS.has(m.id)) continue; // canonical ids are already plotted from the file curve
+    // Same rule as the bake: only a document whose own scope is `published` reaches the curve
+    // (the DB column and data.scope have drifted before — kz-27).
+    if (m.scope !== 'published') continue;
     const c = computedById.get(m.id);
     if (!c) continue;
     // Gate C: only `готово` measures (eligibleForModel) belong on the trusted curve — a

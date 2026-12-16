@@ -1,0 +1,1661 @@
+{
+  "country": "kz",
+  "modelVersion": "kz-sup-bdce1873f33a",
+  "status": "draft preview — NOT part of the published curve and not anchored by its modelVersion; library = measures.bundle.json",
+  "measures": [
+    {
+      "id": "kz-2",
+      "name": {
+        "en": "Conversion of coal CHP and boilers to natural gas",
+        "ru": "Перевод угольных ТЭЦ и котельных на природный газ"
+      },
+      "scope": "draft",
+      "horizon_year": 2035,
+      "inputs": {
+        "kium": {
+          "unit": "доля",
+          "value": 0.5,
+          "provenance": {
+            "citation": "КИУМ",
+            "confidence": "high",
+            "source_type": "standard",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "q_gas": {
+          "unit": "ГДж/тыс. м³",
+          "value": 33.6548572,
+          "provenance": {
+            "url": "https://example.org/TODO-gas-lhv",
+            "citation": "Низшая теплотворность природного газа (LHV) — TODO: подставить ГОСТ 31369/справочник",
+            "confidence": "low",
+            "source_type": "placeholder",
+            "geo_applicability": "global"
+          }
+        },
+        "cap_mw": {
+          "unit": "МВт",
+          "value": 5000,
+          "provenance": {
+            "citation": "Замещаемая мощность",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "q_coal": {
+          "unit": "ГДж/т",
+          "value": 20,
+          "provenance": {
+            "url": "https://example.org/TODO-coal-lhv",
+            "citation": "Низшая теплотворность угля (LHV) — TODO: подставить справочник по марке",
+            "confidence": "low",
+            "source_type": "placeholder",
+            "geo_applicability": "global"
+          }
+        },
+        "eff_gas": {
+          "unit": "доля",
+          "value": 0.5,
+          "provenance": {
+            "url": "https://example.org/TODO-gas-efficiency",
+            "citation": "КПД газового блока (нетто) — TODO: подставить стандарт/ГОСТ",
+            "confidence": "low",
+            "source_type": "placeholder",
+            "geo_applicability": "global"
+          }
+        },
+        "eff_coal": {
+          "unit": "доля",
+          "value": 0.48,
+          "provenance": {
+            "url": "https://example.org/TODO-coal-efficiency",
+            "citation": "КПД угольного блока (нетто) — TODO: подставить стандарт",
+            "confidence": "low",
+            "source_type": "placeholder",
+            "geo_applicability": "global"
+          }
+        },
+        "capex_denominator": {
+          "unit": "кВт",
+          "value": 5000000,
+          "provenance": {
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        }
+      },
+      "sectors": [
+        {
+          "sector_ref": "1.A.1",
+          "subsector_ref": "1.A.1.coal_power"
+        }
+      ],
+      "sources": {
+        "materials[0].price": {
+          "binding": {
+            "ref": "res:gas#price",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Цена газа 250 $/тыс. м³ — реестр ресурсов",
+            "confidence": "high",
+            "source_type": "standard"
+          }
+        },
+        "materials[1].price": {
+          "binding": {
+            "ref": "res:coal#price",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Цена угля 15 $/т — реестр ресурсов",
+            "confidence": "high",
+            "source_type": "standard"
+          }
+        },
+        "created_technologies[0].capacity": {
+          "binding": {
+            "ref": "in:cap_mw",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Замещаемая мощность угольных ТЭЦ, 5000 МВт",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "created_technologies[1].capacity": {
+          "binding": {
+            "ref": "in:cap_mw",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Газопровод под мощность станции",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "created_technologies[0].opex_musd": {
+          "binding": {
+            "mode": "new"
+          },
+          "provenance": {
+            "citation": "Экономия OPEX при переходе на газ",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        }
+      },
+      "computed": {
+        "gas_intensity": {
+          "label": {
+            "en": "Gas intensity",
+            "ru": "Удельный расход газа"
+          },
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "const": 3.6
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "eff_gas"
+                  },
+                  {
+                    "ref": "q_gas"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "coal_intensity": {
+          "label": {
+            "en": "Coal intensity",
+            "ru": "Удельный расход угля"
+          },
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "const": 3.6
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "eff_coal"
+                  },
+                  {
+                    "ref": "q_coal"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "materials[0].qty": {
+          "label": {
+            "en": "Gas consumption",
+            "ru": "Расход газа"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "cap_mw"
+              },
+              {
+                "ref": "kium"
+              },
+              {
+                "const": 8760
+              },
+              {
+                "ref": "gas_intensity"
+              }
+            ]
+          }
+        },
+        "materials[1].qty": {
+          "label": {
+            "en": "Released coal",
+            "ru": "Высвобождаемый уголь"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "cap_mw"
+              },
+              {
+                "ref": "kium"
+              },
+              {
+                "const": 8760
+              },
+              {
+                "ref": "coal_intensity"
+              }
+            ]
+          }
+        }
+      },
+      "abatement": {
+        "computed": {
+          "bindings": {
+            "cf": {
+              "ref": "kium"
+            },
+            "ef_in": {
+              "ref": "res:coal"
+            },
+            "ef_out": {
+              "ref": "res:gas"
+            },
+            "capacity": {
+              "ref": "cap_mw"
+            }
+          },
+          "formula_ref": "delta_ef"
+        }
+      },
+      "materials": [
+        {
+          "side": "new",
+          "unit": "тыс. м³",
+          "price": {
+            "ref": "res:gas#price"
+          },
+          "resource_ref": "gas"
+        },
+        {
+          "side": "retired",
+          "unit": "т",
+          "price": {
+            "ref": "res:coal#price"
+          },
+          "resource_ref": "coal"
+        }
+      ],
+      "mechanism": "reduction",
+      "potential": {
+        "limit": {
+          "indicator_ref": "ind_coal_power_capacity",
+          "consumption_ref": "cap_mw"
+        },
+        "pool_ref": "sub:1.A.1.coal_power#max_emissions",
+        "ceiling_dim": "n_objects"
+      },
+      "comparison": {
+        "service_unit_ref": "prod_mwh"
+      },
+      "sector_ref": "1.A.1",
+      "product_ref": "prod_mwh",
+      "baseline_basis": "comparison",
+      "maturity_stage": "computed",
+      "schema_version": 1,
+      "technology_ref": "tech_coal_to_gas",
+      "created_technologies": [
+        {
+          "unit": "МВт",
+          "capacity": {
+            "ref": "in:cap_mw"
+          },
+          "opex_musd": -120,
+          "technology_ref": "tech_coal_to_gas",
+          "capex_ud_factor": 1000
+        },
+        {
+          "unit": "МВт",
+          "capacity": {
+            "ref": "in:cap_mw"
+          },
+          "technology_ref": "tech_gas_pipeline",
+          "capex_ud_factor": 1000
+        }
+      ]
+    },
+    {
+      "id": "kz-16",
+      "name": {
+        "en": "Coal-mine methane degassing (coalbed methane)",
+        "ru": "Дегазация угольных шахт (метан угольных пластов)"
+      },
+      "scope": "draft",
+      "horizon_year": 2035,
+      "inputs": {
+        "om_rate": {
+          "unit": "доля от CAPEX/год",
+          "value": 0.04,
+          "provenance": {
+            "citation": "ТОиР (in_16_7)",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "activity": {
+          "unit": "млн м³",
+          "value": 9.791795506081222,
+          "binding": {
+            "ref": "created_technologies[0].capacity",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Объём метана к дегазации, ~9.8 млн м³",
+            "confidence": "low",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "methane_price": {
+          "unit": "$/тыс. м³",
+          "value": 150,
+          "provenance": {
+            "citation": "Выгода от продажи метана (in_16_3)",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "program_capex": {
+          "unit": "mUSD",
+          "value": 300,
+          "provenance": {
+            "citation": "Караганда, 10-15 шахт — CAPEX программы дегазации (in_16_2)",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "emission_factor": {
+          "unit": "kt CO₂eq/(млн м³)",
+          "value": 194.03999999999996,
+          "provenance": {
+            "citation": "Удельный фактор постулирован; превышает коридор ref_degas_factor → мера остаётся draft",
+            "confidence": "low",
+            "source_type": "assumption",
+            "geo_applicability": "kz_specific"
+          },
+          "reference_ref": "ref_degas_factor"
+        }
+      },
+      "sectors": [
+        {
+          "sector_ref": "1.B",
+          "subsector_ref": "1.B.coal_methane"
+        }
+      ],
+      "sources": {
+        "inputs.om_rate": {
+          "provenance": {
+            "citation": "in_16_7",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "materials[0].qty": {
+          "provenance": {
+            "citation": "Объём метана = активность × 1000 (млн→тыс. м³)",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "materials[0].price": {
+          "provenance": {
+            "citation": "Выгода от продажи метана = in_16_3",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "inputs.methane_price": {
+          "provenance": {
+            "citation": "in_16_3",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "inputs.program_capex": {
+          "provenance": {
+            "citation": "in_16_2",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "created_technologies[0].capacity": {
+          "binding": {
+            "mode": "new"
+          },
+          "provenance": {
+            "citation": "Объём метана к дегазации, ~9.8 млн м³",
+            "confidence": "low",
+            "source_type": "expert_estimate"
+          }
+        },
+        "created_technologies[0].opex_musd": {
+          "provenance": {
+            "citation": "ТОиР = CAPEX × доля in_16_7",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "created_technologies[0].capex_musd": {
+          "provenance": {
+            "citation": "CAPEX программы дегазации = вход in_16_2",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        }
+      },
+      "computed": {
+        "materials[0].qty": {
+          "label": {
+            "en": "Recovered methane, k m³",
+            "ru": "Объём утилизированного метана, тыс. м³"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "activity"
+              },
+              1000
+            ]
+          }
+        },
+        "created_technologies[0].opex_musd": {
+          "label": {
+            "en": "Degas O&M",
+            "ru": "ТОиР систем дегазации"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "program_capex"
+              },
+              {
+                "ref": "om_rate"
+              }
+            ]
+          }
+        }
+      },
+      "abatement": {
+        "formula": {
+          "op": "mul",
+          "args": [
+            {
+              "ref": "activity"
+            },
+            {
+              "ref": "emission_factor"
+            }
+          ]
+        },
+        "factor_ref": "emission_factor",
+        "formula_label": {
+          "en": "methane volume × per-volume CO₂eq factor",
+          "ru": "объём метана × удельный фактор CO₂eq"
+        }
+      },
+      "materials": [
+        {
+          "side": "retired",
+          "unit": "тыс. м³",
+          "price": {
+            "ref": "methane_price"
+          },
+          "resource_ref": "methane"
+        }
+      ],
+      "mechanism": "reduction",
+      "potential": {
+        "limit": {
+          "indicator_ref": "ind_cmm_volume",
+          "consumption_ref": "activity"
+        },
+        "pool_ref": "sub:1.B.coal_methane#max_emissions",
+        "ceiling_dim": "cut_resource"
+      },
+      "sector_ref": "1.B",
+      "baseline_basis": "standalone",
+      "maturity_stage": "computed",
+      "schema_version": 1,
+      "technology_ref": "tech_mine_degas",
+      "mechanism_subtype": "non_co2",
+      "created_technologies": [
+        {
+          "unit": "млн м³",
+          "capacity": {
+            "ref": "activity"
+          },
+          "capex_musd": {
+            "ref": "program_capex"
+          },
+          "technology_ref": "tech_mine_degas"
+        }
+      ]
+    },
+    {
+      "id": "kz-28",
+      "name": {
+        "en": "Freight modal shift from road to rail",
+        "ru": "Модальный сдвиг грузоперевозок с автодорог на ж/д"
+      },
+      "scope": "draft",
+      "horizon_year": 2035,
+      "inputs": {
+        "lifetime": {
+          "unit": "лет",
+          "value": 25,
+          "provenance": {
+            "citation": "Срок жизни ж/д инфраструктуры/проекта",
+            "confidence": "high",
+            "source_type": "expert_estimate",
+            "geo_applicability": "global"
+          }
+        },
+        "opex_net": {
+          "unit": "mUSD/yr",
+          "value": 5,
+          "provenance": {
+            "citation": "Чистое изменение OPEX: перевалка/терминалы минус экономия на ж/д тарифе (почти нейтрально) — оценка",
+            "confidence": "low",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "int_improve": {
+          "unit": "доля",
+          "value": 0.73,
+          "provenance": {
+            "citation": "Улучшение удельных выбросов ж/д vs авто на ткм: ж/д ~20 vs грузовик ~75 гCO₂/ткм → 1−20/75≈0.73; центральноевропейский кейс −75.7% на сдвинутом потоке",
+            "confidence": "medium",
+            "source_type": "literature",
+            "geo_applicability": "global"
+          }
+        },
+        "shift_share": {
+          "unit": "доля",
+          "value": 0.18,
+          "provenance": {
+            "citation": "Доля автогрузооборота, переключаемая на ж/д на параллельных коридорах — сценарное допущение; в литературе реалистичны 10–20%",
+            "confidence": "low",
+            "source_type": "assumption",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "capex_terminals": {
+          "unit": "mUSD",
+          "value": 200,
+          "provenance": {
+            "citation": "Интермодальные терминалы + подвижной состав под сдвинутый объём ~6.5 млрд ткм — оценка, требует уточнения",
+            "confidence": "low",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "road_freight_emissions": {
+          "unit": "Мт CO₂eq/год",
+          "value": 2.7,
+          "provenance": {
+            "citation": "Грузовой автотранспорт КЗ: грузооборот ~36 млрд ткм (БНС 2024: всего 514.5 − ж/д 327.9 − трубопровод 149.1 − морской 1.6) × EF тяжёлых дизельных грузовиков ~75 гCO₂/ткм ≈ 2.7 Мт",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        }
+      },
+      "sectors": [
+        {
+          "sector_ref": "1.A.3",
+          "subsector_ref": "1.A.3.road"
+        }
+      ],
+      "sources": {},
+      "computed": {
+        "abate_kt": {
+          "label": {
+            "en": "abatement, kt/yr",
+            "ru": "снижение, кт/год"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "road_freight_emissions"
+              },
+              {
+                "ref": "shift_share"
+              },
+              {
+                "ref": "int_improve"
+              },
+              1000
+            ]
+          }
+        },
+        "created_technologies[0].capex_musd": {
+          "label": {
+            "en": "CAPEX of terminals and rolling stock",
+            "ru": "CAPEX терминалов и подвижного состава"
+          },
+          "formula": {
+            "ref": "capex_terminals"
+          }
+        }
+      },
+      "abatement": {
+        "formula": {
+          "ref": "abate_kt"
+        },
+        "formula_label": {
+          "en": "road-freight emissions × shift share × intensity improvement × 1000",
+          "ru": "выбросы грузового автотранспорта × доля сдвига × улучшение интенсивности × 1000"
+        }
+      },
+      "materials": [
+        {
+          "side": "new",
+          "cost_musd": {
+            "ref": "opex_net"
+          },
+          "resource_ref": "res_kz28_0"
+        }
+      ],
+      "mechanism": "reduction",
+      "potential": {
+        "limit": {
+          "indicator_ref": "ind_road_emissions",
+          "consumption_ref": "road_freight_emissions"
+        },
+        "pool_ref": "sub:1.A.3.road#max_emissions",
+        "ceiling_dim": "activity"
+      },
+      "sector_ref": "1.A.3",
+      "product_ref": "prod_tkm",
+      "baseline_basis": "standalone",
+      "maturity_stage": "computed",
+      "schema_version": 1,
+      "mechanism_subtype": "demand_reduction",
+      "created_technologies": [
+        {
+          "technology_ref": "obj_kz28_0"
+        }
+      ]
+    },
+    {
+      "id": "kz-27",
+      "name": {
+        "en": "Coal-to-gas fuel switch in industrial process heat",
+        "ru": "Переход с угля на газ в промышленном теплоснабжении"
+      },
+      "scope": "draft",
+      "horizon_year": 2035,
+      "inputs": {
+        "kium": {
+          "unit": "доля",
+          "value": 0.6,
+          "provenance": {
+            "citation": "Коэффициент использования тепловой мощности пром. установок",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "q_gas": {
+          "unit": "ГДж/тыс. м³",
+          "value": 33.5,
+          "binding": {
+            "ref": "res:gas#lhv",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК",
+            "confidence": "medium",
+            "source_type": "standard",
+            "geo_applicability": "global"
+          }
+        },
+        "cap_mw": {
+          "unit": "МВт",
+          "value": 1163,
+          "provenance": {
+            "citation": "Газодоступная замещаемая тепловая мощность промкотлов ≈1000 Гкал/ч (≈1163 МВт-т), ограничена наличием газа",
+            "confidence": "low",
+            "source_type": "expert_estimate"
+          }
+        },
+        "q_coal": {
+          "unit": "ГДж/т",
+          "value": 18.9,
+          "binding": {
+            "ref": "res:coal#lhv",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV",
+            "confidence": "medium",
+            "source_type": "standard",
+            "geo_applicability": "global"
+          }
+        },
+        "eff_gas": {
+          "unit": "доля",
+          "value": 0.9,
+          "provenance": {
+            "citation": "КПД газового котла",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "comb_gas": {
+          "unit": "кг CO₂/ГДж",
+          "value": 56.1,
+          "binding": {
+            "ref": "res:gas#comb_factor",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "IPCC 2006 GL Vol.2 Table 1.4, природный газ",
+            "confidence": "high",
+            "source_type": "standard",
+            "geo_applicability": "global"
+          }
+        },
+        "eff_coal": {
+          "unit": "доля",
+          "value": 0.75,
+          "provenance": {
+            "citation": "КПД угольного котла",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "comb_coal": {
+          "unit": "кг CO₂/ГДж",
+          "value": 96.1,
+          "binding": {
+            "ref": "res:coal#comb_factor",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "IPCC 2006 GL Vol.2 Table 1.4, суббитуминозный уголь",
+            "confidence": "medium",
+            "source_type": "standard",
+            "geo_applicability": "global"
+          }
+        },
+        "capex_denominator": {
+          "unit": "кВт",
+          "value": 1163000,
+          "provenance": {
+            "citation": "Замещаемая мощность 1163 МВт = 1163000 кВт",
+            "confidence": "low",
+            "source_type": "expert_estimate"
+          }
+        }
+      },
+      "sectors": [
+        {
+          "sector_ref": "1.A.2",
+          "subsector_ref": "1.A.2.industry_energy"
+        }
+      ],
+      "sources": {
+        "materials[0].price": {
+          "binding": {
+            "ref": "res:gas#price",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Цена газа — реестр",
+            "confidence": "high",
+            "source_type": "standard"
+          }
+        },
+        "materials[1].price": {
+          "binding": {
+            "ref": "res:coal#price",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Цена угля — реестр",
+            "confidence": "high",
+            "source_type": "standard"
+          }
+        },
+        "created_technologies[0].capacity": {
+          "binding": {
+            "ref": "in:cap_mw",
+            "mode": "reuse"
+          },
+          "provenance": {
+            "citation": "Тепловая мощность газовых котлов",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        },
+        "created_technologies[0].opex_musd": {
+          "binding": {
+            "mode": "new"
+          },
+          "provenance": {
+            "citation": "Изменение неэнергетического OPEX",
+            "confidence": "medium",
+            "source_type": "expert_estimate"
+          }
+        }
+      },
+      "computed": {
+        "heat_mwh": {
+          "label": {
+            "en": "Useful heat",
+            "ru": "Полезное тепло"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "cap_mw"
+              },
+              {
+                "ref": "kium"
+              },
+              {
+                "const": 8760
+              }
+            ]
+          }
+        },
+        "ef_useful_gas": {
+          "label": {
+            "en": "Gas useful-heat EF",
+            "ru": "EF газа на полезное тепло"
+          },
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "ref": "comb_gas"
+              },
+              {
+                "ref": "eff_gas"
+              }
+            ]
+          }
+        },
+        "gas_intensity": {
+          "label": {
+            "en": "Gas intensity",
+            "ru": "Удельный расход газа"
+          },
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "const": 3.6
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "eff_gas"
+                  },
+                  {
+                    "ref": "q_gas"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "coal_intensity": {
+          "label": {
+            "en": "Coal intensity",
+            "ru": "Удельный расход угля"
+          },
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "const": 3.6
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "eff_coal"
+                  },
+                  {
+                    "ref": "q_coal"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ef_useful_coal": {
+          "label": {
+            "en": "Coal useful-heat EF",
+            "ru": "EF угля на полезное тепло"
+          },
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "ref": "comb_coal"
+              },
+              {
+                "ref": "eff_coal"
+              }
+            ]
+          }
+        },
+        "materials[0].qty": {
+          "label": {
+            "en": "Gas consumption",
+            "ru": "Расход газа"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "cap_mw"
+              },
+              {
+                "ref": "kium"
+              },
+              {
+                "const": 8760
+              },
+              {
+                "ref": "gas_intensity"
+              }
+            ]
+          }
+        },
+        "materials[1].qty": {
+          "label": {
+            "en": "Released coal",
+            "ru": "Высвобождаемый уголь"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "cap_mw"
+              },
+              {
+                "ref": "kium"
+              },
+              {
+                "const": 8760
+              },
+              {
+                "ref": "coal_intensity"
+              }
+            ]
+          }
+        }
+      },
+      "abatement": {
+        "formula": {
+          "op": "mul",
+          "args": [
+            {
+              "ref": "heat_mwh"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "ref": "ef_useful_coal"
+                },
+                {
+                  "ref": "ef_useful_gas"
+                }
+              ]
+            },
+            {
+              "const": 3.6
+            },
+            {
+              "const": 0.000001
+            }
+          ]
+        },
+        "formula_label": {
+          "en": "Useful heat × (coal−gas useful-heat EF) × 3.6 × 1e-6",
+          "ru": "Полезное тепло × (EF уголь−газ на полезное тепло) × 3.6 × 1e-6"
+        }
+      },
+      "materials": [
+        {
+          "side": "new",
+          "unit": "тыс. м³",
+          "price": 250,
+          "resource_ref": "gas"
+        },
+        {
+          "side": "retired",
+          "unit": "т",
+          "price": 15,
+          "resource_ref": "coal"
+        }
+      ],
+      "mechanism": "reduction",
+      "potential": {
+        "limit": {
+          "indicator_ref": "ind_industry_coal_heat_gas_capacity",
+          "consumption_ref": "cap_mw"
+        },
+        "pool_ref": "sub:1.A.2.industry_energy#max_emissions",
+        "ceiling_dim": "n_objects"
+      },
+      "comparison": {
+        "is_substitution": false,
+        "service_unit_ref": "prod_process_heat"
+      },
+      "sector_ref": "1.A.2",
+      "product_ref": "prod_process_heat",
+      "baseline_basis": "comparison",
+      "maturity_stage": "computed",
+      "schema_version": 1,
+      "technology_ref": "tech_coal_to_gas",
+      "created_objects": [],
+      "mechanism_subtype": "fuel_switch",
+      "created_technologies": [
+        {
+          "unit": "МВт",
+          "capacity": 1163,
+          "opex_musd": -31,
+          "technology_ref": "tech_coal_to_gas",
+          "capex_ud_factor": 1000
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": 16,
+      "sector": "1.B",
+      "variant": null,
+      "name": {
+        "en": "Coal-mine methane degassing (coalbed methane)",
+        "ru": "Дегазация угольных шахт (метан угольных пластов)"
+      },
+      "capex": 300,
+      "opex": 10.531230674087816,
+      "durationYrs": 20,
+      "abatementKt": 1900,
+      "npv": 378.66243381488846,
+      "discCo2Kt": 14191.942886222436,
+      "mac": 26.68150772946632,
+      "cumAbatementStartKt": 0,
+      "cumAbatementEndKt": 0,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Degassing & utilization systems",
+            "en": "Degassing & utilization systems"
+          },
+          "value": 300,
+          "cell": "tech_mine_degas"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Degassing & utilization systems",
+            "en": "Degassing & utilization systems"
+          },
+          "value": 12,
+          "cell": "tech_mine_degas"
+        },
+        {
+          "label": {
+            "ru": "Methane (utilized)",
+            "en": "Methane (utilized)"
+          },
+          "value": -1.4687693259121835,
+          "cell": "methane"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Degassing & utilization systems",
+            "en": "Degassing & utilization systems"
+          },
+          "value": 9.791795506081222,
+          "unit": "млн м³",
+          "cell": "tech_mine_degas"
+        },
+        {
+          "label": {
+            "ru": "Methane (utilized)",
+            "en": "Methane (utilized)"
+          },
+          "value": 9791.795506081222,
+          "unit": "тыс. м³",
+          "cell": "methane"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "om_rate",
+            "en": "om_rate"
+          },
+          "value": 0.04,
+          "unit": "доля от CAPEX/год",
+          "source": "ТОиР (in_16_7)",
+          "cell": "in:kz-16#om_rate"
+        },
+        {
+          "label": {
+            "ru": "activity",
+            "en": "activity"
+          },
+          "value": 9.791795506081222,
+          "unit": "млн м³",
+          "source": "Объём метана к дегазации, ~9.8 млн м³",
+          "cell": "in:kz-16#activity"
+        },
+        {
+          "label": {
+            "ru": "methane_price",
+            "en": "methane_price"
+          },
+          "value": 150,
+          "unit": "$/тыс. м³",
+          "source": "Выгода от продажи метана (in_16_3)",
+          "cell": "in:kz-16#methane_price"
+        },
+        {
+          "label": {
+            "ru": "program_capex",
+            "en": "program_capex"
+          },
+          "value": 300,
+          "unit": "mUSD",
+          "source": "Караганда, 10-15 шахт — CAPEX программы дегазации (in_16_2)",
+          "cell": "in:kz-16#program_capex"
+        },
+        {
+          "label": {
+            "ru": "emission_factor",
+            "en": "emission_factor"
+          },
+          "value": 194.03999999999996,
+          "unit": "kt CO₂eq/(млн м³)",
+          "source": "Удельный фактор постулирован; превышает коридор ref_degas_factor → мера остаётся draft",
+          "cell": "in:kz-16#emission_factor"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
+      "id": 28,
+      "sector": "1.A.3",
+      "variant": null,
+      "name": {
+        "en": "Freight modal shift from road to rail",
+        "ru": "Модальный сдвиг грузоперевозок с автодорог на ж/д"
+      },
+      "capex": 200,
+      "opex": 5,
+      "durationYrs": 25,
+      "abatementKt": 354.78,
+      "npv": 239.21569556032276,
+      "discCo2Kt": 2782.588894178262,
+      "mac": 85.96875235893103,
+      "cumAbatementStartKt": 0,
+      "cumAbatementEndKt": 0,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Intermodal terminals & rolling stock",
+            "en": "Intermodal terminals & rolling stock"
+          },
+          "value": 200,
+          "cell": "obj_kz28_0"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Net operating change (handling − rail tariff savings)",
+            "en": "Net operating change (handling − rail tariff savings)"
+          },
+          "value": 5,
+          "cell": "res_kz28_0"
+        }
+      ],
+      "physicalItems": [],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "lifetime",
+            "en": "lifetime"
+          },
+          "value": 25,
+          "unit": "лет",
+          "source": "Срок жизни ж/д инфраструктуры/проекта",
+          "cell": "in:kz-28#lifetime"
+        },
+        {
+          "label": {
+            "ru": "opex_net",
+            "en": "opex_net"
+          },
+          "value": 5,
+          "unit": "mUSD/yr",
+          "source": "Чистое изменение OPEX: перевалка/терминалы минус экономия на ж/д тарифе (почти нейтрально) — оценка",
+          "cell": "in:kz-28#opex_net"
+        },
+        {
+          "label": {
+            "ru": "int_improve",
+            "en": "int_improve"
+          },
+          "value": 0.73,
+          "unit": "доля",
+          "source": "Улучшение удельных выбросов ж/д vs авто на ткм: ж/д ~20 vs грузовик ~75 гCO₂/ткм → 1−20/75≈0.73; центральноевропейский кейс −75.7% на сдвинутом потоке",
+          "cell": "in:kz-28#int_improve"
+        },
+        {
+          "label": {
+            "ru": "shift_share",
+            "en": "shift_share"
+          },
+          "value": 0.18,
+          "unit": "доля",
+          "source": "Доля автогрузооборота, переключаемая на ж/д на параллельных коридорах — сценарное допущение; в литературе реалистичны 10–20%",
+          "cell": "in:kz-28#shift_share"
+        },
+        {
+          "label": {
+            "ru": "capex_terminals",
+            "en": "capex_terminals"
+          },
+          "value": 200,
+          "unit": "mUSD",
+          "source": "Интермодальные терминалы + подвижной состав под сдвинутый объём ~6.5 млрд ткм — оценка, требует уточнения",
+          "cell": "in:kz-28#capex_terminals"
+        },
+        {
+          "label": {
+            "ru": "road_freight_emissions",
+            "en": "road_freight_emissions"
+          },
+          "value": 2.7,
+          "unit": "Мт CO₂eq/год",
+          "source": "Грузовой автотранспорт КЗ: грузооборот ~36 млрд ткм (БНС 2024: всего 514.5 − ж/д 327.9 − трубопровод 149.1 − морской 1.6) × EF тяжёлых дизельных грузовиков ~75 гCO₂/ткм ≈ 2.7 Мт",
+          "cell": "in:kz-28#road_freight_emissions"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
+      "id": 2,
+      "sector": "1.A.1",
+      "variant": null,
+      "name": {
+        "en": "Conversion of coal CHP and boilers to natural gas",
+        "ru": "Перевод угольных ТЭЦ и котельных на природный газ"
+      },
+      "capex": 10500,
+      "opex": 928.1144540014568,
+      "durationYrs": 20,
+      "abatementKt": 12045.000000000002,
+      "npv": 17432.49859108747,
+      "discCo2Kt": 89969.44845502592,
+      "mac": 193.76020294046435,
+      "cumAbatementStartKt": 0,
+      "cumAbatementEndKt": 0,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Gas turbine / boiler equipment",
+            "en": "Gas turbine / boiler equipment"
+          },
+          "value": 7500,
+          "cell": "tech_coal_to_gas"
+        },
+        {
+          "label": {
+            "ru": "Gas pipelines & connection",
+            "en": "Gas pipelines & connection"
+          },
+          "value": 3000,
+          "cell": "tech_gas_pipeline"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Gas turbine / boiler equipment",
+            "en": "Gas turbine / boiler equipment"
+          },
+          "value": -120,
+          "cell": "tech_coal_to_gas"
+        },
+        {
+          "label": {
+            "ru": "Natural gas",
+            "en": "Natural gas"
+          },
+          "value": 1171.3019540014568,
+          "cell": "gas"
+        },
+        {
+          "label": {
+            "ru": "Coal",
+            "en": "Coal"
+          },
+          "value": -123.1875,
+          "cell": "coal"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Gas turbine / boiler equipment",
+            "en": "Gas turbine / boiler equipment"
+          },
+          "value": 5000,
+          "unit": "МВт",
+          "cell": "tech_coal_to_gas"
+        },
+        {
+          "label": {
+            "ru": "Gas pipelines & connection",
+            "en": "Gas pipelines & connection"
+          },
+          "value": 5000,
+          "unit": "МВт",
+          "cell": "tech_gas_pipeline"
+        },
+        {
+          "label": {
+            "ru": "Natural gas",
+            "en": "Natural gas"
+          },
+          "value": 4685207.816005827,
+          "unit": "тыс. м³",
+          "cell": "gas"
+        },
+        {
+          "label": {
+            "ru": "Coal",
+            "en": "Coal"
+          },
+          "value": 8212500,
+          "unit": "т",
+          "cell": "coal"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "kium",
+            "en": "kium"
+          },
+          "value": 0.5,
+          "unit": "доля",
+          "source": "КИУМ",
+          "cell": "in:kz-2#kium"
+        },
+        {
+          "label": {
+            "ru": "q_gas",
+            "en": "q_gas"
+          },
+          "value": 33.6548572,
+          "unit": "ГДж/тыс. м³",
+          "source": "Низшая теплотворность природного газа (LHV) — TODO: подставить ГОСТ 31369/справочник",
+          "cell": "in:kz-2#q_gas"
+        },
+        {
+          "label": {
+            "ru": "cap_mw",
+            "en": "cap_mw"
+          },
+          "value": 5000,
+          "unit": "МВт",
+          "source": "Замещаемая мощность",
+          "cell": "in:kz-2#cap_mw"
+        },
+        {
+          "label": {
+            "ru": "q_coal",
+            "en": "q_coal"
+          },
+          "value": 20,
+          "unit": "ГДж/т",
+          "source": "Низшая теплотворность угля (LHV) — TODO: подставить справочник по марке",
+          "cell": "in:kz-2#q_coal"
+        },
+        {
+          "label": {
+            "ru": "eff_gas",
+            "en": "eff_gas"
+          },
+          "value": 0.5,
+          "unit": "доля",
+          "source": "КПД газового блока (нетто) — TODO: подставить стандарт/ГОСТ",
+          "cell": "in:kz-2#eff_gas"
+        },
+        {
+          "label": {
+            "ru": "eff_coal",
+            "en": "eff_coal"
+          },
+          "value": 0.48,
+          "unit": "доля",
+          "source": "КПД угольного блока (нетто) — TODO: подставить стандарт",
+          "cell": "in:kz-2#eff_coal"
+        },
+        {
+          "label": {
+            "ru": "capex_denominator",
+            "en": "capex_denominator"
+          },
+          "value": 5000000,
+          "unit": "кВт",
+          "source": "",
+          "cell": "in:kz-2#capex_denominator"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
+      "id": 27,
+      "sector": "1.A.2",
+      "variant": null,
+      "name": {
+        "en": "Coal-to-gas fuel switch in industrial process heat",
+        "ru": "Переход с угля на газ в промышленном теплоснабжении"
+      },
+      "capex": 1744.5,
+      "opex": 128.18290968017058,
+      "durationYrs": 20,
+      "abatementKt": 1447.9830086399995,
+      "npv": 2701.9550174583105,
+      "discCo2Kt": 10815.627452020737,
+      "mac": 249.81953469130363,
+      "cumAbatementStartKt": 0,
+      "cumAbatementEndKt": 0,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Gas turbine / boiler equipment",
+            "en": "Gas turbine / boiler equipment"
+          },
+          "value": 1744.5,
+          "cell": "tech_coal_to_gas"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Gas turbine / boiler equipment",
+            "en": "Gas turbine / boiler equipment"
+          },
+          "value": -31,
+          "cell": "tech_coal_to_gas"
+        },
+        {
+          "label": {
+            "ru": "Natural gas",
+            "en": "Natural gas"
+          },
+          "value": 182.46949253731344,
+          "cell": "gas"
+        },
+        {
+          "label": {
+            "ru": "Coal",
+            "en": "Coal"
+          },
+          "value": -23.28658285714286,
+          "cell": "coal"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Gas turbine / boiler equipment",
+            "en": "Gas turbine / boiler equipment"
+          },
+          "value": 1163,
+          "unit": "МВт",
+          "cell": "tech_coal_to_gas"
+        },
+        {
+          "label": {
+            "ru": "Natural gas",
+            "en": "Natural gas"
+          },
+          "value": 729877.9701492537,
+          "unit": "тыс. м³",
+          "cell": "gas"
+        },
+        {
+          "label": {
+            "ru": "Coal",
+            "en": "Coal"
+          },
+          "value": 1552438.8571428575,
+          "unit": "т",
+          "cell": "coal"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "kium",
+            "en": "kium"
+          },
+          "value": 0.6,
+          "unit": "доля",
+          "source": "Коэффициент использования тепловой мощности пром. установок",
+          "cell": "in:kz-27#kium"
+        },
+        {
+          "label": {
+            "ru": "q_gas",
+            "en": "q_gas"
+          },
+          "value": 33.5,
+          "unit": "ГДж/тыс. м³",
+          "source": "ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК",
+          "cell": "in:kz-27#q_gas"
+        },
+        {
+          "label": {
+            "ru": "cap_mw",
+            "en": "cap_mw"
+          },
+          "value": 1163,
+          "unit": "МВт",
+          "source": "Газодоступная замещаемая тепловая мощность промкотлов ≈1000 Гкал/ч (≈1163 МВт-т), ограничена наличием газа",
+          "cell": "in:kz-27#cap_mw"
+        },
+        {
+          "label": {
+            "ru": "q_coal",
+            "en": "q_coal"
+          },
+          "value": 18.9,
+          "unit": "ГДж/т",
+          "source": "IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV",
+          "cell": "in:kz-27#q_coal"
+        },
+        {
+          "label": {
+            "ru": "eff_gas",
+            "en": "eff_gas"
+          },
+          "value": 0.9,
+          "unit": "доля",
+          "source": "КПД газового котла",
+          "cell": "in:kz-27#eff_gas"
+        },
+        {
+          "label": {
+            "ru": "comb_gas",
+            "en": "comb_gas"
+          },
+          "value": 56.1,
+          "unit": "кг CO₂/ГДж",
+          "source": "IPCC 2006 GL Vol.2 Table 1.4, природный газ",
+          "cell": "in:kz-27#comb_gas"
+        },
+        {
+          "label": {
+            "ru": "eff_coal",
+            "en": "eff_coal"
+          },
+          "value": 0.75,
+          "unit": "доля",
+          "source": "КПД угольного котла",
+          "cell": "in:kz-27#eff_coal"
+        },
+        {
+          "label": {
+            "ru": "comb_coal",
+            "en": "comb_coal"
+          },
+          "value": 96.1,
+          "unit": "кг CO₂/ГДж",
+          "source": "IPCC 2006 GL Vol.2 Table 1.4, суббитуминозный уголь",
+          "cell": "in:kz-27#comb_coal"
+        },
+        {
+          "label": {
+            "ru": "capex_denominator",
+            "en": "capex_denominator"
+          },
+          "value": 1163000,
+          "unit": "кВт",
+          "source": "Замещаемая мощность 1163 МВт = 1163000 кВт",
+          "cell": "in:kz-27#capex_denominator"
+        }
+      ],
+      "horizonYear": 2035
+    }
+  ],
+  "uncomputable": []
+}

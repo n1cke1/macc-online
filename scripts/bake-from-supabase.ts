@@ -63,9 +63,9 @@ function envFrom(file: string): Record<string, string> {
   }
 }
 
-// The canonical curve includes draft measures (kz-2, kz-16, kz-27) that strict
-// guardrails flag but that are still part of the official MACC, so the bake reads with
-// a service-role key (drafts are anon-invisible per RLS). When no creds are present
+// The public curve is the `published` measures only; drafts are baked into a separate
+// preview bundle (measures.preview.json) that no page imports. The bake reads with a
+// service-role key so the preview sees drafts (anon-invisible per RLS). When no creds are present
 // (a contributor's machine, or a build without the secret) the bake is SKIPPED and the
 // committed model.data.json snapshot is used as-is — so the static build never depends
 // on backend reachability (principle #1). On CF Pages the secret is set, so the curve
@@ -223,9 +223,9 @@ async function main(): Promise<number> {
   const published = all.filter((m) => m.scope === 'published');
   const drafts = all.filter((m) => m.scope !== 'published');
 
-  // Canonical curve = every measure (published + draft); drafts kz-2/kz-16 are official
-  // MACC measures that only strict guardrails flag. Each draft bar is computable.
-  const onCurve = all;
+  // Public curve = `published` only (W1c). Drafts go to the preview bundle below — they are
+  // not anchored in the published version and never reach the page.
+  const onCurve = published;
   const projects = onCurve.map((m) => toPoint(m, library)).sort((a, b) => a.mac - b.mac);
   let cum = 0;
   for (const p of projects) {
@@ -239,7 +239,7 @@ async function main(): Promise<number> {
   const prev: Dataset = JSON.parse(readFileSync(prevPath, 'utf8'));
 
   console.log(`Loaded from ${src.label}: ${all.length} measures (${published.length} published, ${drafts.length} draft)`);
-  if (drafts.length) console.log(`Drafts included on curve: ${drafts.map((m) => m.id).join(', ')}`);
+  if (drafts.length) console.log(`Drafts → preview bundle (not on the public curve): ${drafts.map((m) => m.id).join(', ')}`);
   console.log(`Curve: ${projects.length} bars · total abatement ${totals.abatementKt.toFixed(0)} kt · wavg MAC ${totals.weightedAvgMac.toFixed(2)} · no-regrets ${totals.noRegretsAbatementKt.toFixed(0)} kt`);
 
   const { lines, mismatches, droppedIds, newIds } = parity(projects, prevPath);
@@ -281,11 +281,29 @@ async function main(): Promise<number> {
     totals,
   };
 
-  // The client recompute bundle: the full measure set + library, so the slider/override
-  // recompute runs the SAME pure-TS calc core over Supabase data (no Excel engine, no
+  // The client recompute bundle: the published measure set + library, so the slider/override
+  // recompute runs the SAME pure-TS calc core over the baked data (no Excel engine, no
   // backend at runtime). Committed + refreshed here so the static core stays offline-safe.
   const bundlePath = new URL(`data/${country}/measures.bundle.json`, REPO);
   const bundle = { country, modelVersion, library, measures: onCurve };
+
+  // Draft preview: the measures not on the public curve, with their computed bars for
+  // inspection. Shares the library of measures.bundle.json (not duplicated). No page imports it.
+  const previewPath = new URL(`data/${country}/measures.preview.json`, REPO);
+  const previewBars: MaccPoint[] = [];
+  const uncomputable: string[] = [];
+  for (const m of drafts) {
+    try { previewBars.push(toPoint(m, library)); } catch { uncomputable.push(m.id); }
+  }
+  previewBars.sort((a, b) => a.mac - b.mac);
+  const preview = {
+    country,
+    modelVersion,
+    status: 'draft preview — NOT part of the published curve and not anchored by its modelVersion; library = measures.bundle.json',
+    measures: drafts,
+    projects: previewBars,
+    uncomputable,
+  };
 
   if (checkOnly) {
     console.log('\n--check: no files written.');
@@ -293,8 +311,10 @@ async function main(): Promise<number> {
   }
   writeFileSync(prevPath, JSON.stringify(dataset, null, 2) + '\n', 'utf8');
   writeFileSync(bundlePath, JSON.stringify(bundle, null, 2) + '\n', 'utf8');
+  writeFileSync(previewPath, JSON.stringify(preview, null, 2) + '\n', 'utf8');
   console.log(`\nWrote ${prevPath.pathname} — modelVersion ${modelVersion}`);
-  console.log(`Wrote ${bundlePath.pathname} — ${onCurve.length} measures + library`);
+  console.log(`Wrote ${bundlePath.pathname} — ${onCurve.length} published measures + library`);
+  console.log(`Wrote ${previewPath.pathname} — ${drafts.length} drafts (preview, not on the page)`);
   return 0;
 }
 

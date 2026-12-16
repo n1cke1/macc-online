@@ -83,7 +83,10 @@ supabase/{migrations,functions}/
 - **Toolchain present:** Node 18 + npm; Python 3.13 with **openpyxl 3.1.5** (for the ETL artifact).
 - **Bake (curve source of truth):** `npm run bake` → `scripts/bake-from-supabase.ts` loads the measure
   graph from Supabase, runs every measure through the shared TS calc core (`compute()`), and writes
-  `data/kz/model.data.json` (27 bars: 24 published + drafts kz-2/kz-16/kz-27 — the whole canonical set).
+  `data/kz/model.data.json` + `measures.bundle.json` from the **published** measures only (24 bars);
+  drafts go to `measures.preview.json`, which no page imports. Every bar is abatement in **2035** vs the
+  2022 BTR1 baseline (`horizon_year`). `npm run bake -- --offline` rebakes from the committed bundles
+  (no network, byte-identical when nothing changed).
   `npm run bake -- --check` reports the curve diff vs the committed snapshot without writing. Needs
   `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (drafts are anon-invisible per RLS); with no creds it
   **skips** and keeps the committed snapshot, so builds never depend on backend reachability. `npm run build`

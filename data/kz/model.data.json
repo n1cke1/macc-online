@@ -297,30 +297,6 @@
       "isLever": false
     },
     {
-      "key": "tech_gas_pipeline",
-      "cell": "obj:tech_gas_pipeline#capex_ud",
-      "label": {
-        "ru": "Gas pipelines & connection",
-        "en": "Gas pipelines & connection"
-      },
-      "value": 600,
-      "unit": "$/kW",
-      "group": "capex_unit",
-      "isLever": false
-    },
-    {
-      "key": "tech_coal_to_gas",
-      "cell": "obj:tech_coal_to_gas#capex_ud",
-      "label": {
-        "ru": "Gas turbine / boiler equipment",
-        "en": "Gas turbine / boiler equipment"
-      },
-      "value": 1500,
-      "unit": "$/kW",
-      "group": "capex_unit",
-      "isLever": false
-    },
-    {
       "key": "obj_kz17_0",
       "cell": "obj:obj_kz17_0#capex_ud",
       "label": {
@@ -1193,125 +1169,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 16,
-      "sector": "1.B",
-      "variant": null,
-      "name": {
-        "en": "Coal-mine methane degassing (coalbed methane)",
-        "ru": "Дегазация угольных шахт (метан угольных пластов)"
-      },
-      "capex": 300,
-      "opex": 10.531230674087816,
-      "durationYrs": 20,
-      "abatementKt": 1900,
-      "npv": 378.66243381488846,
-      "discCo2Kt": 14191.942886222436,
-      "mac": 26.68150772946632,
-      "cumAbatementStartKt": 21159.6,
-      "cumAbatementEndKt": 23059.6,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Degassing & utilization systems",
-            "en": "Degassing & utilization systems"
-          },
-          "value": 300,
-          "cell": "tech_mine_degas"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Degassing & utilization systems",
-            "en": "Degassing & utilization systems"
-          },
-          "value": 12,
-          "cell": "tech_mine_degas"
-        },
-        {
-          "label": {
-            "ru": "Methane (utilized)",
-            "en": "Methane (utilized)"
-          },
-          "value": -1.4687693259121835,
-          "cell": "methane"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Degassing & utilization systems",
-            "en": "Degassing & utilization systems"
-          },
-          "value": 9.791795506081222,
-          "unit": "млн м³",
-          "cell": "tech_mine_degas"
-        },
-        {
-          "label": {
-            "ru": "Methane (utilized)",
-            "en": "Methane (utilized)"
-          },
-          "value": 9791.795506081222,
-          "unit": "тыс. м³",
-          "cell": "methane"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "om_rate",
-            "en": "om_rate"
-          },
-          "value": 0.04,
-          "unit": "доля от CAPEX/год",
-          "source": "ТОиР (in_16_7)",
-          "cell": "in:kz-16#om_rate"
-        },
-        {
-          "label": {
-            "ru": "activity",
-            "en": "activity"
-          },
-          "value": 9.791795506081222,
-          "unit": "млн м³",
-          "source": "Объём метана к дегазации, ~9.8 млн м³",
-          "cell": "in:kz-16#activity"
-        },
-        {
-          "label": {
-            "ru": "methane_price",
-            "en": "methane_price"
-          },
-          "value": 150,
-          "unit": "$/тыс. м³",
-          "source": "Выгода от продажи метана (in_16_3)",
-          "cell": "in:kz-16#methane_price"
-        },
-        {
-          "label": {
-            "ru": "program_capex",
-            "en": "program_capex"
-          },
-          "value": 300,
-          "unit": "mUSD",
-          "source": "Караганда, 10-15 шахт — CAPEX программы дегазации (in_16_2)",
-          "cell": "in:kz-16#program_capex"
-        },
-        {
-          "label": {
-            "ru": "emission_factor",
-            "en": "emission_factor"
-          },
-          "value": 194.03999999999996,
-          "unit": "kt CO₂eq/(млн м³)",
-          "source": "Удельный фактор постулирован; превышает коридор ref_degas_factor → мера остаётся draft",
-          "cell": "in:kz-16#emission_factor"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 26,
       "sector": "5",
       "variant": null,
@@ -1326,8 +1183,8 @@
       "npv": 67.64703932332219,
       "discCo2Kt": 2509.8045158606574,
       "mac": 26.95311084820676,
-      "cumAbatementStartKt": 23059.6,
-      "cumAbatementEndKt": 23379.6,
+      "cumAbatementStartKt": 21159.6,
+      "cumAbatementEndKt": 21479.6,
       "capexItems": [
         {
           "label": {
@@ -1426,8 +1283,8 @@
       "npv": 8068.930213459473,
       "discCo2Kt": 216423.58065830925,
       "mac": 37.28304553928781,
-      "cumAbatementStartKt": 23379.6,
-      "cumAbatementEndKt": 50973.59999999999,
+      "cumAbatementStartKt": 21479.6,
+      "cumAbatementEndKt": 49073.59999999999,
       "capexItems": [
         {
           "label": {
@@ -1554,8 +1411,8 @@
       "npv": 1537.1138697821486,
       "discCo2Kt": 39027.8429371117,
       "mac": 39.38505830975614,
-      "cumAbatementStartKt": 50973.59999999999,
-      "cumAbatementEndKt": 56198.59999999999,
+      "cumAbatementStartKt": 49073.59999999999,
+      "cumAbatementEndKt": 54298.59999999999,
       "capexItems": [
         {
           "label": {
@@ -1708,8 +1565,8 @@
       "npv": 107.04908298296624,
       "discCo2Kt": 2688.999704757936,
       "mac": 39.81000176145531,
-      "cumAbatementStartKt": 56198.59999999999,
-      "cumAbatementEndKt": 56558.59999999999,
+      "cumAbatementStartKt": 54298.59999999999,
+      "cumAbatementEndKt": 54658.59999999999,
       "capexItems": [
         {
           "label": {
@@ -1826,8 +1683,8 @@
       "npv": 6312.132190147816,
       "discCo2Kt": 130864.65229821952,
       "mac": 48.23405006084822,
-      "cumAbatementStartKt": 56558.59999999999,
-      "cumAbatementEndKt": 74078.59999999999,
+      "cumAbatementStartKt": 54658.59999999999,
+      "cumAbatementEndKt": 72178.59999999999,
       "capexItems": [
         {
           "label": {
@@ -1916,8 +1773,8 @@
       "npv": 361.1036793533473,
       "discCo2Kt": 6927.458212193932,
       "mac": 52.126431988823995,
-      "cumAbatementStartKt": 74078.59999999999,
-      "cumAbatementEndKt": 74938.59999999999,
+      "cumAbatementStartKt": 72178.59999999999,
+      "cumAbatementEndKt": 73038.59999999999,
       "capexItems": [
         {
           "label": {
@@ -2016,8 +1873,8 @@
       "npv": 12007.279931052568,
       "discCo2Kt": 221232.9935618273,
       "mac": 54.27436359168973,
-      "cumAbatementStartKt": 74938.59999999999,
-      "cumAbatementEndKt": 103145.79999999999,
+      "cumAbatementStartKt": 73038.59999999999,
+      "cumAbatementEndKt": 101245.79999999999,
       "capexItems": [
         {
           "label": {
@@ -2213,8 +2070,8 @@
       "npv": 4603.4108503896805,
       "discCo2Kt": 74246.57498474067,
       "mac": 62.001659353792206,
-      "cumAbatementStartKt": 103145.79999999999,
-      "cumAbatementEndKt": 112363.0413793103,
+      "cumAbatementStartKt": 101245.79999999999,
+      "cumAbatementEndKt": 110463.0413793103,
       "capexItems": [
         {
           "label": {
@@ -2379,8 +2236,8 @@
       "npv": 3279.2758454831014,
       "discCo2Kt": 38318.245792800575,
       "mac": 85.58000966994237,
-      "cumAbatementStartKt": 112363.0413793103,
-      "cumAbatementEndKt": 117493.0413793103,
+      "cumAbatementStartKt": 110463.0413793103,
+      "cumAbatementEndKt": 115593.0413793103,
       "capexItems": [
         {
           "label": {
@@ -2493,108 +2350,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 28,
-      "sector": "1.A.3",
-      "variant": null,
-      "name": {
-        "en": "Freight modal shift from road to rail",
-        "ru": "Модальный сдвиг грузоперевозок с автодорог на ж/д"
-      },
-      "capex": 200,
-      "opex": 5,
-      "durationYrs": 25,
-      "abatementKt": 354.78,
-      "npv": 239.21569556032276,
-      "discCo2Kt": 2782.588894178262,
-      "mac": 85.96875235893103,
-      "cumAbatementStartKt": 117493.0413793103,
-      "cumAbatementEndKt": 117847.8213793103,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Intermodal terminals & rolling stock",
-            "en": "Intermodal terminals & rolling stock"
-          },
-          "value": 200,
-          "cell": "obj_kz28_0"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Net operating change (handling − rail tariff savings)",
-            "en": "Net operating change (handling − rail tariff savings)"
-          },
-          "value": 5,
-          "cell": "res_kz28_0"
-        }
-      ],
-      "physicalItems": [],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "lifetime",
-            "en": "lifetime"
-          },
-          "value": 25,
-          "unit": "лет",
-          "source": "Срок жизни ж/д инфраструктуры/проекта",
-          "cell": "in:kz-28#lifetime"
-        },
-        {
-          "label": {
-            "ru": "opex_net",
-            "en": "opex_net"
-          },
-          "value": 5,
-          "unit": "mUSD/yr",
-          "source": "Чистое изменение OPEX: перевалка/терминалы минус экономия на ж/д тарифе (почти нейтрально) — оценка",
-          "cell": "in:kz-28#opex_net"
-        },
-        {
-          "label": {
-            "ru": "int_improve",
-            "en": "int_improve"
-          },
-          "value": 0.73,
-          "unit": "доля",
-          "source": "Улучшение удельных выбросов ж/д vs авто на ткм: ж/д ~20 vs грузовик ~75 гCO₂/ткм → 1−20/75≈0.73; центральноевропейский кейс −75.7% на сдвинутом потоке",
-          "cell": "in:kz-28#int_improve"
-        },
-        {
-          "label": {
-            "ru": "shift_share",
-            "en": "shift_share"
-          },
-          "value": 0.18,
-          "unit": "доля",
-          "source": "Доля автогрузооборота, переключаемая на ж/д на параллельных коридорах — сценарное допущение; в литературе реалистичны 10–20%",
-          "cell": "in:kz-28#shift_share"
-        },
-        {
-          "label": {
-            "ru": "capex_terminals",
-            "en": "capex_terminals"
-          },
-          "value": 200,
-          "unit": "mUSD",
-          "source": "Интермодальные терминалы + подвижной состав под сдвинутый объём ~6.5 млрд ткм — оценка, требует уточнения",
-          "cell": "in:kz-28#capex_terminals"
-        },
-        {
-          "label": {
-            "ru": "road_freight_emissions",
-            "en": "road_freight_emissions"
-          },
-          "value": 2.7,
-          "unit": "Мт CO₂eq/год",
-          "source": "Грузовой автотранспорт КЗ: грузооборот ~36 млрд ткм (БНС 2024: всего 514.5 − ж/д 327.9 − трубопровод 149.1 − морской 1.6) × EF тяжёлых дизельных грузовиков ~75 гCO₂/ткм ≈ 2.7 Мт",
-          "cell": "in:kz-28#road_freight_emissions"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 20,
       "sector": "3",
       "variant": null,
@@ -2609,8 +2364,8 @@
       "npv": 1004.7341233468627,
       "discCo2Kt": 10057.396990571344,
       "mac": 99.90001630529108,
-      "cumAbatementStartKt": 117847.8213793103,
-      "cumAbatementEndKt": 119627.8213793103,
+      "cumAbatementStartKt": 115593.0413793103,
+      "cumAbatementEndKt": 117373.0413793103,
       "capexItems": [
         {
           "label": {
@@ -2725,8 +2480,8 @@
       "npv": 9111.765611890663,
       "discCo2Kt": 91176.49217775042,
       "mac": 99.93547014428995,
-      "cumAbatementStartKt": 119627.8213793103,
-      "cumAbatementEndKt": 131252.8213793103,
+      "cumAbatementStartKt": 117373.0413793103,
+      "cumAbatementEndKt": 128998.0413793103,
       "capexItems": [
         {
           "label": {
@@ -2907,8 +2662,8 @@
       "npv": 25703.254375370303,
       "discCo2Kt": 221294.17004690142,
       "mac": 116.14971316199933,
-      "cumAbatementStartKt": 131252.8213793103,
-      "cumAbatementEndKt": 159467.8213793103,
+      "cumAbatementStartKt": 128998.0413793103,
+      "cumAbatementEndKt": 157213.0413793103,
       "capexItems": [
         {
           "label": {
@@ -3053,8 +2808,8 @@
       "npv": 211.4587616369549,
       "discCo2Kt": 1798.068225218762,
       "mac": 117.60330262842376,
-      "cumAbatementStartKt": 159467.8213793103,
-      "cumAbatementEndKt": 159731.8213793103,
+      "cumAbatementStartKt": 157213.0413793103,
+      "cumAbatementEndKt": 157477.0413793103,
       "capexItems": [
         {
           "label": {
@@ -3171,8 +2926,8 @@
       "npv": 2655.5297556050946,
       "discCo2Kt": 16941.180482059433,
       "mac": 156.74998317958293,
-      "cumAbatementStartKt": 159731.8213793103,
-      "cumAbatementEndKt": 161891.8213793103,
+      "cumAbatementStartKt": 157477.0413793103,
+      "cumAbatementEndKt": 159637.0413793103,
       "capexItems": [
         {
           "label": {
@@ -3281,8 +3036,8 @@
       "npv": 9465.015396237588,
       "discCo2Kt": 56184.908174479846,
       "mac": 168.4618824479411,
-      "cumAbatementStartKt": 161891.8213793103,
-      "cumAbatementEndKt": 168866.8213793103,
+      "cumAbatementStartKt": 159637.0413793103,
+      "cumAbatementEndKt": 166612.0413793103,
       "capexItems": [
         {
           "label": {
@@ -3416,8 +3171,8 @@
       "npv": 38216.5997334267,
       "discCo2Kt": 223131.1355134301,
       "mac": 171.2741686429793,
-      "cumAbatementStartKt": 168866.8213793103,
-      "cumAbatementEndKt": 195672.4213793103,
+      "cumAbatementStartKt": 166612.0413793103,
+      "cumAbatementEndKt": 193417.6413793103,
       "capexItems": [
         {
           "label": {
@@ -3524,8 +3279,8 @@
       "npv": 3094.1254204110774,
       "discCo2Kt": 16915.88633210146,
       "mac": 182.91240314965475,
-      "cumAbatementStartKt": 195672.4213793103,
-      "cumAbatementEndKt": 197772.4213793103,
+      "cumAbatementStartKt": 193417.6413793103,
+      "cumAbatementEndKt": 195517.6413793103,
       "capexItems": [
         {
           "label": {
@@ -3628,179 +3383,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 2,
-      "sector": "1.A.1",
-      "variant": null,
-      "name": {
-        "en": "Conversion of coal CHP and boilers to natural gas",
-        "ru": "Перевод угольных ТЭЦ и котельных на природный газ"
-      },
-      "capex": 10500,
-      "opex": 928.1144540014568,
-      "durationYrs": 20,
-      "abatementKt": 12045.000000000002,
-      "npv": 17432.49859108747,
-      "discCo2Kt": 89969.44845502592,
-      "mac": 193.76020294046435,
-      "cumAbatementStartKt": 197772.4213793103,
-      "cumAbatementEndKt": 209817.4213793103,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Gas turbine / boiler equipment",
-            "en": "Gas turbine / boiler equipment"
-          },
-          "value": 7500,
-          "cell": "tech_coal_to_gas"
-        },
-        {
-          "label": {
-            "ru": "Gas pipelines & connection",
-            "en": "Gas pipelines & connection"
-          },
-          "value": 3000,
-          "cell": "tech_gas_pipeline"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Gas turbine / boiler equipment",
-            "en": "Gas turbine / boiler equipment"
-          },
-          "value": -120,
-          "cell": "tech_coal_to_gas"
-        },
-        {
-          "label": {
-            "ru": "Natural gas",
-            "en": "Natural gas"
-          },
-          "value": 1171.3019540014568,
-          "cell": "gas"
-        },
-        {
-          "label": {
-            "ru": "Coal",
-            "en": "Coal"
-          },
-          "value": -123.1875,
-          "cell": "coal"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Gas turbine / boiler equipment",
-            "en": "Gas turbine / boiler equipment"
-          },
-          "value": 5000,
-          "unit": "МВт",
-          "cell": "tech_coal_to_gas"
-        },
-        {
-          "label": {
-            "ru": "Gas pipelines & connection",
-            "en": "Gas pipelines & connection"
-          },
-          "value": 5000,
-          "unit": "МВт",
-          "cell": "tech_gas_pipeline"
-        },
-        {
-          "label": {
-            "ru": "Natural gas",
-            "en": "Natural gas"
-          },
-          "value": 4685207.816005827,
-          "unit": "тыс. м³",
-          "cell": "gas"
-        },
-        {
-          "label": {
-            "ru": "Coal",
-            "en": "Coal"
-          },
-          "value": 8212500,
-          "unit": "т",
-          "cell": "coal"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "kium",
-            "en": "kium"
-          },
-          "value": 0.5,
-          "unit": "доля",
-          "source": "КИУМ",
-          "cell": "in:kz-2#kium"
-        },
-        {
-          "label": {
-            "ru": "q_gas",
-            "en": "q_gas"
-          },
-          "value": 33.6548572,
-          "unit": "ГДж/тыс. м³",
-          "source": "Низшая теплотворность природного газа (LHV) — TODO: подставить ГОСТ 31369/справочник",
-          "cell": "in:kz-2#q_gas"
-        },
-        {
-          "label": {
-            "ru": "cap_mw",
-            "en": "cap_mw"
-          },
-          "value": 5000,
-          "unit": "МВт",
-          "source": "Замещаемая мощность",
-          "cell": "in:kz-2#cap_mw"
-        },
-        {
-          "label": {
-            "ru": "q_coal",
-            "en": "q_coal"
-          },
-          "value": 20,
-          "unit": "ГДж/т",
-          "source": "Низшая теплотворность угля (LHV) — TODO: подставить справочник по марке",
-          "cell": "in:kz-2#q_coal"
-        },
-        {
-          "label": {
-            "ru": "eff_gas",
-            "en": "eff_gas"
-          },
-          "value": 0.5,
-          "unit": "доля",
-          "source": "КПД газового блока (нетто) — TODO: подставить стандарт/ГОСТ",
-          "cell": "in:kz-2#eff_gas"
-        },
-        {
-          "label": {
-            "ru": "eff_coal",
-            "en": "eff_coal"
-          },
-          "value": 0.48,
-          "unit": "доля",
-          "source": "КПД угольного блока (нетто) — TODO: подставить стандарт",
-          "cell": "in:kz-2#eff_coal"
-        },
-        {
-          "label": {
-            "ru": "capex_denominator",
-            "en": "capex_denominator"
-          },
-          "value": 5000000,
-          "unit": "кВт",
-          "source": "",
-          "cell": "in:kz-2#capex_denominator"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 1,
       "sector": "1.A.1",
       "variant": null,
@@ -3815,8 +3397,8 @@
       "npv": 8856.26113469623,
       "discCo2Kt": 35651.45254206091,
       "mac": 248.41235078003564,
-      "cumAbatementStartKt": 209817.4213793103,
-      "cumAbatementEndKt": 214590.39435228327,
+      "cumAbatementStartKt": 195517.6413793103,
+      "cumAbatementEndKt": 200290.6143522833,
       "capexItems": [
         {
           "label": {
@@ -3919,182 +3501,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 27,
-      "sector": "1.A.2",
-      "variant": null,
-      "name": {
-        "en": "Coal-to-gas fuel switch in industrial process heat",
-        "ru": "Переход с угля на газ в промышленном теплоснабжении"
-      },
-      "capex": 1744.5,
-      "opex": 128.18290968017058,
-      "durationYrs": 20,
-      "abatementKt": 1447.9830086399995,
-      "npv": 2701.9550174583105,
-      "discCo2Kt": 10815.627452020737,
-      "mac": 249.81953469130363,
-      "cumAbatementStartKt": 214590.39435228327,
-      "cumAbatementEndKt": 216038.37736092327,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Gas turbine / boiler equipment",
-            "en": "Gas turbine / boiler equipment"
-          },
-          "value": 1744.5,
-          "cell": "tech_coal_to_gas"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Gas turbine / boiler equipment",
-            "en": "Gas turbine / boiler equipment"
-          },
-          "value": -31,
-          "cell": "tech_coal_to_gas"
-        },
-        {
-          "label": {
-            "ru": "Natural gas",
-            "en": "Natural gas"
-          },
-          "value": 182.46949253731344,
-          "cell": "gas"
-        },
-        {
-          "label": {
-            "ru": "Coal",
-            "en": "Coal"
-          },
-          "value": -23.28658285714286,
-          "cell": "coal"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Gas turbine / boiler equipment",
-            "en": "Gas turbine / boiler equipment"
-          },
-          "value": 1163,
-          "unit": "МВт",
-          "cell": "tech_coal_to_gas"
-        },
-        {
-          "label": {
-            "ru": "Natural gas",
-            "en": "Natural gas"
-          },
-          "value": 729877.9701492537,
-          "unit": "тыс. м³",
-          "cell": "gas"
-        },
-        {
-          "label": {
-            "ru": "Coal",
-            "en": "Coal"
-          },
-          "value": 1552438.8571428575,
-          "unit": "т",
-          "cell": "coal"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "kium",
-            "en": "kium"
-          },
-          "value": 0.6,
-          "unit": "доля",
-          "source": "Коэффициент использования тепловой мощности пром. установок",
-          "cell": "in:kz-27#kium"
-        },
-        {
-          "label": {
-            "ru": "q_gas",
-            "en": "q_gas"
-          },
-          "value": 33.5,
-          "unit": "ГДж/тыс. м³",
-          "source": "ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК",
-          "cell": "in:kz-27#q_gas"
-        },
-        {
-          "label": {
-            "ru": "cap_mw",
-            "en": "cap_mw"
-          },
-          "value": 1163,
-          "unit": "МВт",
-          "source": "Газодоступная замещаемая тепловая мощность промкотлов ≈1000 Гкал/ч (≈1163 МВт-т), ограничена наличием газа",
-          "cell": "in:kz-27#cap_mw"
-        },
-        {
-          "label": {
-            "ru": "q_coal",
-            "en": "q_coal"
-          },
-          "value": 18.9,
-          "unit": "ГДж/т",
-          "source": "IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV",
-          "cell": "in:kz-27#q_coal"
-        },
-        {
-          "label": {
-            "ru": "eff_gas",
-            "en": "eff_gas"
-          },
-          "value": 0.9,
-          "unit": "доля",
-          "source": "КПД газового котла",
-          "cell": "in:kz-27#eff_gas"
-        },
-        {
-          "label": {
-            "ru": "comb_gas",
-            "en": "comb_gas"
-          },
-          "value": 56.1,
-          "unit": "кг CO₂/ГДж",
-          "source": "IPCC 2006 GL Vol.2 Table 1.4, природный газ",
-          "cell": "in:kz-27#comb_gas"
-        },
-        {
-          "label": {
-            "ru": "eff_coal",
-            "en": "eff_coal"
-          },
-          "value": 0.75,
-          "unit": "доля",
-          "source": "КПД угольного котла",
-          "cell": "in:kz-27#eff_coal"
-        },
-        {
-          "label": {
-            "ru": "comb_coal",
-            "en": "comb_coal"
-          },
-          "value": 96.1,
-          "unit": "кг CO₂/ГДж",
-          "source": "IPCC 2006 GL Vol.2 Table 1.4, суббитуминозный уголь",
-          "cell": "in:kz-27#comb_coal"
-        },
-        {
-          "label": {
-            "ru": "capex_denominator",
-            "en": "capex_denominator"
-          },
-          "value": 1163000,
-          "unit": "кВт",
-          "source": "Замещаемая мощность 1163 МВт = 1163000 кВт",
-          "cell": "in:kz-27#capex_denominator"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 10,
       "sector": "1.A.3",
       "variant": null,
@@ -4109,8 +3515,8 @@
       "npv": 4424.047656003694,
       "discCo2Kt": 14876.818723283315,
       "mac": 297.3786088473159,
-      "cumAbatementStartKt": 216038.37736092327,
-      "cumAbatementEndKt": 218222.65495832587,
+      "cumAbatementStartKt": 200290.6143522833,
+      "cumAbatementEndKt": 202474.8919496859,
       "capexItems": [
         {
           "label": {
@@ -4253,11 +3659,11 @@
     }
   ],
   "totals": {
-    "capexMUsd": 113702.27640783353,
-    "abatementKt": 218222.65495832587,
-    "npvMUsd": 158814.265474926,
-    "discCo2Kt": 1679918.9202254815,
-    "weightedAvgMac": 94.5368633943415,
+    "capexMUsd": 100957.77640783353,
+    "abatementKt": 202474.8919496859,
+    "npvMUsd": 138061.93373700502,
+    "discCo2Kt": 1562159.312538034,
+    "weightedAvgMac": 88.37890772657262,
     "noRegretsAbatementKt": 12609.6
   }
 }
