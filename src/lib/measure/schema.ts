@@ -502,7 +502,11 @@ export interface Reference {
 
 /** §1 — global parameters: read-only, shared across measures. */
 export interface GlobalParams {
-  discountRate: number;
+  /** Legacy home of the discount rate. Since W4b the rate is the Koregen platform number
+   *  `discount_rate` (`library.platform`, cited as `kgn:<cc>#discount_rate`); this field is only
+   *  the fallback for a library without a platform section (the bundled file seed). Read it
+   *  through `discountRateOf()`, never directly. */
+  discountRate?: number;
   year?: string; // year / scenario selector for time-series EFs
   gridEf?: Record<string, number>; // grid electricity EF time series
 }

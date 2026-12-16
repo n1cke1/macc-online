@@ -93,7 +93,7 @@ function dimOfRef(ref: string, ctx: Ctx): Tagged {
   const m = ref.match(/^([a-z]+):(.+)$/);
   if (m) {
     const [, prefix, rest] = m;
-    if (prefix === 'glb') return { dim: {} }; // globals (discountRate, year) are scalar
+    if (prefix === 'glb') return { dim: {} }; // globals (year, …) are scalar
     // Koregen platform number: dimension from its unit; no carrier (e.g. grid electricity EF).
     if (prefix === 'kgn') {
       let unit: string;

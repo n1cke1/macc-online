@@ -3,7 +3,7 @@
 // a malformed ref and a library without the section each fail with a clear message; the dimensional
 // check takes the row's unit; swapping `res:coal#ef` for a `kgn:` row of the same value keeps the result.
 import { library as seedLibrary, getSeedMeasure } from '../src/lib/measure/library';
-import { compute, makeResolver, resolveRefDetail } from '../src/lib/measure/compute';
+import { compute, discountRateOf, makeResolver, resolveRefDetail, withDiscountRate } from '../src/lib/measure/compute';
 import { dimensionCheck } from '../src/lib/measure/dimension-check';
 import type { Library, Measure, PlatformSection } from '../src/lib/measure/schema';
 
@@ -58,6 +58,24 @@ const c = compute(swapped, library);
 ok(Math.abs(c.abatementKt / a.abatementKt - 0.773 / resolve('res:coal#ef')) < 1e-9, 'kgn: value 0.773 scales kz-3 abatement proportionally');
 const dim = dimensionCheck(swapped, library);
 ok(dim.status === 'ok', `dimension check reads the row unit (status ${dim.status}${dim.issues.length ? `: ${dim.issues.join('; ')}` : ''})`);
+
+console.log('discount rate (W4b)');
+// The engine's rate is the platform row `discount_rate`; globals.discountRate only without one.
+const drRow = { ...platform.rows[0], key: 'discount_rate', value: 0.12, unit: 'fraction',
+  source: { ...platform.rows[0].source, path: 'site/lib/discount_rate.json', json_path: 'countries[cc=kz].discount_rate' } };
+const noGlobal = { ...seedLibrary.globals }; delete noGlobal.discountRate;
+const withRow: Library = { ...library, globals: noGlobal, platform: { ...platform, rows: [...platform.rows, drRow] } };
+ok(discountRateOf(withRow) === 0.12, 'platform row discount_rate → 0.12');
+ok(discountRateOf(seedLibrary) === seedLibrary.globals.discountRate, 'no platform row → legacy globals.discountRate (file seed)');
+ok(throwsWith(() => discountRateOf({ ...withRow, globals: { ...noGlobal, discountRate: 0.1 } }), /two homes/), 'row and a different global → error');
+ok(throwsWith(() => discountRateOf({ ...withRow, globals: noGlobal, platform: undefined }), /no discount rate/), 'neither → error');
+const lev = withDiscountRate(withRow, 0.08);
+ok(discountRateOf(lev) === 0.08 && makeResolver(kz3, lev)('kgn:kz#discount_rate') === 0.08 && discountRateOf(withRow) === 0.12,
+  'withDiscountRate moves the row (engine + kgn: ref), original untouched');
+ok(discountRateOf(withDiscountRate(seedLibrary, 0.08)) === 0.08, 'withDiscountRate on the file seed sets the legacy global');
+const r12 = compute(kz3, withRow), r08 = compute(kz3, lev);
+ok(r12.mac === compute(kz3, { ...seedLibrary, globals: { ...seedLibrary.globals, discountRate: 0.12 } }).mac, 'row 0.12 computes kz-3 like global 0.12');
+ok(r12.mac !== r08.mac, `rate moves kz-3 MAC (${r12.mac.toFixed(2)} → ${r08.mac.toFixed(2)} at 8 %)`);
 
 console.log(`\n${failures === 0 ? 'PASS' : `FAIL (${failures})`}`);
 process.exit(failures === 0 ? 0 : 1);

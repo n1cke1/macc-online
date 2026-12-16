@@ -15,7 +15,7 @@ import type { CheckId, CheckStatus } from './validate';
 // means. Imported lazily-bound through ESM cycle (compute → guardrails for
 // economicsRollup; guardrails → compute for makeResolver) — safe because both
 // call sites are runtime, not module-init.
-import { makeResolver, poolCeilingKt, unboxNumber } from './compute';
+import { discountRateOf, makeResolver, poolCeilingKt, unboxNumber } from './compute';
 
 function bindSlots(ast: Ast, slots: Record<string, number>): Ast {
   if (isLeafSlot(ast)) {
@@ -102,7 +102,7 @@ function macJs(measure: Measure, library: Library): number {
   const { capex, opex } = economicsRollup(measure, library);
   return economicCore({
     capex, opex, abatementKt: abatementJs(measure, library),
-    durationYrs: durationJs(measure, library), discountRate: library.globals.discountRate,
+    durationYrs: durationJs(measure, library), discountRate: discountRateOf(library),
   }).mac;
 }
 

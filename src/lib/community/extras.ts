@@ -10,7 +10,7 @@
 import type { Levers, MaccPoint, SectorCode } from '@data/schema';
 import { getSupabase } from '@/lib/supabase/client';
 import { loadLibrary, loadMeasures } from '@/lib/measure/load-supabase';
-import { compute, type ComputedMeasure } from '@/lib/measure/compute';
+import { compute, withDiscountRate, type ComputedMeasure } from '@/lib/measure/compute';
 import { stackPools, validate } from '@/lib/measure/validate';
 import { canonicalMeasureIds } from '@/lib/calc/measure-recalc';
 import type { Library, Measure } from '@/lib/measure/schema';
@@ -58,7 +58,7 @@ function leveredLibrary(library: Library, levers: Levers): Library {
   const indicators = library.indicators.map((ind) =>
     ind.owner_kind === 'resource' && ind.key === 'price' && priceById[ind.owner_ref] !== undefined
       ? { ...ind, value: priceById[ind.owner_ref] } : ind);
-  return { ...library, resources, indicators, globals: { ...library.globals, discountRate: levers.discountRate } };
+  return withDiscountRate({ ...library, resources, indicators }, levers.discountRate);
 }
 
 /** Compute the extras into plottable MaccPoints at the given levers (skips any that error).

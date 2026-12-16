@@ -12,7 +12,7 @@
 import bundleJson from '@data/kz/measures.bundle.json';
 import type { DatasetTotals, Levers, MaccPoint } from '@data/schema';
 import type { Library, Measure } from '@/lib/measure/schema';
-import { compute } from '@/lib/measure/compute';
+import { compute, withDiscountRate } from '@/lib/measure/compute';
 import type { ProjectOverrides, RecalcResult } from './types';
 
 interface Bundle { country: string; modelVersion: string; library: Library; measures: Measure[] }
@@ -62,7 +62,7 @@ function leveredLibrary(library: Library, levers: Levers): Library {
       ? { ...ind, value: priceById[ind.owner_ref] }
       : ind,
   );
-  return { ...library, resources, indicators, globals: { ...library.globals, discountRate: levers.discountRate } };
+  return withDiscountRate({ ...library, resources, indicators }, levers.discountRate);
 }
 
 /** Apply the global unit-CAPEX overrides (`obj:<techId>#<indKey>`) onto a copy of the

@@ -22,7 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compute } from '../src/lib/measure/compute';
+import { compute, discountRateOf } from '../src/lib/measure/compute';
 import { ingest } from '../src/lib/measure/ingest';
 import { validate } from '../src/lib/measure/validate';
 import type { Library, Measure } from '../src/lib/measure/schema';
@@ -333,8 +333,13 @@ function main(): number {
 
   // Levers + emission-factor assumptions are app config (carried over); the unit-CAPEX
   // panel is regenerated from the library so it edits real technology.capex_ud values.
+  // W4b: the WACC lever's default is the library's discount rate (the Koregen platform number
+  // `discount_rate`), not a carried-over copy — so the slider starts where the bake computed.
+  const rate = discountRateOf(library);
   const assumptions: Assumption[] = [
-    ...prev.assumptions.filter((a) => a.group !== 'capex_unit'),
+    ...prev.assumptions
+      .filter((a) => a.group !== 'capex_unit')
+      .map((a) => (a.key === 'discountRate' ? { ...a, value: rate } : a)),
     ...capexAssumptions(onCurve, library),
   ];
 

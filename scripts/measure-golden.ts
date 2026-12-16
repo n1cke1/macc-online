@@ -13,7 +13,7 @@
 import baselineJson from '../data/kz/model.excel.json';
 import { library, getSeedMeasure, seedMeasures, assembleLibrary, type Graph } from '../src/lib/measure/library';
 import graphSeed from '../data/kz/library/graph.seed.json';
-import { compute, makeResolver, poolCeilingKt, type ComputedMeasure } from '../src/lib/measure/compute';
+import { compute, discountRateOf, makeResolver, poolCeilingKt, type ComputedMeasure } from '../src/lib/measure/compute';
 import { evalAst } from '../src/lib/measure/eval';
 import { validate, stackPools, findDrift } from '../src/lib/measure/validate';
 import { runGuardrails, abatementJs } from '../src/lib/measure/guardrails';
@@ -165,7 +165,7 @@ for (const id of ['kz-20', 'kz-2', 'kz-16'] as const) {
   const c = compute(getSeedMeasure(id)!, library); // pure-TS economic core
   const hf = economicCoreHF({
     capex: c.capex, opex: c.opex, abatementKt: c.abatementKt,
-    durationYrs: c.durationYrs, discountRate: library.globals.discountRate,
+    durationYrs: c.durationYrs, discountRate: discountRateOf(library),
   });
   nearOracle('npv', id, c.npv, hf.npv);
   nearOracle('discCo2', id, c.discCo2Kt, hf.discCo2Kt);
