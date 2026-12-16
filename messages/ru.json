@@ -169,6 +169,10 @@
       "removal": "поглощение"
     }
   },
+  "seeAlso": {
+    "heading": "См. также",
+    "site": { "koregen": "на koregen-energy.com" }
+  },
   "discuss": {
     "heading": "Обсуждение",
     "discuss": "Обсудить на GitHub",

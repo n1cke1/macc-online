@@ -169,6 +169,10 @@
       "removal": "removal"
     }
   },
+  "seeAlso": {
+    "heading": "See also",
+    "site": { "koregen": "on koregen-energy.com" }
+  },
   "discuss": {
     "heading": "Discussion",
     "discuss": "Discuss on GitHub",

@@ -13,6 +13,7 @@ import AssumptionsPanel from '@/components/assumptions/AssumptionsPanel';
 import GlobalAssumptionsPanel from '@/components/assumptions/GlobalAssumptionsPanel';
 import ExportBar from '@/components/assumptions/ExportBar';
 import ScenarioUrlSync from '@/components/assumptions/ScenarioUrlSync';
+import SelectionUrlSync from '@/components/macc/SelectionUrlSync';
 import CommunityLoader from '@/components/macc/CommunityLoader';
 import MeasureDrilldownGate from '@/components/measure/MeasureDrilldownGate';
 import McpConnectPanel from '@/components/measure/McpConnectPanel';
@@ -48,6 +49,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </header>
 
       <ScenarioUrlSync />
+      <SelectionUrlSync />
       <CommunityLoader />
 
       <div className="space-y-4">

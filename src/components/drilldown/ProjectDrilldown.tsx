@@ -7,6 +7,7 @@ import { fmt, fmtMac, fmtInt, fmtMt, fmtPct, formatUnit } from '@/lib/format';
 import { citationEn } from '@/lib/citations';
 import { useUi, useScenario } from '@/store';
 import DiscussLinks from '@/components/macc/DiscussLinks';
+import SeeAlsoLinks from '@/components/macc/SeeAlsoLinks';
 
 export default function ProjectDrilldown() {
   const locale = useLocale() as 'ru' | 'en';
@@ -76,6 +77,8 @@ export default function ProjectDrilldown() {
       />
 
       <p className="mt-4 rounded-md bg-slate-50 px-3 py-2 text-xs text-muted">{t('provenance')}</p>
+
+      <SeeAlsoLinks id={p.id} locale={locale} />
 
       <DiscussLinks id={p.id} name={p.name} />
     </div>

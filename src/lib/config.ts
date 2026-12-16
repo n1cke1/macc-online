@@ -41,3 +41,12 @@ export const discussionsRepo = 'n1cke1/koregen-macc';
 export const discussionsRepoUrl = `https://github.com/${discussionsRepo}`;
 /** Category slug used when a visitor starts a new discussion about a measure. */
 export const discussionsCategory = 'general';
+
+/**
+ * Base URLs of the sites a measure's `see_also` links point at (W4c). One place per site, so
+ * W5 (the curve moves into Koregen `/macc`) repoints or relativises it here. The English build of
+ * Koregen lives under `/en` on the same domain.
+ */
+export const seeAlsoSites = {
+  koregen: { base: 'https://koregen-energy.com', enPrefix: '/en' },
+} as const;
