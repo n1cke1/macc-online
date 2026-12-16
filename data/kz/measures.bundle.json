@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-b715f45aec2d",
+  "modelVersion": "kz-1f2c76bc3ae9",
   "library": {
     "resources": {
       "renewable": {
@@ -4000,6 +4000,16 @@
       },
       "scope": "published",
       "horizon_year": 2035,
+      "see_also": [
+        {
+          "site": "koregen",
+          "path": "/briefs/ca-capacity",
+          "label": {
+            "ru": "Развитие энергомощностей в Центральной Азии",
+            "en": "Power capacity development in Central Asia"
+          }
+        }
+      ],
       "inputs": {
         "cf": {
           "unit": "доля",
@@ -7279,6 +7289,16 @@
       },
       "scope": "published",
       "horizon_year": 2035,
+      "see_also": [
+        {
+          "site": "koregen",
+          "path": "/briefs/gas-ca",
+          "label": {
+            "ru": "Газ Центральной Азии",
+            "en": "Central Asian gas"
+          }
+        }
+      ],
       "inputs": {
         "share": {
           "unit": "доля",
@@ -8693,6 +8713,16 @@
       },
       "scope": "published",
       "horizon_year": 2035,
+      "see_also": [
+        {
+          "site": "koregen",
+          "path": "/briefs/cbam",
+          "label": {
+            "ru": "CBAM и Центральная Азия",
+            "en": "CBAM and Central Asia"
+          }
+        }
+      ],
       "inputs": {
         "share": {
           "unit": "доля",
@@ -8868,6 +8898,16 @@
       },
       "scope": "published",
       "horizon_year": 2035,
+      "see_also": [
+        {
+          "site": "koregen",
+          "path": "/briefs/cbam",
+          "label": {
+            "ru": "CBAM и Центральная Азия",
+            "en": "CBAM and Central Asia"
+          }
+        }
+      ],
       "inputs": {
         "cf": {
           "unit": "доля",
@@ -10709,8 +10749,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "4a1d77ba5633a99263b8cb92495777a0cea47bf6",
+    "maccOnlineSha": "4eea01fde8106968a942bba659abb0dffbb63292",
     "dataRepo": "koregen-macc",
-    "dataSha": "62e643060b749b2e5b7b82b2439961d396fc247b"
+    "dataSha": "dea1f962f13941d34a6ea553e7f9a6d4fc0ba501"
   }
 }

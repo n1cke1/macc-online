@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "country": "kz",
-  "modelVersion": "kz-b715f45aec2d",
+  "modelVersion": "kz-1f2c76bc3ae9",
   "meta": {
-    "sourceFile": "git:koregen-macc@62e643060b749b2e5b7b82b2439961d396fc247b",
+    "sourceFile": "git:koregen-macc@dea1f962f13941d34a6ea553e7f9a6d4fc0ba501",
     "sourceDate": "2026-12-16",
     "discountRate": 0.12,
     "totalEmissionsMt": 353,
@@ -3770,8 +3770,8 @@
   },
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "4a1d77ba5633a99263b8cb92495777a0cea47bf6",
+    "maccOnlineSha": "4eea01fde8106968a942bba659abb0dffbb63292",
     "dataRepo": "koregen-macc",
-    "dataSha": "62e643060b749b2e5b7b82b2439961d396fc247b"
+    "dataSha": "dea1f962f13941d34a6ea553e7f9a6d4fc0ba501"
   }
 }
