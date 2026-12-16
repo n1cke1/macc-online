@@ -7,6 +7,7 @@ import { fmt, fmtMac, fmtInt, fmtMt, fmtPct, formatUnit } from '@/lib/format';
 import { citationEn } from '@/lib/citations';
 import { useUi, useScenario } from '@/store';
 import AnchorComments from '@/components/collab/AnchorComments';
+import DiscussLinks from '@/components/macc/DiscussLinks';
 import Commentable from '@/components/collab/Commentable';
 
 export default function ProjectDrilldown() {
@@ -79,6 +80,8 @@ export default function ProjectDrilldown() {
       />
 
       <p className="mt-4 rounded-md bg-slate-50 px-3 py-2 text-xs text-muted">{t('provenance')}</p>
+
+      <DiscussLinks id={p.id} name={p.name} />
 
       <AnchorComments type="project" id={String(p.id)} />
     </div>

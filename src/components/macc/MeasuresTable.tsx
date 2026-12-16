@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { sectorColor, sectorLabel, pick } from '@/lib/data';
 import { fmtMac, fmtInt } from '@/lib/format';
 import { useUi, useScenario } from '@/store';
+import DiscussLinks from './DiscussLinks';
 
 export default function MeasuresTable() {
   const locale = useLocale() as 'ru' | 'en';
@@ -63,6 +64,9 @@ export default function MeasuresTable() {
                       title={sectorLabel(p.sector, locale)}
                     />
                     <span>{pick(p.name, locale)}</span>
+                    <span className="ml-auto shrink-0 pl-2">
+                      <DiscussLinks id={p.id} name={p.name} compact />
+                    </span>
                   </div>
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums">

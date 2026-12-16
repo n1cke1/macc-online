@@ -169,6 +169,15 @@
       "removal": "поглощение"
     }
   },
+  "discuss": {
+    "heading": "Обсуждение",
+    "discuss": "Обсудить на GitHub",
+    "discussShort": "Обсудить",
+    "discussTitle": "Обсуждения меры {id} на GitHub",
+    "start": "Начать обсуждение",
+    "hint": "Обсуждения мер — в GitHub Discussions репозитория koregen-macc (нужен аккаунт GitHub). Ищите по коду меры {id}.",
+    "tooltipHint": "Щелкните по столбцу: детали и обсуждение на GitHub"
+  },
   "collab": {
     "threadTitle": "Экспертная проверка",
     "discuss": "Обсудить это допущение",

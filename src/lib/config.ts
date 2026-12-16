@@ -31,3 +31,13 @@ export const mcpConnectorUrl = process.env.NEXT_PUBLIC_MCP_URL ?? '';
 /** OAuth providers offered for sign-in (email magic-link is always available). */
 export const authProviders = ['linkedin_oidc', 'google'] as const;
 export type OAuthProvider = (typeof authProviders)[number];
+
+/**
+ * Public discussion of measures lives in GitHub Discussions of the public data repo
+ * (decision Q2: the Supabase comment layer is retired). One place for the repo and the
+ * category, so a move (e.g. into koregen) changes one line. Commenting needs a GitHub account.
+ */
+export const discussionsRepo = 'n1cke1/koregen-macc';
+export const discussionsRepoUrl = `https://github.com/${discussionsRepo}`;
+/** Category slug used when a visitor starts a new discussion about a measure. */
+export const discussionsCategory = 'general';

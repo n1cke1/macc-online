@@ -27,6 +27,7 @@ interface Bar {
 function ChartInner({ width, height }: { width: number; height: number }) {
   const locale = useLocale() as 'ru' | 'en';
   const t = useTranslations('chart');
+  const tDiscuss = useTranslations('discuss');
   const { selectedId, rightOpen, select, hiddenSectors, showDisplaced } = useUi();
   const projects = useScenario((s) => s.projects);
   // Lightweight overlay bridge — null unless the authoring layer pushed a draft AND
@@ -183,6 +184,7 @@ function ChartInner({ width, height }: { width: number; height: number }) {
             {locale === 'en' ? 'Abatement' : 'Снижение'}: {fmtMt(tip.tooltipData.abatementKt, locale)} Mt/
             {locale === 'en' ? 'yr' : 'год'} ({fmtInt(tip.tooltipData.abatementKt, locale)} kt)
           </div>
+          {tip.tooltipData.id !== DRAFT_ID && <div className="mt-1 text-muted">{tDiscuss('tooltipHint')}</div>}
         </TooltipWithBounds>
       )}
     </div>

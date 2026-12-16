@@ -169,6 +169,15 @@
       "removal": "removal"
     }
   },
+  "discuss": {
+    "heading": "Discussion",
+    "discuss": "Discuss on GitHub",
+    "discussShort": "Discuss",
+    "discussTitle": "GitHub discussions of measure {id}",
+    "start": "Start a discussion",
+    "hint": "Measures are discussed in GitHub Discussions of the koregen-macc repo (a GitHub account is needed). Search by the measure id {id}.",
+    "tooltipHint": "Click the bar: details and GitHub discussion"
+  },
   "collab": {
     "threadTitle": "Review",
     "discuss": "Discuss this assumption",
