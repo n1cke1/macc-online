@@ -229,7 +229,15 @@ async function loadSource(): Promise<Source | null> {
 }
 
 async function main(): Promise<number> {
-  const src = await loadSource();
+  let src: Source | null;
+  try {
+    src = await loadSource();
+  } catch (e) {
+    // A paused or unreachable backend must not break the build: the committed snapshot stays.
+    if (offline) throw e;
+    console.warn(`bake-from-supabase: Supabase unreachable (${(e as Error).message}) — keeping committed model.data.json snapshot.`);
+    return 0;
+  }
   if (!src) {
     console.log('bake-from-supabase: no Supabase creds (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY) — keeping committed model.data.json snapshot. (`--offline` rebakes from the committed bundle.)');
     return 0;
