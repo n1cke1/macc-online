@@ -6,7 +6,7 @@
 // query) via sessionStorage.
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLocale } from 'next-intl';
-import { collabEnabled, authProviders } from '@/lib/config';
+import { collabEnabled, authProviders, mcpConnectorUrl } from '@/lib/config';
 import { useAuth, signInWithProvider, signInWithEmail } from '@/lib/supabase/auth';
 
 const PROVIDER_LABEL: Record<string, string> = { linkedin_oidc: 'LinkedIn', google: 'Google' };
@@ -29,16 +29,26 @@ export default function ConnectClient() {
   const [redirecting, setRedirecting] = useState(false);
 
   // Capture txn+cb (persist across the provider redirect, which drops the query string).
+  // The callback must be the Worker's own origin: the session token travels to `cb`.
+  const cbAllowed = (cb: string) => {
+    try {
+      return mcpConnectorUrl !== '' && new URL(cb).origin === new URL(mcpConnectorUrl).origin;
+    } catch {
+      return false;
+    }
+  };
+
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const txn = sp.get('txn') ?? undefined;
     const cb = sp.get('cb') ?? undefined;
-    if (txn && cb) {
+    if (txn && cb && cbAllowed(cb)) {
       sessionStorage.setItem('mcp_oauth', JSON.stringify({ txn, cb }));
       setParams({ txn, cb });
     } else {
       const saved = sessionStorage.getItem('mcp_oauth');
-      if (saved) setParams(JSON.parse(saved) as { txn: string; cb: string });
+      const p = saved ? (JSON.parse(saved) as { txn: string; cb: string }) : null;
+      if (p && cbAllowed(p.cb)) setParams(p);
     }
   }, []);
 
