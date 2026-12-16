@@ -7,7 +7,8 @@ Guidance for Claude Code (and human contributors) working in this repo.
 An **open, interactive, online MACC** (Marginal Abatement Cost Curve) tool for **Kazakhstan**, built
 from an existing Excel model (`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`). Anonymous users view a modern MACC chart,
 drill into projects, and **live-recalculate** by changing global assumptions (coal/gas/electricity price,
-WACC). Signed-in experts (LinkedIn / Google / email) leave **anchored review comments**. Bilingual
+WACC). Measures are discussed in **GitHub Discussions** of the public data repo `n1cke1/koregen-macc`
+(links from each bar and table row; repo/category in `src/lib/config.ts`). Bilingual
 **RU (primary) + EN**.
 
 **Status:** Concept/architecture plan **approved 2026-06-13**; implementation **just starting** (the ETL is
@@ -18,7 +19,7 @@ the first deliverable). The full approved plan is the source of truth for scope 
 
 1. **Openness as architecture.** A **static core with zero backend dependency** (chart + recalc +
    drill-down + URL scenarios + exports) + an **optional, self-hostable collaboration layer**. If the
-   backend is down/absent, the tool still fully works (comments just hidden). **The static core must never
+   backend is down/absent, the tool still fully works. **The static core must never
    import the Supabase client** — collaboration is lazy-loaded and feature-flagged via env.
 2. **Publish the trust anchor.** The curve is now baked from the **measure-notation graph**
    (`data/kz/library/{graph,measures}.seed.json`, mirrored in Supabase) via `scripts/bake-from-supabase.ts`,
@@ -38,9 +39,8 @@ in Claude's project memory (`MEMORY.md`).
   GPLv3 — fine, we're open); v2 = port to native typed TS, validated against v1's golden snapshot.
 - **Frontend:** Vite + React + TS (or Next.js *static export*) — must build to a **static bundle** (no
   server runtime). **Visx** for the chart, **Zustand** for state, URL-encoded scenarios, **i18n** RU/EN.
-- **Collaboration (optional):** **Supabase** (Postgres + Auth + RLS) — LinkedIn + Google + email magic-link;
-  comments anchored to curve / project / scenario / **assumption**; thread status open/accepted/rejected/wontfix;
-  **email** notifications (not Realtime). Supabase is OSS/self-hostable.
+- **Discussion:** GitHub Discussions in `n1cke1/koregen-macc` (W2, decision Q2). The Supabase comment
+  layer is removed from the page; Supabase is paused for good (auth/connect/MCP code paths go in W5).
 - **Hosting:** **Cloudflare Pages** for the static core (free, unlimited bandwidth); GitHub Pages for the
   published artifacts. Runs at **$0/month** on free tiers; only optional cost is a custom domain (~$12/yr).
 

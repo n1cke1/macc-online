@@ -2,7 +2,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { fmtMt, fmtMac, fmtPct } from '@/lib/format';
 import { useScenario } from '@/store';
-import Commentable from '@/components/collab/Commentable';
 
 export default function KpiStrip() {
   const locale = useLocale();
@@ -23,9 +22,7 @@ export default function KpiStrip() {
       {items.map((it) => (
         <div key={it.key} className="rounded-lg border border-line bg-white px-4 py-3">
           <div className="text-xs text-muted">{it.label}</div>
-          <Commentable id={`kpi:${it.key}`} label={it.label}>
-            <div className="mt-1 text-lg font-semibold tabular-nums">{it.value}</div>
-          </Commentable>
+          <div className="mt-1 text-lg font-semibold tabular-nums">{it.value}</div>
         </div>
       ))}
     </div>

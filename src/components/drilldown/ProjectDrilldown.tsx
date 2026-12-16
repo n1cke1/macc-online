@@ -1,14 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { dataset, sectorLabel, pick, itemAnchorKey } from '@/lib/data';
+import { dataset, sectorLabel, pick } from '@/lib/data';
 import type { CostItem, PhysicalItem, LocalInput } from '@data/schema';
 import { fmt, fmtMac, fmtInt, fmtMt, fmtPct, formatUnit } from '@/lib/format';
 import { citationEn } from '@/lib/citations';
 import { useUi, useScenario } from '@/store';
-import AnchorComments from '@/components/collab/AnchorComments';
 import DiscussLinks from '@/components/macc/DiscussLinks';
-import Commentable from '@/components/collab/Commentable';
 
 export default function ProjectDrilldown() {
   const locale = useLocale() as 'ru' | 'en';
@@ -46,9 +44,7 @@ export default function ProjectDrilldown() {
           <div key={r.key} className="flex justify-between gap-4 py-2 text-sm">
             <dt className="text-muted">{r.label}</dt>
             <dd className="text-right font-medium tabular-nums">
-              <Commentable id={`project:${p.id}:${r.key}`} label={`${pick(p.name, locale)} · ${r.label}`}>
-                {r.value}
-              </Commentable>
+              {r.value}
             </dd>
           </div>
         ))}
@@ -82,8 +78,6 @@ export default function ProjectDrilldown() {
       <p className="mt-4 rounded-md bg-slate-50 px-3 py-2 text-xs text-muted">{t('provenance')}</p>
 
       <DiscussLinks id={p.id} name={p.name} />
-
-      <AnchorComments type="project" id={String(p.id)} />
     </div>
   );
 }
@@ -110,9 +104,7 @@ function CostBreakdown({
         {items.map((it) => (
           <li key={it.cell} className="flex justify-between gap-3 px-3 py-1.5 text-sm">
             <span className="text-slate-700">{pick(it.label, locale)}</span>
-            <Commentable id={`project:${projectId}:item:${itemAnchorKey(it.label)}`} label={pick(it.label, locale)}>
-              <span className={`tabular-nums ${it.value < 0 ? 'text-green-600' : ''}`}>{num(it.value)}</span>
-            </Commentable>
+            <span className={`tabular-nums ${it.value < 0 ? 'text-green-600' : ''}`}>{num(it.value)}</span>
           </li>
         ))}
         <li className="flex justify-between gap-3 bg-slate-50 px-3 py-1.5 text-sm font-semibold">
@@ -223,45 +215,43 @@ function AssumptionRow({
         {pick(it.label, locale)}
         {it.source && <span className="block truncate text-xs text-muted">{citationEn(it.source, locale)}</span>}
       </span>
-      <Commentable id={`project:${projectId}:item:${itemAnchorKey(it.label)}`} label={pick(it.label, locale)}>
-        <div className="shrink-0 text-right">
-          <div className="flex items-baseline justify-end gap-1">
-            <input
-              type="number"
-              step="any"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onBlur={commit}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-                else if (e.key === 'Escape') setDraft(String(current));
-              }}
-              aria-label={pick(it.label, locale)}
-              className={`w-20 rounded border px-1.5 py-0.5 text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-sky-400 ${
-                isOverridden
-                  ? 'border-sky-300 bg-sky-50 text-sky-800'
-                  : 'border-line bg-white text-slate-800'
-              }`}
-            />
-            {it.unit && <span className="text-xs text-muted">{formatUnit(it.unit, locale)}</span>}
-          </div>
-          {isOverridden && (
-            <div className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-muted">
-              <span className="tabular-nums">
-                {t('baselineLabel')} {num(baseline)}
-              </span>
-              <button
-                onClick={() => clearOverride(it.cell)}
-                aria-label={t('resetItem')}
-                title={t('resetItem')}
-                className="rounded px-1 text-sky-600 transition hover:bg-sky-50"
-              >
-                ↺
-              </button>
-            </div>
-          )}
+      <div className="shrink-0 text-right">
+        <div className="flex items-baseline justify-end gap-1">
+          <input
+            type="number"
+            step="any"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onBlur={commit}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+              else if (e.key === 'Escape') setDraft(String(current));
+            }}
+            aria-label={pick(it.label, locale)}
+            className={`w-20 rounded border px-1.5 py-0.5 text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-sky-400 ${
+              isOverridden
+                ? 'border-sky-300 bg-sky-50 text-sky-800'
+                : 'border-line bg-white text-slate-800'
+            }`}
+          />
+          {it.unit && <span className="text-xs text-muted">{formatUnit(it.unit, locale)}</span>}
         </div>
-      </Commentable>
+        {isOverridden && (
+          <div className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-muted">
+            <span className="tabular-nums">
+              {t('baselineLabel')} {num(baseline)}
+            </span>
+            <button
+              onClick={() => clearOverride(it.cell)}
+              aria-label={t('resetItem')}
+              title={t('resetItem')}
+              className="rounded px-1 text-sky-600 transition hover:bg-sky-50"
+            >
+              ↺
+            </button>
+          </div>
+        )}
+      </div>
     </li>
   );
 }
@@ -286,12 +276,10 @@ function PhysicalScale({
         {items.map((it) => (
           <li key={it.cell} className="flex justify-between gap-3 px-3 py-1.5 text-sm">
             <span className="text-slate-700">{pick(it.label, locale)}</span>
-            <Commentable id={`project:${projectId}:item:${itemAnchorKey(it.label)}`} label={pick(it.label, locale)}>
-              <span className="shrink-0 tabular-nums">
-                {fmt(it.value, locale, { maximumFractionDigits: Math.abs(it.value) < 100 ? 1 : 0 })}{' '}
-                <span className="text-muted">{formatUnit(it.unit, locale)}</span>
-              </span>
-            </Commentable>
+            <span className="shrink-0 tabular-nums">
+              {fmt(it.value, locale, { maximumFractionDigits: Math.abs(it.value) < 100 ? 1 : 0 })}{' '}
+              <span className="text-muted">{formatUnit(it.unit, locale)}</span>
+            </span>
           </li>
         ))}
       </ul>

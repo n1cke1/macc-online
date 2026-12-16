@@ -14,8 +14,6 @@ import GlobalAssumptionsPanel from '@/components/assumptions/GlobalAssumptionsPa
 import ExportBar from '@/components/assumptions/ExportBar';
 import ScenarioUrlSync from '@/components/assumptions/ScenarioUrlSync';
 import CommunityLoader from '@/components/macc/CommunityLoader';
-import AuthButtonGate from '@/components/collab/AuthButtonGate';
-import AllComments from '@/components/collab/AllComments';
 import MeasureDrilldownGate from '@/components/measure/MeasureDrilldownGate';
 import McpConnectPanel from '@/components/measure/McpConnectPanel';
 import ConnectAiGate from '@/components/measure/ConnectAiGate';
@@ -45,7 +43,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
         <div className="flex items-center gap-2">
           <ConnectAiGate />
-          <AuthButtonGate />
           <LocaleSwitch />
         </div>
       </header>
@@ -93,10 +90,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <section className="sm:hidden">
           <MaccChart />
         </section>
-
-        {/* Global comments feed — every comment, tagged with its anchor (collab
-            layer; renders nothing when backend off) */}
-        <AllComments className="rounded-lg border border-line bg-white p-4" />
       </div>
 
       <footer className="mt-6 flex justify-center border-t border-line pt-4">

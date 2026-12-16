@@ -106,15 +106,14 @@ abatement in 2035 against the 2022 BTR1 baseline.
 - 🔗 **URL-encoded scenarios** — share a link and the other person sees exactly your assumption set.
 - 📤 **Exports**: scenario → JSON, curve → SVG/CSV, measures → CSV.
 - 🌐 **Bilingual** RU (primary) / EN.
-- 💬 **Optional collaboration layer** (LinkedIn / Google / e-mail sign-in; anchored review comments
-  on the curve / project / scenario / a specific assumption) — feature-flagged off; the core works
-  without it.
+- 💬 **Discussion on GitHub** — each measure links to GitHub Discussions of the public data repo
+  [`n1cke1/koregen-macc`](https://github.com/n1cke1/koregen-macc/discussions) (a GitHub account is
+  needed to comment). The old Supabase comment layer is retired.
 
 ## Architecture
 
 1. **Static core, zero backend.** Chart, recalc, drill-down, URL scenarios and exports run as a pure
-   static bundle. If the collaboration backend is absent, the tool still fully works (comments just
-   hidden). The core **never** imports the Supabase client.
+   static bundle with no backend. The core **never** imports the Supabase client.
 2. **Fully verifiable, open information.** The curve is third-party verifiable — the source data, the
    ETL and tests are published (below).
 

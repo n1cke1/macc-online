@@ -5,7 +5,6 @@ import { assumptions, pick } from '@/lib/data';
 import type { Assumption } from '@data/schema';
 import { fmt, formatUnit } from '@/lib/format';
 import { useScenario } from '@/store';
-import AnchorComments from '@/components/collab/AnchorComments';
 
 /** The shared, globally-editable assumptions surfaced here: unit CAPEX
  * (MACC!E45..E57). Centralized on the «Допущения» sheet; an edit shifts the
@@ -167,8 +166,6 @@ export default function GlobalAssumptionsPanel() {
               </div>
             ))}
           </div>
-          {/* Group-level comment anchor keeps the panel commentable without 17 threads. */}
-          <AnchorComments type="assumption" id="globals" collapsible className="mt-3" />
         </div>
       )}
     </section>

@@ -1,9 +1,9 @@
-// Feature-flag boundary between the static core and the optional collaboration
-// layer. The core NEVER imports `src/lib/supabase` directly; it imports only
-// this module and the gated `<AnchorComments>` entry-point. When the Supabase
-// env vars are absent (the default), `collabEnabled` is false and the whole
-// collaboration layer — auth, comments, Supabase client — is never loaded, so
-// the tool stays fully functional as a zero-backend static bundle.
+// Feature-flag boundary between the static core and the optional Supabase layer
+// (sign-in for measure authoring / the AI connector; retired in W5). The core NEVER
+// imports `src/lib/supabase` directly; it imports only this module and lazy gates.
+// When the Supabase env vars are absent (the default), `collabEnabled` is false and
+// auth + the Supabase client are never loaded, so the tool stays fully functional as
+// a zero-backend static bundle. Comments moved to GitHub Discussions (W2, see below).
 //
 // NEXT_PUBLIC_* vars are inlined at build time by Next.js, so this resolves to a
 // constant in the static export — no runtime backend probe.
