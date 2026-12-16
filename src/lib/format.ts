@@ -59,6 +59,8 @@ const UNIT_EN_EXACT: Record<string, string> = {
   '$/м²': '$/m²',
   '$/т': '$/t',
   '$/т CO₂/год': '$/t CO₂/yr',
+  '$/(т CO₂/год)': '$/(t CO₂/yr)',
+  '$/(тыс. м³/год)': '$/(thousand m³/yr)',
   '$/тыс. м³': '$/thousand m³',
   '$/тыс.м³': '$/thousand m³',
   '$/тыс.м³/год': '$/thousand m³/yr',
@@ -92,6 +94,7 @@ const UNIT_EN_EXACT: Record<string, string> = {
   'тыс. т CO₂/год': 'thousand t CO₂/yr',
   // shares of a CAPEX line
   'доля': 'fraction',
+  'коэф.': 'factor',
   'доля от CAPEX ГТЭС': 'fraction of gas-turbine plant CAPEX',
   'доля от CAPEX восстановления': 'fraction of restoration CAPEX',
   'доля от CAPEX дегазации': 'fraction of degasification CAPEX',
