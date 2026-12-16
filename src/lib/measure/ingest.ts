@@ -180,6 +180,17 @@ export function ingest(
 ): IngestResult {
   const errors = schemaErrors(input);
   const warnings: string[] = [];
+  // W4c — see_also labels must be non-empty (kept out of the schema: `minLength` makes the
+  // standalone ajv output require a runtime helper, which the copied validator cannot load).
+  const seeAlso = (input as { see_also?: unknown })?.see_also;
+  if (Array.isArray(seeAlso)) {
+    seeAlso.forEach((l, i) => {
+      const lab = (l as { label?: { ru?: unknown; en?: unknown } })?.label;
+      for (const k of ['ru', 'en'] as const) {
+        if (lab && typeof lab[k] === 'string' && !(lab[k] as string).trim()) errors.push(`see_also[${i}].label.${k} is empty`);
+      }
+    });
+  }
 
   const { doc, dropped } = dropOrphanSources(input as Measure);
 

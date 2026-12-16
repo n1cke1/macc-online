@@ -69,6 +69,7 @@ for (const path of ['briefs/cbam', '/briefs/cbam/', '/Briefs', '/briefs?x=1', 'h
   ok(schemaErr(withLinks([{ ...good, path }])).length > 0, `bad path '${path}' is rejected`);
 ok(schemaErr(withLinks([{ ...good, label: { ru: 'x' } }])).length > 0, 'label needs ru and en');
 ok(schemaErr(withLinks([{ ...good, extra: 1 }])).length > 0, 'unknown link key is rejected');
+ok(ingest(withLinks([{ ...good, label: { ru: ' ', en: 'x' } }]), library).errors.some((e) => e.includes('label.ru is empty')), 'empty label is rejected');
 
 console.log(`\n${failures === 0 ? 'PASS' : `FAIL (${failures})`}`);
 process.exit(failures === 0 ? 0 : 1);

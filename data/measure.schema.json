@@ -127,7 +127,7 @@
       "properties": {
         "site": { "enum": ["koregen"], "description": "koregen = koregen-energy.com." },
         "path": { "type": "string", "pattern": "^(/[a-z0-9]+(-[a-z0-9]+)*)+$", "description": "Route path: starts with '/', lowercase segments, no trailing slash, query or hash, e.g. '/briefs/cbam'." },
-        "label": { "type": "object", "required": ["ru", "en"], "additionalProperties": false, "properties": { "ru": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } } }
+        "label": { "type": "object", "required": ["ru", "en"], "additionalProperties": false, "properties": { "ru": { "type": "string" }, "en": { "type": "string" } } }
       }
     },
     "localized": {
