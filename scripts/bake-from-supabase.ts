@@ -24,6 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { loadLibrary, loadMeasures } from '../src/lib/measure/load-supabase';
 import { compute } from '../src/lib/measure/compute';
+import { validate } from '../src/lib/measure/validate';
 import type { Library, Measure } from '../src/lib/measure/schema';
 import type { Assumption, Dataset, MaccPoint } from '../data/schema';
 
@@ -190,6 +191,24 @@ function parity(baked: MaccPoint[], prevPath: URL): { lines: string[]; mismatche
 
 interface Source { library: Library; measures: Measure[]; label: string }
 
+/** Why a `published` measure must not be on the public curve, or null when it may. */
+function publishBlocker(m: Measure, library: Library): string | null {
+  let capex: number;
+  try {
+    capex = compute(m, library).capex;
+  } catch (e) {
+    return `does not compute: ${e instanceof Error ? e.message : String(e)}`;
+  }
+  if (Math.abs(capex) < 1e-9) return 'CAPEX = 0';
+  try {
+    const v = validate(m, library, []);
+    if (!v.eligibleForModel) return `not model-eligible (${v.missing.join('; ') || 'gating check failed'})`;
+  } catch (e) {
+    return `validate failed: ${e instanceof Error ? e.message : String(e)}`;
+  }
+  return null;
+}
+
 /** The committed bake inputs: measure documents + library from the bundle(s) in data/<country>/. */
 function loadCommitted(): Source {
   const files = ['measures.bundle.json', 'measures.preview.json']
@@ -220,8 +239,21 @@ async function main(): Promise<number> {
   if (offHorizon.length) {
     console.warn(`WARNING: measures off the ${HORIZON_YEAR} horizon: ${offHorizon.map((m) => `${m.id}=${m.horizon_year}`).join(', ')}`);
   }
-  const published = all.filter((m) => m.scope === 'published');
-  const drafts = all.filter((m) => m.scope !== 'published');
+  // W1d guard: a measure marked published reaches the public curve only if it computes, is
+  // model-eligible (validate → готово) and has a non-zero CAPEX. kz-27 was published with
+  // CAPEX = 0 once; anything like it is held back into the preview with the reason.
+  const heldBack: Array<{ id: string; reason: string }> = [];
+  const published: Measure[] = [];
+  for (const m of all.filter((x) => x.scope === 'published')) {
+    const reason = publishBlocker(m, library);
+    if (reason) heldBack.push({ id: m.id, reason });
+    else published.push(m);
+  }
+  if (heldBack.length) {
+    console.warn(`WARNING: published but held back from the public curve: ${heldBack.map((h) => `${h.id} (${h.reason})`).join('; ')}`);
+  }
+  const heldIds = new Set(heldBack.map((h) => h.id));
+  const drafts = all.filter((m) => m.scope !== 'published' || heldIds.has(m.id));
 
   // Public curve = `published` only (W1c). Drafts go to the preview bundle below — they are
   // not anchored in the published version and never reach the page.
@@ -303,6 +335,7 @@ async function main(): Promise<number> {
     measures: drafts,
     projects: previewBars,
     uncomputable,
+    heldBack,
   };
 
   if (checkOnly) {

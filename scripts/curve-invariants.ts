@@ -1,11 +1,14 @@
 // Invariants of the committed public curve — `npm run curve-invariants`.
 // Plain TS, no framework; exits non-zero on failure. Pins what a reader of the curve relies on:
 //   • one horizon: every bar and every measure document is abatement in 2035 vs the 2022 BTR1 baseline;
-//   • the public curve + bundle hold published measures only; drafts live in the preview bundle.
+//   • the public curve + bundle hold published measures only; drafts live in the preview bundle;
+//   • no published measure has CAPEX = 0, and every one is model-eligible (kz-27 class, W1d).
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import type { Dataset } from '../data/schema';
 import type { Library, Measure } from '../src/lib/measure/schema';
+import { compute } from '../src/lib/measure/compute';
+import { validate } from '../src/lib/measure/validate';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')) as T;
 const data = read<Dataset>('data/kz/model.data.json');
@@ -25,17 +28,28 @@ ok(data.projects.every((p) => p.horizonYear === 2035), 'every bar has horizonYea
 ok(bundle.measures.every((m) => m.horizon_year === 2035), 'every bundled measure has horizon_year 2035');
 
 console.log('published only (drafts in the preview bundle)');
-const preview = read<{ modelVersion: string; measures: Measure[]; projects: Array<{ id: number }> }>('data/kz/measures.preview.json');
+const preview = read<{ modelVersion: string; measures: Measure[]; projects: Array<{ id: number }>; heldBack: Array<{ id: string }> }>('data/kz/measures.preview.json');
+const heldIds = new Set(preview.heldBack.map((h) => h.id));
 const draftIds = new Set(preview.measures.map((m) => m.id));
 const numericId = (id: string) => Number(id.match(/(\d+)$/)?.[1]);
 ok(bundle.measures.every((m) => m.scope === 'published'), `public bundle: every measure published (${bundle.measures.length})`);
 ok(bundle.measures.every((m) => !draftIds.has(m.id)), 'public bundle has no draft ids');
-ok(preview.measures.every((m) => m.scope !== 'published'), `preview bundle: drafts only (${[...draftIds].join(', ')})`);
+ok(preview.measures.every((m) => m.scope !== 'published' || heldIds.has(m.id)),
+  `preview bundle: drafts or held-back only (${[...draftIds].join(', ')})`);
 ok(data.projects.length === bundle.measures.length, `curve bars = published measures (${data.projects.length})`);
 ok(data.projects.every((p) => !preview.measures.some((m) => numericId(m.id) === p.id)), 'no draft bar on the public curve');
 // The preview must never reach the page: nothing under app/ or src/ may import it.
 const importers = execSync(`grep -rlE "(from|import\\()\\s*['\\"][^'\\"]*measures\\.preview" app src || true`, { cwd: new URL('..', import.meta.url) }).toString().trim();
 ok(importers === '', `no app/src module imports measures.preview.json${importers ? ` (${importers})` : ''}`);
+
+console.log('no CAPEX = 0, every published measure eligible');
+ok(data.projects.every((p) => Math.abs(p.capex) > 1e-9), 'no bar on the public curve has CAPEX = 0');
+const ineligible = bundle.measures.filter((m) => !validate(m, bundle.library, []).eligibleForModel).map((m) => m.id);
+ok(ineligible.length === 0, `every published measure is model-eligible${ineligible.length ? ` (not: ${ineligible.join(', ')})` : ''}`);
+const zeroCapex = bundle.measures.filter((m) => Math.abs(compute(m, bundle.library).capex) < 1e-9).map((m) => m.id);
+ok(zeroCapex.length === 0, `no published measure computes CAPEX = 0${zeroCapex.length ? ` (${zeroCapex.join(', ')})` : ''}`);
+const kz27 = preview.measures.find((m) => m.id === 'kz-27');
+ok(!bundle.measures.some((m) => m.id === 'kz-27') && kz27?.scope === 'draft', 'kz-27 stays a draft, off the public curve');
 
 console.log(failures ? `\nFAIL (${failures})` : '\nPASS');
 process.exit(failures ? 1 : 0);
