@@ -302,7 +302,7 @@ export function buildServer(deps: ServerDeps): McpServer {
     'resolve_ref',
     {
       title: 'Resolve ref',
-      description: 'Resolve one LIBRARY ref to its value AND its full audit chain in a single call: value, unit, owner, indicator key, provenance, and the plausibility corridor (if the indicator has a reference_ref). Supports sub:<subsector>#<key>, obj:<object>#<key>, prd:<product>#<key>, res:<resource>(#ef), glb:<key>. Measure-scoped refs (in:/bare keys) belong to compute_measure. Use it to check what a {ref} points at before reusing it.',
+      description: 'Resolve one LIBRARY ref to its value AND its full audit chain in a single call: value, unit, owner, indicator key, provenance, and the plausibility corridor (if the indicator has a reference_ref). Supports sub:<subsector>#<key>, obj:<object>#<key>, prd:<product>#<key>, res:<resource>(#ef), glb:<key>, kgn:<cc>#<key> (Koregen platform number: value, unit, label and its pinned source — repo, commit, path, json_path, sha256). Measure-scoped refs (in:/bare keys) belong to compute_measure. Use it to check what a {ref} points at before reusing it.',
       inputSchema: { ref: z.string().describe('a library ref, e.g. "sub:1.A.1.coal_power#max_emissions" or "res:coal#ef"') },
     },
     ({ ref }) => {

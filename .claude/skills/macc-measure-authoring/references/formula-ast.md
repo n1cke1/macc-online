@@ -40,6 +40,7 @@ indicator there propagates to every measure that names it:
 | `prd:<id>#<key>`   | product indicator (`carbon_footprint`, …)                                    |
 | `sub:<id>#<key>`   | subsector indicator (`max_emissions`, `max_capacity`, …)                     |
 | `glb:<key>`        | `library.globals[<key>]` (`discountRate`, `year`, …)                          |
+| `kgn:<cc>#<key>`   | Koregen platform number (`library.platform`, synced from Koregen `main`; `<cc>` = the measure's country), e.g. `kgn:kz#grid_ef_avg` |
 | `in:<key>`         | measure input `measure.inputs[<key>].value` (explicit form)                  |
 | bare `<key>`       | `measure.computed[<key>]` if present (recurses), else `measure.inputs[<key>]` |
 

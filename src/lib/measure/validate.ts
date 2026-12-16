@@ -270,7 +270,7 @@ function readPath(measure: Measure, path: string): unknown {
 /**
  * Resolve a `binding.ref` to its source value for drift comparison. The shared
  * `makeResolver` knows every prefix (`res:<id>#<key>`, `obj:<id>#<key>`,
- * `prd:<id>#<key>`, `sub:<id>#<key>`, `glb:<key>`, `in:<key>` plus bare keys);
+ * `prd:<id>#<key>`, `sub:<id>#<key>`, `glb:<key>`, `kgn:<cc>#<key>`, `in:<key>` plus bare keys);
  * what it does not know is JS paths into the measure document
  * (`created_technologies[0].capacity`), so we fall back to a path-walk for
  * refs containing `.` or `[`. Anything still unresolved returns undefined and

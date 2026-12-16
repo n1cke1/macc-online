@@ -29,6 +29,7 @@ import {
   dimEqual,
 } from './dimensions';
 import { getTemplate, bindTemplateSymbolic } from './templates';
+import { platformRow } from './compute';
 import type { IndicatorOwnerKind, Library, Measure } from './schema';
 
 /** Abatement is a CO₂ flow per year; either explicit (rate) or already time-integrated (stock). */
@@ -93,6 +94,14 @@ function dimOfRef(ref: string, ctx: Ctx): Tagged {
   if (m) {
     const [, prefix, rest] = m;
     if (prefix === 'glb') return { dim: {} }; // globals (discountRate, year) are scalar
+    // Koregen platform number: dimension from its unit; no carrier (e.g. grid electricity EF).
+    if (prefix === 'kgn') {
+      let unit: string;
+      try { unit = platformRow(ref, rest, library).unit; } catch (e) {
+        throw new DimensionError(e instanceof Error ? e.message : String(e));
+      }
+      return { dim: dimOfUnit(unit, ref, library.units) };
+    }
     if (prefix === 'in') return { dim: dimOfBareKey(rest, ctx, ref) };
     const owner_kind = INDICATOR_PREFIX[prefix];
     if (owner_kind) {

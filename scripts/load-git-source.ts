@@ -28,6 +28,8 @@ export const SECTIONS: Array<{ key: keyof Library; file: string; scope: 'global'
   { key: 'globals', file: 'globals.yaml', scope: 'country' },
   { key: 'units', file: 'units.yaml', scope: 'global' },
   { key: 'bridges', file: 'bridges.yaml', scope: 'global' },
+  // W4a1 — Koregen platform numbers (`kgn:<cc>#<key>`), synced from Koregen main by koregen-macc.
+  { key: 'platform', file: 'platform.yaml', scope: 'country' },
 ];
 
 export interface GitSource {
