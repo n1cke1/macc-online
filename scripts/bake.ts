@@ -180,6 +180,18 @@ interface Source {
   provenance?: BakeProvenance;
 }
 
+/** `provenance_rollup` = the weakest confidence along the measure's source chain (inputs + sources);
+ *  Supabase used to fill it, the git tree does not — the drilldown badge reads it. */
+function withProvenanceRollup(m: Measure): Measure {
+  const rank = { low: 0, medium: 1, high: 2 } as const;
+  const levels = [...Object.values(m.inputs ?? {}), ...Object.values(m.sources ?? {})]
+    .map((x) => x?.provenance?.confidence)
+    .filter((c): c is keyof typeof rank => !!c && c in rank);
+  if (!levels.length) return m;
+  const weakest = levels.reduce((a, b) => (rank[b] < rank[a] ? b : a));
+  return { ...m, provenance_rollup: weakest };
+}
+
 /** Why a `published` measure must not be on the public curve, or null when it may. */
 function publishBlocker(m: Measure, library: Library): string | null {
   // The schema gate first: a document that does not pass ingest (unknown keys, wrong types)
@@ -266,6 +278,7 @@ function main(): number {
   // has no row order, so the bundles must not depend on the order a source returns them in.
   const all = src.measures
     .map(withHorizon)
+    .map(withProvenanceRollup)
     .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
   const offHorizon = all.filter((m) => m.horizon_year !== HORIZON_YEAR);
   if (offHorizon.length) {
