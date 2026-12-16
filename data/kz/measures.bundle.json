@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-aae613dc7e8f",
+  "modelVersion": "kz-1eec77a07c47",
   "library": {
     "resources": {
       "renewable": {
@@ -123,7 +123,7 @@
       "coal": {
         "id": "coal",
         "name": {
-          "ru": "Coal",
+          "ru": "Уголь",
           "en": "Coal"
         },
         "unit": "tCO₂/MWh",
@@ -133,7 +133,7 @@
       "gas": {
         "id": "gas",
         "name": {
-          "ru": "Natural gas",
+          "ru": "Природный газ",
           "en": "Natural gas"
         },
         "unit": "tCO₂/MWh",
@@ -987,12 +987,12 @@
       "tech_coal_to_gas": {
         "id": "tech_coal_to_gas",
         "name": {
-          "ru": "Gas turbine / boiler equipment",
+          "ru": "Газотурбинное / котельное оборудование",
           "en": "Gas turbine / boiler equipment"
         },
         "kind": "modernization",
         "description": {
-          "ru": "Converting existing coal CHP/boilers to natural gas.",
+          "ru": "Перевод действующих угольных ТЭЦ и котельных на природный газ.",
           "en": "Converting existing coal CHP/boilers to natural gas."
         },
         "rules": {
@@ -1300,7 +1300,7 @@
       "prod_process_heat": {
         "id": "prod_process_heat",
         "name": {
-          "ru": "Industrial process heat",
+          "ru": "Промышленное технологическое тепло",
           "en": "Industrial process heat"
         },
         "unit": "тыс. Гкал",
@@ -2785,7 +2785,7 @@
         {
           "id": "1.A.2.industry_energy",
           "label": {
-            "ru": "Industrial energy use (manufacturing & construction)",
+            "ru": "Энергопотребление промышленности (обрабатывающая промышленность и строительство)",
             "en": "Industrial energy use (manufacturing & construction)"
           }
         }
@@ -3174,6 +3174,13 @@
         },
         "scale": 1
       },
+      "МВт(т)": {
+        "dim": {
+          "energy": 1,
+          "time": -1
+        },
+        "scale": 1
+      },
       "кВт": {
         "dim": {
           "energy": 1,
@@ -3275,6 +3282,20 @@
           "time": -1
         },
         "scale": 0.00011415525114155251
+      },
+      "tCO₂/Гкал": {
+        "dim": {
+          "mass_co2": 1,
+          "energy": -1
+        },
+        "scale": 0.8598452278589853
+      },
+      "кг CO₂/ГДж": {
+        "dim": {
+          "mass_co2": 1,
+          "energy": -1
+        },
+        "scale": 0.0036
       },
       "ГДж/т": {
         "dim": {
@@ -10470,8 +10491,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "537ae85eb52b982750f442328b637d142e3ab50f",
+    "maccOnlineSha": "25cd7f00269ca2bfbf36c03ce6a9d261209ccf1d",
     "dataRepo": "koregen-macc",
-    "dataSha": "10ff59d9c8a267460f2d487877409d915aa171cd"
+    "dataSha": "74759089ff2ed0eec7b609171ec4db5443c04b71"
   }
 }
