@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "country": "kz",
-  "modelVersion": "kz-de09a0f6e3a6",
+  "modelVersion": "kz-34a90aae985e",
   "meta": {
-    "sourceFile": "git:koregen-macc@90feaa06c86c96bddfb294acbedb5d15abe58f78",
-    "sourceDate": "2026-12-16",
+    "sourceFile": "git:koregen-macc@03ad7fc3a8690209f0deaf3f2617d74c36c1df8d",
+    "sourceDate": "2026-12-17",
     "discountRate": 0.12,
     "totalEmissionsMt": 353,
     "totalEmissionsExclLulucfMt": 348.8,
@@ -1269,160 +1269,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 6,
-      "sector": "1.A.1",
-      "variant": null,
-      "name": {
-        "en": "Heat pumps for district heating",
-        "ru": "Тепловые насосы для централизованного теплоснабжения"
-      },
-      "capex": 1352.6845034246574,
-      "opex": 24.69117857142856,
-      "durationYrs": 20,
-      "abatementKt": 5225,
-      "npv": 1537.1138697821486,
-      "discCo2Kt": 39027.8429371117,
-      "mac": 39.38505830975614,
-      "cumAbatementStartKt": 21479.6,
-      "cumAbatementEndKt": 26704.6,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Тепловые насосы",
-            "en": "Heat pumps"
-          },
-          "value": 1040.5265410958903,
-          "cell": "obj_kz6_0"
-        },
-        {
-          "label": {
-            "ru": "Модернизация тепловых сетей",
-            "en": "Heat-network upgrade"
-          },
-          "value": 312.15796232876704,
-          "cell": "obj_kz6_1"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Эксплуатация и ТО",
-            "en": "O&M"
-          },
-          "value": 27.053690068493147,
-          "cell": "res_kz6_0"
-        },
-        {
-          "label": {
-            "ru": "Снижение OPEX котельных и ТЭЦ",
-            "en": "OPEX reduction of boilers & CHP"
-          },
-          "value": -27.053690068493147,
-          "cell": "res_kz6_1"
-        },
-        {
-          "label": {
-            "ru": "Электроэнергия",
-            "en": "Electricity"
-          },
-          "value": 78.12867857142855,
-          "cell": "res_kz6_2"
-        },
-        {
-          "label": {
-            "ru": "Экономия угля",
-            "en": "Coal savings"
-          },
-          "value": -53.43749999999999,
-          "cell": "res_kz6_3"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Тепловые насосы",
-            "en": "Heat pumps"
-          },
-          "value": 594.5865949119374,
-          "unit": "МВт(э)",
-          "cell": "obj_kz6_0"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "cop",
-            "en": "cop"
-          },
-          "value": 3.5,
-          "unit": "COP",
-          "source": "COP промышленного ТН, зимний режим (Расчёты in_6_2)",
-          "cell": "in:kz-6#cop"
-        },
-        {
-          "label": {
-            "ru": "heat_cf",
-            "en": "heat_cf"
-          },
-          "value": 0.3,
-          "unit": "доля",
-          "source": "КИУМ по теплу, отопительный сезон (Расчёты in_6_5)",
-          "cell": "in:kz-6#heat_cf"
-        },
-        {
-          "label": {
-            "ru": "lifetime",
-            "en": "lifetime"
-          },
-          "value": 20,
-          "unit": "лет",
-          "source": "Срок службы / срок проекта",
-          "cell": "in:kz-6#lifetime"
-        },
-        {
-          "label": {
-            "ru": "ef_boiler",
-            "en": "ef_boiler"
-          },
-          "value": 0.55,
-          "unit": "тCO₂/Гкал",
-          "source": "Emission factor (workbook globals, MACC sheet)",
-          "cell": "in:kz-6#ef_boiler"
-        },
-        {
-          "label": {
-            "ru": "heat_kgcal",
-            "en": "heat_kgcal"
-          },
-          "value": 9500,
-          "unit": "тыс. Гкал/год",
-          "source": "Engineering premise (workbook «Расчёты»)",
-          "cell": "in:kz-6#heat_kgcal"
-        },
-        {
-          "label": {
-            "ru": "net_factor",
-            "en": "net_factor"
-          },
-          "value": 0.3,
-          "unit": "доля",
-          "source": "Модернизация теплосетей, % от CAPEX ТН (Расчёты in_6_3)",
-          "cell": "in:kz-6#net_factor"
-        },
-        {
-          "label": {
-            "ru": "loss_reduction",
-            "en": "loss_reduction"
-          },
-          "value": 0.1,
-          "unit": "доля",
-          "source": "Снижение потерь в теплосетях (Расчёты in_6_6)",
-          "cell": "in:kz-6#loss_reduction"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 25,
       "sector": "5",
       "variant": null,
@@ -1437,8 +1283,8 @@
       "npv": 107.04908298296624,
       "discCo2Kt": 2688.999704757936,
       "mac": 39.81000176145531,
-      "cumAbatementStartKt": 26704.6,
-      "cumAbatementEndKt": 27064.6,
+      "cumAbatementStartKt": 21479.6,
+      "cumAbatementEndKt": 21839.6,
       "capexItems": [
         {
           "label": {
@@ -1555,8 +1401,8 @@
       "npv": 8068.930213459473,
       "discCo2Kt": 167295.42784887305,
       "mac": 48.23162424228695,
-      "cumAbatementStartKt": 27064.6,
-      "cumAbatementEndKt": 48394.761999999995,
+      "cumAbatementStartKt": 21839.6,
+      "cumAbatementEndKt": 43169.761999999995,
       "capexItems": [
         {
           "label": {
@@ -1683,8 +1529,8 @@
       "npv": 361.1036793533473,
       "discCo2Kt": 6927.458212193932,
       "mac": 52.126431988823995,
-      "cumAbatementStartKt": 48394.761999999995,
-      "cumAbatementEndKt": 49254.761999999995,
+      "cumAbatementStartKt": 43169.761999999995,
+      "cumAbatementEndKt": 44029.761999999995,
       "capexItems": [
         {
           "label": {
@@ -1783,8 +1629,8 @@
       "npv": 12007.279931052568,
       "discCo2Kt": 221232.9935618273,
       "mac": 54.27436359168973,
-      "cumAbatementStartKt": 49254.761999999995,
-      "cumAbatementEndKt": 77461.962,
+      "cumAbatementStartKt": 44029.761999999995,
+      "cumAbatementEndKt": 72236.962,
       "capexItems": [
         {
           "label": {
@@ -1980,8 +1826,8 @@
       "npv": 4603.4108503896805,
       "discCo2Kt": 74246.57498474067,
       "mac": 62.001659353792206,
-      "cumAbatementStartKt": 77461.962,
-      "cumAbatementEndKt": 86679.20337931032,
+      "cumAbatementStartKt": 72236.962,
+      "cumAbatementEndKt": 81454.20337931032,
       "capexItems": [
         {
           "label": {
@@ -2146,8 +1992,8 @@
       "npv": 6312.132190147816,
       "discCo2Kt": 101158.37622652369,
       "mac": 62.39851236849705,
-      "cumAbatementStartKt": 86679.20337931032,
-      "cumAbatementEndKt": 100222.16337931032,
+      "cumAbatementStartKt": 81454.20337931032,
+      "cumAbatementEndKt": 94997.16337931032,
       "capexItems": [
         {
           "label": {
@@ -2217,6 +2063,160 @@
           "unit": "лет",
           "source": "Срок службы / срок проекта",
           "cell": "in:kz-9#lifetime"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
+      "id": 6,
+      "sector": "1.A.1",
+      "variant": null,
+      "name": {
+        "en": "Heat pumps for district heating",
+        "ru": "Тепловые насосы для централизованного теплоснабжения"
+      },
+      "capex": 2459.4263698630134,
+      "opex": 24.69117857142856,
+      "durationYrs": 20,
+      "abatementKt": 5225,
+      "npv": 2643.8557362205047,
+      "discCo2Kt": 39027.8429371117,
+      "mac": 67.74280967771483,
+      "cumAbatementStartKt": 94997.16337931032,
+      "cumAbatementEndKt": 100222.16337931032,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Тепловые насосы",
+            "en": "Heat pumps"
+          },
+          "value": 1891.8664383561643,
+          "cell": "obj_kz6_0"
+        },
+        {
+          "label": {
+            "ru": "Модернизация тепловых сетей",
+            "en": "Heat-network upgrade"
+          },
+          "value": 567.5599315068492,
+          "cell": "obj_kz6_1"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Эксплуатация и ТО",
+            "en": "O&M"
+          },
+          "value": 27.053690068493147,
+          "cell": "res_kz6_0"
+        },
+        {
+          "label": {
+            "ru": "Снижение OPEX котельных и ТЭЦ",
+            "en": "OPEX reduction of boilers & CHP"
+          },
+          "value": -27.053690068493147,
+          "cell": "res_kz6_1"
+        },
+        {
+          "label": {
+            "ru": "Электроэнергия",
+            "en": "Electricity"
+          },
+          "value": 78.12867857142855,
+          "cell": "res_kz6_2"
+        },
+        {
+          "label": {
+            "ru": "Экономия угля",
+            "en": "Coal savings"
+          },
+          "value": -53.43749999999999,
+          "cell": "res_kz6_3"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Тепловые насосы",
+            "en": "Heat pumps"
+          },
+          "value": 1081.0665362035224,
+          "unit": "МВт(э)",
+          "cell": "obj_kz6_0"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "cop",
+            "en": "cop"
+          },
+          "value": 3.5,
+          "unit": "COP",
+          "source": "COP промышленного ТН, зимний режим (Расчёты in_6_2)",
+          "cell": "in:kz-6#cop"
+        },
+        {
+          "label": {
+            "ru": "heat_cf",
+            "en": "heat_cf"
+          },
+          "value": 0.3,
+          "unit": "доля",
+          "source": "КИУМ по теплу, отопительный сезон (Расчёты in_6_5)",
+          "cell": "in:kz-6#heat_cf"
+        },
+        {
+          "label": {
+            "ru": "lifetime",
+            "en": "lifetime"
+          },
+          "value": 20,
+          "unit": "лет",
+          "source": "Срок службы / срок проекта",
+          "cell": "in:kz-6#lifetime"
+        },
+        {
+          "label": {
+            "ru": "ef_boiler",
+            "en": "ef_boiler"
+          },
+          "value": 0.55,
+          "unit": "тCO₂/Гкал",
+          "source": "Emission factor (workbook globals, MACC sheet)",
+          "cell": "in:kz-6#ef_boiler"
+        },
+        {
+          "label": {
+            "ru": "heat_kgcal",
+            "en": "heat_kgcal"
+          },
+          "value": 9500,
+          "unit": "тыс. Гкал/год",
+          "source": "Engineering premise (workbook «Расчёты»)",
+          "cell": "in:kz-6#heat_kgcal"
+        },
+        {
+          "label": {
+            "ru": "net_factor",
+            "en": "net_factor"
+          },
+          "value": 0.3,
+          "unit": "доля",
+          "source": "Модернизация теплосетей, % от CAPEX ТН (Расчёты in_6_3)",
+          "cell": "in:kz-6#net_factor"
+        },
+        {
+          "label": {
+            "ru": "loss_reduction",
+            "en": "loss_reduction"
+          },
+          "value": 0.1,
+          "unit": "доля",
+          "source": "Снижение потерь в теплосетях (Расчёты in_6_6)",
+          "cell": "in:kz-6#loss_reduction"
         }
       ],
       "horizonYear": 2035
@@ -3761,17 +3761,17 @@
     }
   ],
   "totals": {
-    "capexMUsd": 101157.77640783353,
+    "capexMUsd": 102264.51827427188,
     "abatementKt": 192588.7939496859,
-    "npvMUsd": 138301.14943256535,
+    "npvMUsd": 139407.8912990037,
     "discCo2Kt": 1486107.4725510802,
-    "weightedAvgMac": 93.06268354546053,
+    "weightedAvgMac": 93.80740886774055,
     "noRegretsAbatementKt": 12609.6
   },
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "de7137e2697fc9bf51ed685d7f6b064807e13ba3",
+    "maccOnlineSha": "6f2d50a61af535cb7558331ff1a381eb9b8eace8",
     "dataRepo": "koregen-macc",
-    "dataSha": "90feaa06c86c96bddfb294acbedb5d15abe58f78"
+    "dataSha": "03ad7fc3a8690209f0deaf3f2617d74c36c1df8d"
   }
 }

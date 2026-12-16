@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-de09a0f6e3a6",
+  "modelVersion": "kz-34a90aae985e",
   "library": {
     "resources": {
       "renewable": {
@@ -5505,7 +5505,7 @@
                     "op": "mul",
                     "args": [
                       {
-                        "ref": "abatement_kt"
+                        "ref": "heat_kgcal"
                       },
                       1000,
                       1.163
@@ -11008,8 +11008,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "de7137e2697fc9bf51ed685d7f6b064807e13ba3",
+    "maccOnlineSha": "6f2d50a61af535cb7558331ff1a381eb9b8eace8",
     "dataRepo": "koregen-macc",
-    "dataSha": "90feaa06c86c96bddfb294acbedb5d15abe58f78"
+    "dataSha": "03ad7fc3a8690209f0deaf3f2617d74c36c1df8d"
   }
 }
