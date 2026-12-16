@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-9af4d5ecfb8e",
+  "modelVersion": "kz-e2d24bbd4931",
   "library": {
     "resources": {
       "renewable": {
@@ -4162,7 +4162,7 @@
                 ]
               },
               {
-                "ref": "res:coal#ef"
+                "ref": "kgn:kz#grid_ef_avg"
               },
               0.001
             ]
@@ -4253,8 +4253,8 @@
           "ref": "abatement_kt"
         },
         "formula_label": {
-          "en": "capacity × 8760 × CF × (1−curtailment) × EF_coal × 10⁻³",
-          "ru": "мощность × 8760 × КИУМ × (1−curtailment) × EF_угля × 10⁻³"
+          "en": "capacity × 8760 × CF × (1−curtailment) × EF_grid × 10⁻³",
+          "ru": "мощность × 8760 × КИУМ × (1−curtailment) × EF_сети × 10⁻³"
         }
       },
       "materials": [
@@ -4920,14 +4920,14 @@
               "ref": "gen_mwh"
             },
             {
-              "ref": "res:coal#ef"
+              "ref": "kgn:kz#grid_ef_avg"
             },
             0.001
           ]
         },
         "formula_label": {
-          "en": "nuclear generation × EF_coal × 10⁻³",
-          "ru": "выработка АЭС × EF_угля × 10⁻³"
+          "en": "nuclear generation × EF_grid × 10⁻³",
+          "ru": "выработка АЭС × EF_сети × 10⁻³"
         }
       },
       "materials": [
@@ -6402,14 +6402,14 @@
               "ref": "cf"
             },
             {
-              "ref": "res:coal#ef"
+              "ref": "kgn:kz#grid_ef_avg"
             },
             0.001
           ]
         },
         "formula_label": {
-          "en": "capacity × 8760 × CF × EF_coal × 10⁻³",
-          "ru": "мощность × 8760 × КИУМ × EF_угля × 10⁻³"
+          "en": "capacity × 8760 × CF × EF_grid × 10⁻³",
+          "ru": "мощность × 8760 × КИУМ × EF_сети × 10⁻³"
         }
       },
       "materials": [
@@ -10693,8 +10693,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "9e0be9d6accae1e150cb20b4c9b524f6cee55112",
+    "maccOnlineSha": "68bcf0e8bc7cb7b4c8af9fe8d677fa8f5a2804fc",
     "dataRepo": "koregen-macc",
-    "dataSha": "53dcb204d8f917102c1e4295ee829cea4f326951"
+    "dataSha": "5c98c56cf005894dc491feb5153abe49995ddde3"
   }
 }

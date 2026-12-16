@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "country": "kz",
-  "modelVersion": "kz-9af4d5ecfb8e",
+  "modelVersion": "kz-e2d24bbd4931",
   "meta": {
-    "sourceFile": "git:koregen-macc@53dcb204d8f917102c1e4295ee829cea4f326951",
+    "sourceFile": "git:koregen-macc@5c98c56cf005894dc491feb5153abe49995ddde3",
     "sourceDate": "2026-12-16",
     "discountRate": 0.12,
     "totalEmissionsMt": 353,
@@ -1269,134 +1269,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 3,
-      "sector": "1.A.1",
-      "variant": null,
-      "name": {
-        "en": "Renewables: solar and wind power plants",
-        "ru": "ВИЭ: солнечные и ветровые станции"
-      },
-      "capex": 9200,
-      "opex": -144.21136363636361,
-      "durationYrs": 25,
-      "abatementKt": 27593.999999999996,
-      "npv": 8068.930213459473,
-      "discCo2Kt": 216423.58065830925,
-      "mac": 37.28304553928781,
-      "cumAbatementStartKt": 21479.6,
-      "cumAbatementEndKt": 49073.59999999999,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Renewables",
-            "en": "Renewables"
-          },
-          "value": 8000,
-          "cell": "obj_kz3_0"
-        },
-        {
-          "label": {
-            "ru": "Grid & connection",
-            "en": "Grid & connection"
-          },
-          "value": 1200,
-          "cell": "obj_kz3_1"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Renewables O&M",
-            "en": "Renewables O&M"
-          },
-          "value": 138,
-          "cell": "res_kz3_0"
-        },
-        {
-          "label": {
-            "ru": "Coal savings",
-            "en": "Coal savings"
-          },
-          "value": -282.2113636363636,
-          "cell": "res_kz3_1"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Renewables",
-            "en": "Renewables"
-          },
-          "value": 10000,
-          "unit": "МВт",
-          "cell": "obj_kz3_0"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "cf",
-            "en": "cf"
-          },
-          "value": 0.35,
-          "unit": "доля",
-          "source": "Средневзвешенный КИУМ ВИЭ РК (микс ВЭС~0.4/СЭС~0.17) ≈0.35",
-          "cell": "in:kz-3#cf"
-        },
-        {
-          "label": {
-            "ru": "cap_mw",
-            "en": "cap_mw"
-          },
-          "value": 10000,
-          "unit": "МВт",
-          "source": "Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше",
-          "cell": "in:kz-3#cap_mw"
-        },
-        {
-          "label": {
-            "ru": "lifetime",
-            "en": "lifetime"
-          },
-          "value": 25,
-          "unit": "лет",
-          "source": "Срок службы / срок проекта ВИЭ (СЭС/ВЭС)",
-          "cell": "in:kz-3#lifetime"
-        },
-        {
-          "label": {
-            "ru": "curtailment",
-            "en": "curtailment"
-          },
-          "value": 0.1,
-          "unit": "доля",
-          "source": "Ограничение выдачи мощности ВИЭ (curtailment) при росте доли ВИЭ в сети РК",
-          "cell": "in:kz-3#curtailment"
-        },
-        {
-          "label": {
-            "ru": "grid_factor",
-            "en": "grid_factor"
-          },
-          "value": 0.15,
-          "unit": "доля",
-          "source": "Затраты на сети и подключение, % от CAPEX оборудования (Расчёты in_3_4)",
-          "cell": "in:kz-3#grid_factor"
-        },
-        {
-          "label": {
-            "ru": "solar_share",
-            "en": "solar_share"
-          },
-          "value": 0.25,
-          "unit": "доля",
-          "source": "Доля солнца в ВИЭ-миксе (Расчёты in_3_3)",
-          "cell": "in:kz-3#solar_share"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 6,
       "sector": "1.A.1",
       "variant": null,
@@ -1411,8 +1283,8 @@
       "npv": 1537.1138697821486,
       "discCo2Kt": 39027.8429371117,
       "mac": 39.38505830975614,
-      "cumAbatementStartKt": 49073.59999999999,
-      "cumAbatementEndKt": 54298.59999999999,
+      "cumAbatementStartKt": 21479.6,
+      "cumAbatementEndKt": 26704.6,
       "capexItems": [
         {
           "label": {
@@ -1565,8 +1437,8 @@
       "npv": 107.04908298296624,
       "discCo2Kt": 2688.999704757936,
       "mac": 39.81000176145531,
-      "cumAbatementStartKt": 54298.59999999999,
-      "cumAbatementEndKt": 54658.59999999999,
+      "cumAbatementStartKt": 26704.6,
+      "cumAbatementEndKt": 27064.6,
       "capexItems": [
         {
           "label": {
@@ -1669,59 +1541,67 @@
       "horizonYear": 2035
     },
     {
-      "id": 9,
-      "sector": "1.A.2",
+      "id": 3,
+      "sector": "1.A.1",
       "variant": null,
       "name": {
-        "en": "Waste-heat recovery (flue-gas heat recuperation)",
-        "ru": "Утилизация ВЭР (рекуперация тепла отходящих газов)"
+        "en": "Renewables: solar and wind power plants",
+        "ru": "ВИЭ: солнечные и ветровые станции"
       },
-      "capex": 6250,
-      "opex": 8.318181818181813,
-      "durationYrs": 20,
-      "abatementKt": 17520,
-      "npv": 6312.132190147816,
-      "discCo2Kt": 130864.65229821952,
-      "mac": 48.23405006084822,
-      "cumAbatementStartKt": 54658.59999999999,
-      "cumAbatementEndKt": 72178.59999999999,
+      "capex": 9200,
+      "opex": -144.21136363636361,
+      "durationYrs": 25,
+      "abatementKt": 21330.161999999997,
+      "npv": 8068.930213459473,
+      "discCo2Kt": 167295.42784887305,
+      "mac": 48.23162424228695,
+      "cumAbatementStartKt": 27064.6,
+      "cumAbatementEndKt": 48394.761999999995,
       "capexItems": [
         {
           "label": {
-            "ru": "Generators",
-            "en": "Generators"
+            "ru": "Renewables",
+            "en": "Renewables"
           },
-          "value": 6250,
-          "cell": "obj_kz9_0"
+          "value": 8000,
+          "cell": "obj_kz3_0"
+        },
+        {
+          "label": {
+            "ru": "Grid & connection",
+            "en": "Grid & connection"
+          },
+          "value": 1200,
+          "cell": "obj_kz3_1"
         }
       ],
       "opexItems": [
         {
           "label": {
-            "ru": "O&M",
-            "en": "O&M"
+            "ru": "Renewables O&M",
+            "en": "Renewables O&M"
           },
-          "value": 187.5,
-          "cell": "res_kz9_0"
+          "value": 138,
+          "cell": "res_kz3_0"
         },
         {
           "label": {
             "ru": "Coal savings",
             "en": "Coal savings"
           },
-          "value": -179.1818181818182,
-          "cell": "res_kz9_1"
+          "value": -282.2113636363636,
+          "cell": "res_kz3_1"
         }
       ],
       "physicalItems": [
         {
           "label": {
-            "ru": "Generators",
-            "en": "Generators"
+            "ru": "Renewables",
+            "en": "Renewables"
           },
-          "value": 2500,
+          "value": 10000,
           "unit": "МВт",
-          "cell": "obj_kz9_0"
+          "cell": "obj_kz3_0"
         }
       ],
       "localInputs": [
@@ -1730,30 +1610,60 @@
             "ru": "cf",
             "en": "cf"
           },
-          "value": 0.8,
+          "value": 0.35,
           "unit": "доля",
-          "source": "Engineering premise (workbook «Расчёты»)",
-          "cell": "in:kz-9#cf"
+          "source": "Средневзвешенный КИУМ ВИЭ РК (микс ВЭС~0.4/СЭС~0.17) ≈0.35",
+          "cell": "in:kz-3#cf"
         },
         {
           "label": {
             "ru": "cap_mw",
             "en": "cap_mw"
           },
-          "value": 2500,
+          "value": 10000,
           "unit": "МВт",
-          "source": "Engineering premise (workbook «Расчёты»)",
-          "cell": "in:kz-9#cap_mw"
+          "source": "Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше",
+          "cell": "in:kz-3#cap_mw"
         },
         {
           "label": {
             "ru": "lifetime",
             "en": "lifetime"
           },
-          "value": 20,
+          "value": 25,
           "unit": "лет",
-          "source": "Срок службы / срок проекта",
-          "cell": "in:kz-9#lifetime"
+          "source": "Срок службы / срок проекта ВИЭ (СЭС/ВЭС)",
+          "cell": "in:kz-3#lifetime"
+        },
+        {
+          "label": {
+            "ru": "curtailment",
+            "en": "curtailment"
+          },
+          "value": 0.1,
+          "unit": "доля",
+          "source": "Ограничение выдачи мощности ВИЭ (curtailment) при росте доли ВИЭ в сети РК",
+          "cell": "in:kz-3#curtailment"
+        },
+        {
+          "label": {
+            "ru": "grid_factor",
+            "en": "grid_factor"
+          },
+          "value": 0.15,
+          "unit": "доля",
+          "source": "Затраты на сети и подключение, % от CAPEX оборудования (Расчёты in_3_4)",
+          "cell": "in:kz-3#grid_factor"
+        },
+        {
+          "label": {
+            "ru": "solar_share",
+            "en": "solar_share"
+          },
+          "value": 0.25,
+          "unit": "доля",
+          "source": "Доля солнца в ВИЭ-миксе (Расчёты in_3_3)",
+          "cell": "in:kz-3#solar_share"
         }
       ],
       "horizonYear": 2035
@@ -1773,8 +1683,8 @@
       "npv": 361.1036793533473,
       "discCo2Kt": 6927.458212193932,
       "mac": 52.126431988823995,
-      "cumAbatementStartKt": 72178.59999999999,
-      "cumAbatementEndKt": 73038.59999999999,
+      "cumAbatementStartKt": 48394.761999999995,
+      "cumAbatementEndKt": 49254.761999999995,
       "capexItems": [
         {
           "label": {
@@ -1873,8 +1783,8 @@
       "npv": 12007.279931052568,
       "discCo2Kt": 221232.9935618273,
       "mac": 54.27436359168973,
-      "cumAbatementStartKt": 73038.59999999999,
-      "cumAbatementEndKt": 101245.79999999999,
+      "cumAbatementStartKt": 49254.761999999995,
+      "cumAbatementEndKt": 77461.962,
       "capexItems": [
         {
           "label": {
@@ -2070,8 +1980,8 @@
       "npv": 4603.4108503896805,
       "discCo2Kt": 74246.57498474067,
       "mac": 62.001659353792206,
-      "cumAbatementStartKt": 101245.79999999999,
-      "cumAbatementEndKt": 110463.0413793103,
+      "cumAbatementStartKt": 77461.962,
+      "cumAbatementEndKt": 86679.20337931032,
       "capexItems": [
         {
           "label": {
@@ -2222,6 +2132,96 @@
       "horizonYear": 2035
     },
     {
+      "id": 9,
+      "sector": "1.A.2",
+      "variant": null,
+      "name": {
+        "en": "Waste-heat recovery (flue-gas heat recuperation)",
+        "ru": "Утилизация ВЭР (рекуперация тепла отходящих газов)"
+      },
+      "capex": 6250,
+      "opex": 8.318181818181813,
+      "durationYrs": 20,
+      "abatementKt": 13542.960000000001,
+      "npv": 6312.132190147816,
+      "discCo2Kt": 101158.37622652369,
+      "mac": 62.39851236849705,
+      "cumAbatementStartKt": 86679.20337931032,
+      "cumAbatementEndKt": 100222.16337931032,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Generators",
+            "en": "Generators"
+          },
+          "value": 6250,
+          "cell": "obj_kz9_0"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "O&M",
+            "en": "O&M"
+          },
+          "value": 187.5,
+          "cell": "res_kz9_0"
+        },
+        {
+          "label": {
+            "ru": "Coal savings",
+            "en": "Coal savings"
+          },
+          "value": -179.1818181818182,
+          "cell": "res_kz9_1"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Generators",
+            "en": "Generators"
+          },
+          "value": 2500,
+          "unit": "МВт",
+          "cell": "obj_kz9_0"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "cf",
+            "en": "cf"
+          },
+          "value": 0.8,
+          "unit": "доля",
+          "source": "Engineering premise (workbook «Расчёты»)",
+          "cell": "in:kz-9#cf"
+        },
+        {
+          "label": {
+            "ru": "cap_mw",
+            "en": "cap_mw"
+          },
+          "value": 2500,
+          "unit": "МВт",
+          "source": "Engineering premise (workbook «Расчёты»)",
+          "cell": "in:kz-9#cap_mw"
+        },
+        {
+          "label": {
+            "ru": "lifetime",
+            "en": "lifetime"
+          },
+          "value": 20,
+          "unit": "лет",
+          "source": "Срок службы / срок проекта",
+          "cell": "in:kz-9#lifetime"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
       "id": 17,
       "sector": "1.B",
       "variant": null,
@@ -2236,8 +2236,8 @@
       "npv": 3279.2758454831014,
       "discCo2Kt": 38318.245792800575,
       "mac": 85.58000966994237,
-      "cumAbatementStartKt": 110463.0413793103,
-      "cumAbatementEndKt": 115593.0413793103,
+      "cumAbatementStartKt": 100222.16337931032,
+      "cumAbatementEndKt": 105352.16337931032,
       "capexItems": [
         {
           "label": {
@@ -2364,8 +2364,8 @@
       "npv": 239.21569556032276,
       "discCo2Kt": 2782.588894178262,
       "mac": 85.96875235893103,
-      "cumAbatementStartKt": 115593.0413793103,
-      "cumAbatementEndKt": 115947.8213793103,
+      "cumAbatementStartKt": 105352.16337931032,
+      "cumAbatementEndKt": 105706.94337931032,
       "capexItems": [
         {
           "label": {
@@ -2466,8 +2466,8 @@
       "npv": 1004.7341233468627,
       "discCo2Kt": 10057.396990571344,
       "mac": 99.90001630529108,
-      "cumAbatementStartKt": 115947.8213793103,
-      "cumAbatementEndKt": 117727.8213793103,
+      "cumAbatementStartKt": 105706.94337931032,
+      "cumAbatementEndKt": 107486.94337931032,
       "capexItems": [
         {
           "label": {
@@ -2582,8 +2582,8 @@
       "npv": 9111.765611890663,
       "discCo2Kt": 91176.49217775042,
       "mac": 99.93547014428995,
-      "cumAbatementStartKt": 117727.8213793103,
-      "cumAbatementEndKt": 129352.8213793103,
+      "cumAbatementStartKt": 107486.94337931032,
+      "cumAbatementEndKt": 119111.94337931032,
       "capexItems": [
         {
           "label": {
@@ -2764,8 +2764,8 @@
       "npv": 25703.254375370303,
       "discCo2Kt": 221294.17004690142,
       "mac": 116.14971316199933,
-      "cumAbatementStartKt": 129352.8213793103,
-      "cumAbatementEndKt": 157567.8213793103,
+      "cumAbatementStartKt": 119111.94337931032,
+      "cumAbatementEndKt": 147326.94337931034,
       "capexItems": [
         {
           "label": {
@@ -2910,8 +2910,8 @@
       "npv": 211.4587616369549,
       "discCo2Kt": 1798.068225218762,
       "mac": 117.60330262842376,
-      "cumAbatementStartKt": 157567.8213793103,
-      "cumAbatementEndKt": 157831.8213793103,
+      "cumAbatementStartKt": 147326.94337931034,
+      "cumAbatementEndKt": 147590.94337931034,
       "capexItems": [
         {
           "label": {
@@ -3028,8 +3028,8 @@
       "npv": 2655.5297556050946,
       "discCo2Kt": 16941.180482059433,
       "mac": 156.74998317958293,
-      "cumAbatementStartKt": 157831.8213793103,
-      "cumAbatementEndKt": 159991.8213793103,
+      "cumAbatementStartKt": 147590.94337931034,
+      "cumAbatementEndKt": 149750.94337931034,
       "capexItems": [
         {
           "label": {
@@ -3138,8 +3138,8 @@
       "npv": 9465.015396237588,
       "discCo2Kt": 56184.908174479846,
       "mac": 168.4618824479411,
-      "cumAbatementStartKt": 159991.8213793103,
-      "cumAbatementEndKt": 166966.8213793103,
+      "cumAbatementStartKt": 149750.94337931034,
+      "cumAbatementEndKt": 156725.94337931034,
       "capexItems": [
         {
           "label": {
@@ -3259,114 +3259,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 5,
-      "sector": "1.A.1",
-      "variant": null,
-      "name": {
-        "en": "Nuclear power (replacing baseload coal)",
-        "ru": "Атомная энергетика (замещение базовой угольной нагрузки)"
-      },
-      "capex": 36036,
-      "opex": 261.9638181818181,
-      "durationYrs": 60,
-      "abatementKt": 26805.600000000002,
-      "npv": 38216.5997334267,
-      "discCo2Kt": 223131.1355134301,
-      "mac": 171.2741686429793,
-      "cumAbatementStartKt": 166966.8213793103,
-      "cumAbatementEndKt": 193772.4213793103,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Nuclear plant construction",
-            "en": "Nuclear plant construction"
-          },
-          "value": 36036,
-          "cell": "obj_kz5_0"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Nuclear O&M",
-            "en": "Nuclear O&M"
-          },
-          "value": 402.084,
-          "cell": "res_kz5_0"
-        },
-        {
-          "label": {
-            "ru": "Nuclear fuel",
-            "en": "Nuclear fuel"
-          },
-          "value": 134.028,
-          "cell": "res_kz5_1"
-        },
-        {
-          "label": {
-            "ru": "Coal savings",
-            "en": "Coal savings"
-          },
-          "value": -274.14818181818185,
-          "cell": "res_kz5_2"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Nuclear plant construction",
-            "en": "Nuclear plant construction"
-          },
-          "value": 3600,
-          "unit": "МВт",
-          "cell": "obj_kz5_0"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "kium",
-            "en": "kium"
-          },
-          "value": 0.85,
-          "unit": "доля",
-          "source": "КИУМ АЭС — типовой для PWR (Расчёты!C183)",
-          "cell": "in:kz-5#kium"
-        },
-        {
-          "label": {
-            "ru": "cap_mw",
-            "en": "cap_mw"
-          },
-          "value": 3600,
-          "unit": "МВт",
-          "source": "Установленная мощность АЭС (Расчёты!C191)",
-          "cell": "in:kz-5#cap_mw"
-        },
-        {
-          "label": {
-            "ru": "lifetime",
-            "en": "lifetime"
-          },
-          "value": 60,
-          "unit": "лет",
-          "source": "Срок службы / срок проекта",
-          "cell": "in:kz-5#lifetime"
-        },
-        {
-          "label": {
-            "ru": "escalation",
-            "en": "escalation"
-          },
-          "value": 1.3,
-          "unit": "",
-          "source": "Эскалация CAPEX (Расчёты!C182)",
-          "cell": "in:kz-5#escalation"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 24,
       "sector": "4",
       "variant": null,
@@ -3381,8 +3273,8 @@
       "npv": 3094.1254204110774,
       "discCo2Kt": 16915.88633210146,
       "mac": 182.91240314965475,
-      "cumAbatementStartKt": 193772.4213793103,
-      "cumAbatementEndKt": 195872.4213793103,
+      "cumAbatementStartKt": 156725.94337931034,
+      "cumAbatementEndKt": 158825.94337931034,
       "capexItems": [
         {
           "label": {
@@ -3485,6 +3377,114 @@
       "horizonYear": 2035
     },
     {
+      "id": 5,
+      "sector": "1.A.1",
+      "variant": null,
+      "name": {
+        "en": "Nuclear power (replacing baseload coal)",
+        "ru": "Атомная энергетика (замещение базовой угольной нагрузки)"
+      },
+      "capex": 36036,
+      "opex": 261.9638181818181,
+      "durationYrs": 60,
+      "abatementKt": 20720.7288,
+      "npv": 38216.5997334267,
+      "discCo2Kt": 172480.36775188145,
+      "mac": 221.57072269466926,
+      "cumAbatementStartKt": 158825.94337931034,
+      "cumAbatementEndKt": 179546.67217931035,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Nuclear plant construction",
+            "en": "Nuclear plant construction"
+          },
+          "value": 36036,
+          "cell": "obj_kz5_0"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Nuclear O&M",
+            "en": "Nuclear O&M"
+          },
+          "value": 402.084,
+          "cell": "res_kz5_0"
+        },
+        {
+          "label": {
+            "ru": "Nuclear fuel",
+            "en": "Nuclear fuel"
+          },
+          "value": 134.028,
+          "cell": "res_kz5_1"
+        },
+        {
+          "label": {
+            "ru": "Coal savings",
+            "en": "Coal savings"
+          },
+          "value": -274.14818181818185,
+          "cell": "res_kz5_2"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Nuclear plant construction",
+            "en": "Nuclear plant construction"
+          },
+          "value": 3600,
+          "unit": "МВт",
+          "cell": "obj_kz5_0"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "kium",
+            "en": "kium"
+          },
+          "value": 0.85,
+          "unit": "доля",
+          "source": "КИУМ АЭС — типовой для PWR (Расчёты!C183)",
+          "cell": "in:kz-5#kium"
+        },
+        {
+          "label": {
+            "ru": "cap_mw",
+            "en": "cap_mw"
+          },
+          "value": 3600,
+          "unit": "МВт",
+          "source": "Установленная мощность АЭС (Расчёты!C191)",
+          "cell": "in:kz-5#cap_mw"
+        },
+        {
+          "label": {
+            "ru": "lifetime",
+            "en": "lifetime"
+          },
+          "value": 60,
+          "unit": "лет",
+          "source": "Срок службы / срок проекта",
+          "cell": "in:kz-5#lifetime"
+        },
+        {
+          "label": {
+            "ru": "escalation",
+            "en": "escalation"
+          },
+          "value": 1.3,
+          "unit": "",
+          "source": "Эскалация CAPEX (Расчёты!C182)",
+          "cell": "in:kz-5#escalation"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
       "id": 1,
       "sector": "1.A.1",
       "variant": null,
@@ -3499,8 +3499,8 @@
       "npv": 8856.26113469623,
       "discCo2Kt": 35651.45254206091,
       "mac": 248.41235078003564,
-      "cumAbatementStartKt": 195872.4213793103,
-      "cumAbatementEndKt": 200645.39435228327,
+      "cumAbatementStartKt": 179546.67217931035,
+      "cumAbatementEndKt": 184319.6451522833,
       "capexItems": [
         {
           "label": {
@@ -3617,8 +3617,8 @@
       "npv": 4424.047656003694,
       "discCo2Kt": 14876.818723283315,
       "mac": 297.3786088473159,
-      "cumAbatementStartKt": 200645.39435228327,
-      "cumAbatementEndKt": 202829.67194968587,
+      "cumAbatementStartKt": 184319.6451522833,
+      "cumAbatementEndKt": 186503.9227496859,
       "capexItems": [
         {
           "label": {
@@ -3762,16 +3762,16 @@
   ],
   "totals": {
     "capexMUsd": 101157.77640783353,
-    "abatementKt": 202829.67194968587,
+    "abatementKt": 186503.9227496859,
     "npvMUsd": 138301.14943256535,
-    "discCo2Kt": 1564941.9014322122,
-    "weightedAvgMac": 88.37462228213975,
+    "discCo2Kt": 1435456.7047895317,
+    "weightedAvgMac": 96.34644428571828,
     "noRegretsAbatementKt": 12609.6
   },
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "9e0be9d6accae1e150cb20b4c9b524f6cee55112",
+    "maccOnlineSha": "68bcf0e8bc7cb7b4c8af9fe8d677fa8f5a2804fc",
     "dataRepo": "koregen-macc",
-    "dataSha": "53dcb204d8f917102c1e4295ee829cea4f326951"
+    "dataSha": "5c98c56cf005894dc491feb5153abe49995ddde3"
   }
 }
