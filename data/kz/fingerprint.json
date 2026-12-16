@@ -1,13 +1,13 @@
 {
-  "modelVersion": "kz-1eec77a07c47",
+  "modelVersion": "kz-c4e85380553b",
   "country": "kz",
-  "sourceFile": "git:koregen-macc@74759089ff2ed0eec7b609171ec4db5443c04b71",
+  "sourceFile": "git:koregen-macc@540426206d763544748f7b4dae5de7fdc8ed34ea",
   "sourceDate": "2026-12-16",
   "horizonYear": 2035,
   "baselineYear": 2022,
   "baselineSource": "UNFCCC BTR1",
-  "inputsSha256": "e0169aa80fbcbb2f698b1026eced1df813748862f70940cc50da1f8e101b017f",
-  "curveSha256": "44e3a97e6d0599968496570bbad5622c39e45c31f34e7dfd3a8573c701d2baf2",
+  "inputsSha256": "4408fec9ec06eb2aa01d0411ee75f0862fb371be957e40990dc83dd218180e4f",
+  "curveSha256": "91698219bc3fa60c88c556c36b6bf98424fe3d955c92d582ff5bbf6cd276174e",
   "publishedMeasures": [
     "kz-1",
     "kz-3",
@@ -32,13 +32,13 @@
     "kz-23",
     "kz-24",
     "kz-25",
-    "kz-26"
+    "kz-26",
+    "kz-28"
   ],
   "previewMeasures": [
     "kz-2",
     "kz-16",
-    "kz-27",
-    "kz-28"
+    "kz-27"
   ],
   "excelProvenance": {
     "file": "docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx",
@@ -47,11 +47,11 @@
     "excelVersion": "xlsx-106bb570869a",
     "role": "provenance of the seeded measures; not in the build path; pinned by measure-golden via model.excel.json"
   },
-  "display": "Model kz-1eec77a07c47 · abatement in 2035 vs 2022 BTR1 · baked 2026-12-16",
+  "display": "Model kz-c4e85380553b · abatement in 2035 vs 2022 BTR1 · baked 2026-12-16",
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "25cd7f00269ca2bfbf36c03ce6a9d261209ccf1d",
+    "maccOnlineSha": "9297964568234eec6fe0273f5a43e336cba9558f",
     "dataRepo": "koregen-macc",
-    "dataSha": "74759089ff2ed0eec7b609171ec4db5443c04b71"
+    "dataSha": "540426206d763544748f7b4dae5de7fdc8ed34ea"
   }
 }

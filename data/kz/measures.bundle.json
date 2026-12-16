@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-1eec77a07c47",
+  "modelVersion": "kz-c4e85380553b",
   "library": {
     "resources": {
       "renewable": {
@@ -114,7 +114,7 @@
       "res_kz28_0": {
         "id": "res_kz28_0",
         "name": {
-          "ru": "Net operating change (handling − rail tariff savings)",
+          "ru": "Чистое изменение операционных затрат (перевалка − экономия на ж/д тарифе)",
           "en": "Net operating change (handling − rail tariff savings)"
         },
         "unit": "mUSD/yr",
@@ -969,16 +969,16 @@
       "obj_kz28_0": {
         "id": "obj_kz28_0",
         "name": {
-          "ru": "Intermodal terminals & rolling stock",
+          "ru": "Интермодальные терминалы и подвижной состав",
           "en": "Intermodal terminals & rolling stock"
         },
         "kind": "infrastructure",
         "description": {
-          "ru": "Intermodal terminals and rail rolling stock receiving freight shifted off the roads.",
+          "ru": "Интермодальные терминалы и ж/д подвижной состав, принимающие груз, переведённый с автодорог.",
           "en": "Intermodal terminals and rail rolling stock receiving freight shifted off the roads."
         },
         "rules": {
-          "ru": "Modal-shift infrastructure: CAPEX is stated as a lump sum per shifted volume.",
+          "ru": "Инфраструктура модального сдвига: CAPEX задан единой суммой на переводимый объём.",
           "en": "Modal-shift infrastructure: CAPEX is stated as a lump sum per shifted volume."
         },
         "lifetimeYrs": 25,
@@ -1338,7 +1338,7 @@
       "prod_tkm": {
         "id": "prod_tkm",
         "name": {
-          "ru": "Freight turnover (tonne-km)",
+          "ru": "Грузооборот (т·км)",
           "en": "Freight turnover (tonne-km)"
         },
         "unit": "млрд ткм",
@@ -2794,7 +2794,7 @@
         {
           "id": "1.A.3.road",
           "label": {
-            "ru": "Road transport",
+            "ru": "Автомобильный транспорт",
             "en": "Road transport"
           }
         }
@@ -3384,6 +3384,12 @@
           "volume": -1
         },
         "scale": 0.001
+      },
+      "mUSD": {
+        "dim": {
+          "currency": 1
+        },
+        "scale": 1000000
       },
       "mUSD/yr": {
         "dim": {
@@ -10487,12 +10493,160 @@
           "technology_ref": "obj_kz26_0"
         }
       ]
+    },
+    {
+      "id": "kz-28",
+      "name": {
+        "en": "Freight modal shift from road to rail",
+        "ru": "Модальный сдвиг грузоперевозок с автодорог на ж/д"
+      },
+      "scope": "published",
+      "horizon_year": 2035,
+      "inputs": {
+        "lifetime": {
+          "unit": "лет",
+          "value": 25,
+          "provenance": {
+            "citation": "Срок жизни ж/д инфраструктуры/проекта",
+            "confidence": "high",
+            "source_type": "expert_estimate",
+            "geo_applicability": "global"
+          }
+        },
+        "opex_net": {
+          "unit": "mUSD/yr",
+          "value": 5,
+          "provenance": {
+            "citation": "Чистое изменение OPEX: перевалка/терминалы минус экономия на ж/д тарифе (почти нейтрально) — оценка",
+            "confidence": "low",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "int_improve": {
+          "unit": "доля",
+          "value": 0.73,
+          "provenance": {
+            "citation": "Улучшение удельных выбросов ж/д vs авто на ткм: ж/д ~20 vs грузовик ~75 гCO₂/ткм → 1−20/75≈0.73; центральноевропейский кейс −75.7% на сдвинутом потоке",
+            "confidence": "medium",
+            "source_type": "literature",
+            "geo_applicability": "global"
+          }
+        },
+        "shift_share": {
+          "unit": "доля",
+          "value": 0.18,
+          "provenance": {
+            "citation": "Доля автогрузооборота, переключаемая на ж/д на параллельных коридорах — сценарное допущение; в литературе реалистичны 10–20%",
+            "confidence": "low",
+            "source_type": "assumption",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "capex_terminals": {
+          "unit": "mUSD",
+          "value": 200,
+          "provenance": {
+            "citation": "Интермодальные терминалы + подвижной состав под сдвинутый объём ~6.5 млрд ткм — оценка, требует уточнения",
+            "confidence": "low",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        },
+        "road_freight_emissions": {
+          "unit": "Мт CO₂eq/год",
+          "value": 2.7,
+          "provenance": {
+            "citation": "Грузовой автотранспорт КЗ: грузооборот ~36 млрд ткм (БНС 2024: всего 514.5 − ж/д 327.9 − трубопровод 149.1 − морской 1.6) × EF тяжёлых дизельных грузовиков ~75 гCO₂/ткм ≈ 2.7 Мт",
+            "confidence": "medium",
+            "source_type": "expert_estimate",
+            "geo_applicability": "kz_specific"
+          }
+        }
+      },
+      "sectors": [
+        {
+          "sector_ref": "1.A.3",
+          "subsector_ref": "1.A.3.road"
+        }
+      ],
+      "sources": {},
+      "computed": {
+        "abate_kt": {
+          "label": {
+            "en": "abatement, kt/yr",
+            "ru": "снижение, кт/год"
+          },
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "road_freight_emissions"
+              },
+              {
+                "ref": "shift_share"
+              },
+              {
+                "ref": "int_improve"
+              },
+              1000
+            ]
+          }
+        },
+        "created_technologies[0].capex_musd": {
+          "label": {
+            "en": "CAPEX of terminals and rolling stock",
+            "ru": "CAPEX терминалов и подвижного состава"
+          },
+          "formula": {
+            "ref": "capex_terminals"
+          }
+        }
+      },
+      "abatement": {
+        "formula": {
+          "ref": "abate_kt"
+        },
+        "formula_label": {
+          "en": "road-freight emissions × shift share × intensity improvement × 1000",
+          "ru": "выбросы грузового автотранспорта × доля сдвига × улучшение интенсивности × 1000"
+        }
+      },
+      "materials": [
+        {
+          "side": "new",
+          "cost_musd": {
+            "ref": "opex_net"
+          },
+          "resource_ref": "res_kz28_0"
+        }
+      ],
+      "mechanism": "reduction",
+      "potential": {
+        "limit": {
+          "indicator_ref": "ind_road_emissions",
+          "consumption_ref": "road_freight_emissions"
+        },
+        "pool_ref": "sub:1.A.3.road#max_emissions",
+        "ceiling_dim": "activity"
+      },
+      "sector_ref": "1.A.3",
+      "product_ref": "prod_tkm",
+      "baseline_basis": "standalone",
+      "maturity_stage": "computed",
+      "schema_version": 1,
+      "mechanism_subtype": "demand_reduction",
+      "created_technologies": [
+        {
+          "technology_ref": "obj_kz28_0"
+        }
+      ]
     }
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "25cd7f00269ca2bfbf36c03ce6a9d261209ccf1d",
+    "maccOnlineSha": "9297964568234eec6fe0273f5a43e336cba9558f",
     "dataRepo": "koregen-macc",
-    "dataSha": "74759089ff2ed0eec7b609171ec4db5443c04b71"
+    "dataSha": "540426206d763544748f7b4dae5de7fdc8ed34ea"
   }
 }

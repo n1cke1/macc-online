@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "country": "kz",
-  "modelVersion": "kz-1eec77a07c47",
+  "modelVersion": "kz-c4e85380553b",
   "meta": {
-    "sourceFile": "git:koregen-macc@74759089ff2ed0eec7b609171ec4db5443c04b71",
+    "sourceFile": "git:koregen-macc@540426206d763544748f7b4dae5de7fdc8ed34ea",
     "sourceDate": "2026-12-16",
     "discountRate": 0.12,
     "totalEmissionsMt": 353,
@@ -2350,6 +2350,108 @@
       "horizonYear": 2035
     },
     {
+      "id": 28,
+      "sector": "1.A.3",
+      "variant": null,
+      "name": {
+        "en": "Freight modal shift from road to rail",
+        "ru": "Модальный сдвиг грузоперевозок с автодорог на ж/д"
+      },
+      "capex": 200,
+      "opex": 5,
+      "durationYrs": 25,
+      "abatementKt": 354.78,
+      "npv": 239.21569556032276,
+      "discCo2Kt": 2782.588894178262,
+      "mac": 85.96875235893103,
+      "cumAbatementStartKt": 115593.0413793103,
+      "cumAbatementEndKt": 115947.8213793103,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Интермодальные терминалы и подвижной состав",
+            "en": "Intermodal terminals & rolling stock"
+          },
+          "value": 200,
+          "cell": "obj_kz28_0"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Чистое изменение операционных затрат (перевалка − экономия на ж/д тарифе)",
+            "en": "Net operating change (handling − rail tariff savings)"
+          },
+          "value": 5,
+          "cell": "res_kz28_0"
+        }
+      ],
+      "physicalItems": [],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "lifetime",
+            "en": "lifetime"
+          },
+          "value": 25,
+          "unit": "лет",
+          "source": "Срок жизни ж/д инфраструктуры/проекта",
+          "cell": "in:kz-28#lifetime"
+        },
+        {
+          "label": {
+            "ru": "opex_net",
+            "en": "opex_net"
+          },
+          "value": 5,
+          "unit": "mUSD/yr",
+          "source": "Чистое изменение OPEX: перевалка/терминалы минус экономия на ж/д тарифе (почти нейтрально) — оценка",
+          "cell": "in:kz-28#opex_net"
+        },
+        {
+          "label": {
+            "ru": "int_improve",
+            "en": "int_improve"
+          },
+          "value": 0.73,
+          "unit": "доля",
+          "source": "Улучшение удельных выбросов ж/д vs авто на ткм: ж/д ~20 vs грузовик ~75 гCO₂/ткм → 1−20/75≈0.73; центральноевропейский кейс −75.7% на сдвинутом потоке",
+          "cell": "in:kz-28#int_improve"
+        },
+        {
+          "label": {
+            "ru": "shift_share",
+            "en": "shift_share"
+          },
+          "value": 0.18,
+          "unit": "доля",
+          "source": "Доля автогрузооборота, переключаемая на ж/д на параллельных коридорах — сценарное допущение; в литературе реалистичны 10–20%",
+          "cell": "in:kz-28#shift_share"
+        },
+        {
+          "label": {
+            "ru": "capex_terminals",
+            "en": "capex_terminals"
+          },
+          "value": 200,
+          "unit": "mUSD",
+          "source": "Интермодальные терминалы + подвижной состав под сдвинутый объём ~6.5 млрд ткм — оценка, требует уточнения",
+          "cell": "in:kz-28#capex_terminals"
+        },
+        {
+          "label": {
+            "ru": "road_freight_emissions",
+            "en": "road_freight_emissions"
+          },
+          "value": 2.7,
+          "unit": "Мт CO₂eq/год",
+          "source": "Грузовой автотранспорт КЗ: грузооборот ~36 млрд ткм (БНС 2024: всего 514.5 − ж/д 327.9 − трубопровод 149.1 − морской 1.6) × EF тяжёлых дизельных грузовиков ~75 гCO₂/ткм ≈ 2.7 Мт",
+          "cell": "in:kz-28#road_freight_emissions"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
       "id": 20,
       "sector": "3",
       "variant": null,
@@ -2364,8 +2466,8 @@
       "npv": 1004.7341233468627,
       "discCo2Kt": 10057.396990571344,
       "mac": 99.90001630529108,
-      "cumAbatementStartKt": 115593.0413793103,
-      "cumAbatementEndKt": 117373.0413793103,
+      "cumAbatementStartKt": 115947.8213793103,
+      "cumAbatementEndKt": 117727.8213793103,
       "capexItems": [
         {
           "label": {
@@ -2480,8 +2582,8 @@
       "npv": 9111.765611890663,
       "discCo2Kt": 91176.49217775042,
       "mac": 99.93547014428995,
-      "cumAbatementStartKt": 117373.0413793103,
-      "cumAbatementEndKt": 128998.0413793103,
+      "cumAbatementStartKt": 117727.8213793103,
+      "cumAbatementEndKt": 129352.8213793103,
       "capexItems": [
         {
           "label": {
@@ -2662,8 +2764,8 @@
       "npv": 25703.254375370303,
       "discCo2Kt": 221294.17004690142,
       "mac": 116.14971316199933,
-      "cumAbatementStartKt": 128998.0413793103,
-      "cumAbatementEndKt": 157213.0413793103,
+      "cumAbatementStartKt": 129352.8213793103,
+      "cumAbatementEndKt": 157567.8213793103,
       "capexItems": [
         {
           "label": {
@@ -2808,8 +2910,8 @@
       "npv": 211.4587616369549,
       "discCo2Kt": 1798.068225218762,
       "mac": 117.60330262842376,
-      "cumAbatementStartKt": 157213.0413793103,
-      "cumAbatementEndKt": 157477.0413793103,
+      "cumAbatementStartKt": 157567.8213793103,
+      "cumAbatementEndKt": 157831.8213793103,
       "capexItems": [
         {
           "label": {
@@ -2926,8 +3028,8 @@
       "npv": 2655.5297556050946,
       "discCo2Kt": 16941.180482059433,
       "mac": 156.74998317958293,
-      "cumAbatementStartKt": 157477.0413793103,
-      "cumAbatementEndKt": 159637.0413793103,
+      "cumAbatementStartKt": 157831.8213793103,
+      "cumAbatementEndKt": 159991.8213793103,
       "capexItems": [
         {
           "label": {
@@ -3036,8 +3138,8 @@
       "npv": 9465.015396237588,
       "discCo2Kt": 56184.908174479846,
       "mac": 168.4618824479411,
-      "cumAbatementStartKt": 159637.0413793103,
-      "cumAbatementEndKt": 166612.0413793103,
+      "cumAbatementStartKt": 159991.8213793103,
+      "cumAbatementEndKt": 166966.8213793103,
       "capexItems": [
         {
           "label": {
@@ -3171,8 +3273,8 @@
       "npv": 38216.5997334267,
       "discCo2Kt": 223131.1355134301,
       "mac": 171.2741686429793,
-      "cumAbatementStartKt": 166612.0413793103,
-      "cumAbatementEndKt": 193417.6413793103,
+      "cumAbatementStartKt": 166966.8213793103,
+      "cumAbatementEndKt": 193772.4213793103,
       "capexItems": [
         {
           "label": {
@@ -3279,8 +3381,8 @@
       "npv": 3094.1254204110774,
       "discCo2Kt": 16915.88633210146,
       "mac": 182.91240314965475,
-      "cumAbatementStartKt": 193417.6413793103,
-      "cumAbatementEndKt": 195517.6413793103,
+      "cumAbatementStartKt": 193772.4213793103,
+      "cumAbatementEndKt": 195872.4213793103,
       "capexItems": [
         {
           "label": {
@@ -3397,8 +3499,8 @@
       "npv": 8856.26113469623,
       "discCo2Kt": 35651.45254206091,
       "mac": 248.41235078003564,
-      "cumAbatementStartKt": 195517.6413793103,
-      "cumAbatementEndKt": 200290.6143522833,
+      "cumAbatementStartKt": 195872.4213793103,
+      "cumAbatementEndKt": 200645.39435228327,
       "capexItems": [
         {
           "label": {
@@ -3515,8 +3617,8 @@
       "npv": 4424.047656003694,
       "discCo2Kt": 14876.818723283315,
       "mac": 297.3786088473159,
-      "cumAbatementStartKt": 200290.6143522833,
-      "cumAbatementEndKt": 202474.8919496859,
+      "cumAbatementStartKt": 200645.39435228327,
+      "cumAbatementEndKt": 202829.67194968587,
       "capexItems": [
         {
           "label": {
@@ -3659,17 +3761,17 @@
     }
   ],
   "totals": {
-    "capexMUsd": 100957.77640783353,
-    "abatementKt": 202474.8919496859,
-    "npvMUsd": 138061.93373700502,
-    "discCo2Kt": 1562159.312538034,
-    "weightedAvgMac": 88.37890772657262,
+    "capexMUsd": 101157.77640783353,
+    "abatementKt": 202829.67194968587,
+    "npvMUsd": 138301.14943256535,
+    "discCo2Kt": 1564941.9014322122,
+    "weightedAvgMac": 88.37462228213975,
     "noRegretsAbatementKt": 12609.6
   },
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "25cd7f00269ca2bfbf36c03ce6a9d261209ccf1d",
+    "maccOnlineSha": "9297964568234eec6fe0273f5a43e336cba9558f",
     "dataRepo": "koregen-macc",
-    "dataSha": "74759089ff2ed0eec7b609171ec4db5443c04b71"
+    "dataSha": "540426206d763544748f7b4dae5de7fdc8ed34ea"
   }
 }
