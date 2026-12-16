@@ -8,7 +8,8 @@
 //   • apiRoute     /mcp       → the measure-authoring MCP, run AS the signed-in user
 //   • defaultHandler          → /authorize: bridge the login to Supabase (web app)
 //
-// The existing Supabase Edge MCP (header-auth, for Claude Code) is unaffected.
+// The only remote transport since the Supabase Edge MCP was removed (12.2026); local dev
+// uses stdio (`npm run mcp`). Smoke: `npx tsx mcp/worker-smoke.ts`.
 import OAuthProvider from '@cloudflare/workers-oauth-provider';
 import type { OAuthHelpers } from '@cloudflare/workers-oauth-provider';
 import { mcpApiHandler } from './mcp-handler';

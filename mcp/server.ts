@@ -4,7 +4,7 @@
 // closing over a resolved caller (`deps.user`) and the library/seed it serves. The
 // same definition binds to either transport:
 //   • stdio  — `mcp/measure-server.ts` (local dev; service-account identity)
-//   • web HTTP — `mcp/http-handler.ts` (hosted; Bearer-JWT identity, per request)
+//   • remote  — `workers/mcp/` (Cloudflare Worker, OAuth 2.1; identity per grant)
 //
 // Identity (§9): tools are RESTRICTED TO LOGGED-IN USERS — `deps.user` null → every
 // tool refuses (the notation resource stays public). Each tool runs under that user's

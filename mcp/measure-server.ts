@@ -3,7 +3,7 @@
 // Identity comes from the service account (auto-login from .env.supabase.local) or
 // MCP_USER_TOKEN; see `mcp/supabase.ts`. The server definition itself lives in
 // `mcp/server.ts` (`buildServer`) and is shared with the hosted web-HTTP transport
-// (`mcp/http-handler.ts`). Library/seed are the file bundle today (Supabase in C).
+// (`workers/mcp/`, the OAuth Worker). Library/seed are the file bundle today (Supabase in C).
 //
 // Run: `npm run mcp` (tsx). Speaks newline-delimited JSON-RPC on stdio.
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';

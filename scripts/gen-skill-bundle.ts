@@ -1,6 +1,6 @@
 // Bundle the macc-measure-authoring skill into a committed TS module the hosted MCP serves
 // (guide://measure + get_authoring_guide). Markdown lives under
-// `.claude/skills/macc-measure-authoring/`; the Deno Edge bundle + Worker can't read the FS,
+// `.claude/skills/macc-measure-authoring/`; the Worker can't read the FS,
 // so we inline it at build time like the JSON authority data.
 //
 //   npm run gen-skill            regenerate src/lib/measure/skill.generated.ts
@@ -10,7 +10,7 @@
 //   • `{{indicator:<id>}}` placeholders → live value+unit from the library snapshot (B7)
 //   • a generated "Schema enums" section straight from measure.schema.json (B6)
 //   • a generated "Validate output" section from a live validate() run (D14 — displaced &c.)
-// Re-run after editing SKILL.md / a reference / the schema / the library, then `npm run build-edge`.
+// Re-run after editing SKILL.md / a reference / the schema / the library, then `npm run worker-deploy`.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
