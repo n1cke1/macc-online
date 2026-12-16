@@ -43,7 +43,10 @@ export type GeoApplicability = 'global' | 'kz_specific' | 'other_country';
 export interface Provenance {
   source_type: SourceType;
   citation?: string;
-  url?: string;
+  /** null = no source URL known yet; then `citation_status` is `todo`. */
+  url?: string | null;
+  /** `todo` = the citation still has to be sourced (SECURITY F11). Never invent a source to clear it. */
+  citation_status?: 'todo';
   date?: string; // ISO yyyy-mm-dd
   confidence: Confidence;
   /** §B — geo-applicability class + a short note on its reliability for assessing the

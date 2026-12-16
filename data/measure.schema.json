@@ -170,7 +170,8 @@
       "type": "object", "required": ["source_type", "confidence"], "additionalProperties": false,
       "properties": {
         "source_type": { "enum": ["official_stat", "literature", "standard", "expert_estimate", "assumption", "placeholder"] },
-        "citation": { "type": "string" }, "url": { "type": "string" }, "date": { "type": "string" },
+        "citation": { "type": "string" }, "url": { "type": ["string", "null"], "description": "null when no source URL is known yet (then citation_status = todo)." }, "date": { "type": "string" },
+        "citation_status": { "enum": ["todo"], "description": "todo = the citation still has to be sourced; the number is not backed by a verifiable reference yet. Never invent a source to clear it." },
         "confidence": { "enum": ["high", "medium", "low"] },
         "geo_applicability": { "enum": ["global", "kz_specific", "other_country"], "description": "§B geo-applicability: global (low geo-sensitivity) / kz_specific / other_country. State KZ-reliability in kz_reliability." },
         "kz_reliability": { "type": "string", "description": "§B short note on the number's reliability for assessing the measure in Kazakhstan." }

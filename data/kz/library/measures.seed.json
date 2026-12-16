@@ -225,7 +225,8 @@
           "provenance": {
             "source_type": "placeholder",
             "citation": "КПД газового блока (нетто) — TODO: подставить стандарт/ГОСТ",
-            "url": "https://example.org/TODO-gas-efficiency",
+            "url": null,
+            "citation_status": "todo",
             "confidence": "low",
             "geo_applicability": "global"
           }
@@ -236,7 +237,8 @@
           "provenance": {
             "source_type": "placeholder",
             "citation": "Низшая теплотворность природного газа (LHV) — TODO: подставить ГОСТ 31369/справочник",
-            "url": "https://example.org/TODO-gas-lhv",
+            "url": null,
+            "citation_status": "todo",
             "confidence": "low",
             "geo_applicability": "global"
           }
@@ -247,7 +249,8 @@
           "provenance": {
             "source_type": "placeholder",
             "citation": "КПД угольного блока (нетто) — TODO: подставить стандарт",
-            "url": "https://example.org/TODO-coal-efficiency",
+            "url": null,
+            "citation_status": "todo",
             "confidence": "low",
             "geo_applicability": "global"
           }
@@ -258,7 +261,8 @@
           "provenance": {
             "source_type": "placeholder",
             "citation": "Низшая теплотворность угля (LHV) — TODO: подставить справочник по марке",
-            "url": "https://example.org/TODO-coal-lhv",
+            "url": null,
+            "citation_status": "todo",
             "confidence": "low",
             "geo_applicability": "global"
           }

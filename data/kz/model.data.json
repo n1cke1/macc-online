@@ -261,8 +261,8 @@
       "isLever": false
     },
     {
-      "key": "obj_kz13_0",
-      "cell": "obj:obj_kz13_0#capex_ud",
+      "key": "obj_kz7_0",
+      "cell": "obj:obj_kz7_0#capex_ud",
       "label": {
         "ru": "Electric boilers",
         "en": "Electric boilers"
@@ -273,8 +273,8 @@
       "isLever": false
     },
     {
-      "key": "obj_kz7_0",
-      "cell": "obj:obj_kz7_0#capex_ud",
+      "key": "obj_kz13_0",
+      "cell": "obj:obj_kz13_0#capex_ud",
       "label": {
         "ru": "Electric boilers",
         "en": "Electric boilers"

@@ -157,7 +157,9 @@ function capexAssumptions(measures: Measure[], library: Library): Assumption[] {
       });
     }
   }
-  out.sort((a, b) => (a.label.en || a.label.ru).localeCompare(b.label.en || b.label.ru));
+  out.sort((a, b) =>
+    (a.label.en || a.label.ru).localeCompare(b.label.en || b.label.ru)
+    || a.key.localeCompare(b.key, 'en', { numeric: true }));
   return out;
 }
 
@@ -243,7 +245,11 @@ async function main(): Promise<number> {
     return 0;
   }
   const library = src.library;
-  const all = src.measures.map(withHorizon);
+  // Measures in natural id order (kz-1, kz-2, …, kz-10): a git tree of one file per measure
+  // has no row order, so the bundles must not depend on the order a source returns them in.
+  const all = src.measures
+    .map(withHorizon)
+    .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
   const offHorizon = all.filter((m) => m.horizon_year !== HORIZON_YEAR);
   if (offHorizon.length) {
     console.warn(`WARNING: measures off the ${HORIZON_YEAR} horizon: ${offHorizon.map((m) => `${m.id}=${m.horizon_year}`).join(', ')}`);

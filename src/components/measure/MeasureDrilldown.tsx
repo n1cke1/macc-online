@@ -68,7 +68,7 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   );
 }
 
-function ProvLink({ url }: { url?: string }) {
+function ProvLink({ url }: { url?: string | null }) {
   if (!url) return null;
   return <> <a href={url} target="_blank" rel="noreferrer" className="text-sky-600 underline">↗</a></>;
 }
