@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "country": "kz",
-  "modelVersion": "kz-e2d24bbd4931",
+  "modelVersion": "kz-7966965e2dba",
   "meta": {
-    "sourceFile": "git:koregen-macc@5c98c56cf005894dc491feb5153abe49995ddde3",
+    "sourceFile": "git:koregen-macc@29deb36a784c229abe41c9e6b91505566bacbd8b",
     "sourceDate": "2026-12-16",
     "discountRate": 0.12,
     "totalEmissionsMt": 353,
@@ -3259,6 +3259,114 @@
       "horizonYear": 2035
     },
     {
+      "id": 5,
+      "sector": "1.A.1",
+      "variant": null,
+      "name": {
+        "en": "Nuclear power (replacing baseload coal)",
+        "ru": "Атомная энергетика (замещение базовой угольной нагрузки)"
+      },
+      "capex": 36036,
+      "opex": 261.9638181818181,
+      "durationYrs": 60,
+      "abatementKt": 26805.600000000002,
+      "npv": 38216.5997334267,
+      "discCo2Kt": 223131.1355134301,
+      "mac": 171.2741686429793,
+      "cumAbatementStartKt": 156725.94337931034,
+      "cumAbatementEndKt": 183531.54337931034,
+      "capexItems": [
+        {
+          "label": {
+            "ru": "Nuclear plant construction",
+            "en": "Nuclear plant construction"
+          },
+          "value": 36036,
+          "cell": "obj_kz5_0"
+        }
+      ],
+      "opexItems": [
+        {
+          "label": {
+            "ru": "Nuclear O&M",
+            "en": "Nuclear O&M"
+          },
+          "value": 402.084,
+          "cell": "res_kz5_0"
+        },
+        {
+          "label": {
+            "ru": "Nuclear fuel",
+            "en": "Nuclear fuel"
+          },
+          "value": 134.028,
+          "cell": "res_kz5_1"
+        },
+        {
+          "label": {
+            "ru": "Coal savings",
+            "en": "Coal savings"
+          },
+          "value": -274.14818181818185,
+          "cell": "res_kz5_2"
+        }
+      ],
+      "physicalItems": [
+        {
+          "label": {
+            "ru": "Nuclear plant construction",
+            "en": "Nuclear plant construction"
+          },
+          "value": 3600,
+          "unit": "МВт",
+          "cell": "obj_kz5_0"
+        }
+      ],
+      "localInputs": [
+        {
+          "label": {
+            "ru": "kium",
+            "en": "kium"
+          },
+          "value": 0.85,
+          "unit": "доля",
+          "source": "КИУМ АЭС — типовой для PWR (Расчёты!C183)",
+          "cell": "in:kz-5#kium"
+        },
+        {
+          "label": {
+            "ru": "cap_mw",
+            "en": "cap_mw"
+          },
+          "value": 3600,
+          "unit": "МВт",
+          "source": "Установленная мощность АЭС (Расчёты!C191)",
+          "cell": "in:kz-5#cap_mw"
+        },
+        {
+          "label": {
+            "ru": "lifetime",
+            "en": "lifetime"
+          },
+          "value": 60,
+          "unit": "лет",
+          "source": "Срок службы / срок проекта",
+          "cell": "in:kz-5#lifetime"
+        },
+        {
+          "label": {
+            "ru": "escalation",
+            "en": "escalation"
+          },
+          "value": 1.3,
+          "unit": "",
+          "source": "Эскалация CAPEX (Расчёты!C182)",
+          "cell": "in:kz-5#escalation"
+        }
+      ],
+      "horizonYear": 2035
+    },
+    {
       "id": 24,
       "sector": "4",
       "variant": null,
@@ -3273,8 +3381,8 @@
       "npv": 3094.1254204110774,
       "discCo2Kt": 16915.88633210146,
       "mac": 182.91240314965475,
-      "cumAbatementStartKt": 156725.94337931034,
-      "cumAbatementEndKt": 158825.94337931034,
+      "cumAbatementStartKt": 183531.54337931034,
+      "cumAbatementEndKt": 185631.54337931034,
       "capexItems": [
         {
           "label": {
@@ -3377,114 +3485,6 @@
       "horizonYear": 2035
     },
     {
-      "id": 5,
-      "sector": "1.A.1",
-      "variant": null,
-      "name": {
-        "en": "Nuclear power (replacing baseload coal)",
-        "ru": "Атомная энергетика (замещение базовой угольной нагрузки)"
-      },
-      "capex": 36036,
-      "opex": 261.9638181818181,
-      "durationYrs": 60,
-      "abatementKt": 20720.7288,
-      "npv": 38216.5997334267,
-      "discCo2Kt": 172480.36775188145,
-      "mac": 221.57072269466926,
-      "cumAbatementStartKt": 158825.94337931034,
-      "cumAbatementEndKt": 179546.67217931035,
-      "capexItems": [
-        {
-          "label": {
-            "ru": "Nuclear plant construction",
-            "en": "Nuclear plant construction"
-          },
-          "value": 36036,
-          "cell": "obj_kz5_0"
-        }
-      ],
-      "opexItems": [
-        {
-          "label": {
-            "ru": "Nuclear O&M",
-            "en": "Nuclear O&M"
-          },
-          "value": 402.084,
-          "cell": "res_kz5_0"
-        },
-        {
-          "label": {
-            "ru": "Nuclear fuel",
-            "en": "Nuclear fuel"
-          },
-          "value": 134.028,
-          "cell": "res_kz5_1"
-        },
-        {
-          "label": {
-            "ru": "Coal savings",
-            "en": "Coal savings"
-          },
-          "value": -274.14818181818185,
-          "cell": "res_kz5_2"
-        }
-      ],
-      "physicalItems": [
-        {
-          "label": {
-            "ru": "Nuclear plant construction",
-            "en": "Nuclear plant construction"
-          },
-          "value": 3600,
-          "unit": "МВт",
-          "cell": "obj_kz5_0"
-        }
-      ],
-      "localInputs": [
-        {
-          "label": {
-            "ru": "kium",
-            "en": "kium"
-          },
-          "value": 0.85,
-          "unit": "доля",
-          "source": "КИУМ АЭС — типовой для PWR (Расчёты!C183)",
-          "cell": "in:kz-5#kium"
-        },
-        {
-          "label": {
-            "ru": "cap_mw",
-            "en": "cap_mw"
-          },
-          "value": 3600,
-          "unit": "МВт",
-          "source": "Установленная мощность АЭС (Расчёты!C191)",
-          "cell": "in:kz-5#cap_mw"
-        },
-        {
-          "label": {
-            "ru": "lifetime",
-            "en": "lifetime"
-          },
-          "value": 60,
-          "unit": "лет",
-          "source": "Срок службы / срок проекта",
-          "cell": "in:kz-5#lifetime"
-        },
-        {
-          "label": {
-            "ru": "escalation",
-            "en": "escalation"
-          },
-          "value": 1.3,
-          "unit": "",
-          "source": "Эскалация CAPEX (Расчёты!C182)",
-          "cell": "in:kz-5#escalation"
-        }
-      ],
-      "horizonYear": 2035
-    },
-    {
       "id": 1,
       "sector": "1.A.1",
       "variant": null,
@@ -3499,8 +3499,8 @@
       "npv": 8856.26113469623,
       "discCo2Kt": 35651.45254206091,
       "mac": 248.41235078003564,
-      "cumAbatementStartKt": 179546.67217931035,
-      "cumAbatementEndKt": 184319.6451522833,
+      "cumAbatementStartKt": 185631.54337931034,
+      "cumAbatementEndKt": 190404.5163522833,
       "capexItems": [
         {
           "label": {
@@ -3617,8 +3617,8 @@
       "npv": 4424.047656003694,
       "discCo2Kt": 14876.818723283315,
       "mac": 297.3786088473159,
-      "cumAbatementStartKt": 184319.6451522833,
-      "cumAbatementEndKt": 186503.9227496859,
+      "cumAbatementStartKt": 190404.5163522833,
+      "cumAbatementEndKt": 192588.7939496859,
       "capexItems": [
         {
           "label": {
@@ -3762,16 +3762,16 @@
   ],
   "totals": {
     "capexMUsd": 101157.77640783353,
-    "abatementKt": 186503.9227496859,
+    "abatementKt": 192588.7939496859,
     "npvMUsd": 138301.14943256535,
-    "discCo2Kt": 1435456.7047895317,
-    "weightedAvgMac": 96.34644428571828,
+    "discCo2Kt": 1486107.4725510802,
+    "weightedAvgMac": 93.06268354546053,
     "noRegretsAbatementKt": 12609.6
   },
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "68bcf0e8bc7cb7b4c8af9fe8d677fa8f5a2804fc",
+    "maccOnlineSha": "f4fcb7a9d6159e5050d5f30198b010e8ab561423",
     "dataRepo": "koregen-macc",
-    "dataSha": "5c98c56cf005894dc491feb5153abe49995ddde3"
+    "dataSha": "29deb36a784c229abe41c9e6b91505566bacbd8b"
   }
 }

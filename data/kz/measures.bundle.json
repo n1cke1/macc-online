@@ -1,6 +1,6 @@
 {
   "country": "kz",
-  "modelVersion": "kz-e2d24bbd4931",
+  "modelVersion": "kz-7966965e2dba",
   "library": {
     "resources": {
       "renewable": {
@@ -4920,14 +4920,14 @@
               "ref": "gen_mwh"
             },
             {
-              "ref": "kgn:kz#grid_ef_avg"
+              "ref": "res:coal#ef"
             },
             0.001
           ]
         },
         "formula_label": {
-          "en": "nuclear generation × EF_grid × 10⁻³",
-          "ru": "выработка АЭС × EF_сети × 10⁻³"
+          "en": "nuclear generation × EF_coal × 10⁻³",
+          "ru": "выработка АЭС × EF_угля × 10⁻³"
         }
       },
       "materials": [
@@ -10693,8 +10693,8 @@
   ],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "68bcf0e8bc7cb7b4c8af9fe8d677fa8f5a2804fc",
+    "maccOnlineSha": "f4fcb7a9d6159e5050d5f30198b010e8ab561423",
     "dataRepo": "koregen-macc",
-    "dataSha": "5c98c56cf005894dc491feb5153abe49995ddde3"
+    "dataSha": "29deb36a784c229abe41c9e6b91505566bacbd8b"
   }
 }
