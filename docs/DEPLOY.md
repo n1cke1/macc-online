@@ -33,8 +33,13 @@ Supabase; the only deploy-time work it needs is pointing its Auth redirect URLs 
 
    > `NEXT_PUBLIC_*` vars are inlined at **build** time, so a rebuild is required after changing them.
 
+   > **Superseded (W3b, 16.12.2026).** The bake no longer reads Supabase. It reads the measure tree
+   > of `n1cke1/koregen-macc` when a checkout is present (`MACC_DATA_DIR`), and the Cloudflare Pages
+   > build, which has none, ships the committed `data/kz/*` snapshot. Set no Supabase variables. The
+   > text below is kept for history until W5.
+
    **(b) Curve bake (build-only secret).** `npm run build` runs a `prebuild` step
-   (`scripts/bake-from-supabase.ts`) that regenerates `data/kz/model.data.json` from the Supabase
+   (`scripts/bake.ts`) that regenerates `data/kz/model.data.json` from the Supabase
    measure graph, so an MCP/editor change to a measure shows on the curve after the next deploy. The
    canonical curve includes draft measures (kz-2, kz-16, kz-27), which are anon-invisible per RLS, so
    the bake needs the **service-role** key. It is used only at build time to emit static JSON — it is
@@ -100,7 +105,7 @@ supabase functions deploy notify
 
 The verification artifacts are already in the repo and browsable on GitHub. The curve is now baked
 from the **measure-notation seed** (`data/kz/library/{graph,measures}.seed.json`) via
-`scripts/bake-from-supabase.ts` + the `measure-golden` test (per-measure bit-for-bit parity vs the
+`scripts/bake.ts` + the `measure-golden` test (per-measure bit-for-bit parity vs the
 original Excel). The Excel workbook (`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`) + `scripts/etl.py`
 remain as the **provenance artifact** the seed was derived from (run `npm run etl` to regenerate the
 Excel-sourced JSON for cross-checking), but they are no longer in the build path. If you also want a

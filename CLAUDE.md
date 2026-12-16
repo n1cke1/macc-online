@@ -22,7 +22,7 @@ the first deliverable). The full approved plan is the source of truth for scope 
    backend is down/absent, the tool still fully works. **The static core must never
    import the Supabase client** — collaboration is lazy-loaded and feature-flagged via env.
 2. **Publish the trust anchor.** The curve is now baked from the **measure-notation graph**
-   (`data/kz/library/{graph,measures}.seed.json`, mirrored in Supabase) via `scripts/bake-from-supabase.ts`,
+   (since W3b: the YAML tree of `n1cke1/koregen-macc`; the original seed is `data/kz/library/{graph,measures}.seed.json`) via `scripts/bake.ts`,
    and every measure is pinned bit-for-bit against the original Excel by `measure-golden`. Ship the seed
    JSON, the bake script, `data/kz/*.json`, and both golden tests publicly so the curve is third-party
    verifiable, not a black box. The Excel workbook + `scripts/etl.py` stay as the **provenance artifact**
@@ -81,16 +81,20 @@ supabase/{migrations,functions}/
 ## Commands
 
 - **Toolchain present:** Node 18 + npm; Python 3.13 with **openpyxl 3.1.5** (for the ETL artifact).
-- **Bake (curve source of truth):** `npm run bake` → `scripts/bake-from-supabase.ts` loads the measure
-  graph from Supabase, runs every measure through the shared TS calc core (`compute()`), and writes
+- **Bake (curve source of truth):** `npm run bake` → `scripts/bake.ts` reads the measure tree of
+  the public data repo **koregen-macc** (`measures/kz/*.yaml` + `library/`, via `scripts/load-git-source.ts`;
+  checkout from `--data-dir`, `MACC_DATA_DIR`, else `../koregen-macc`), runs every measure through the
+  shared TS calc core (`compute()`), and writes
   `data/kz/model.data.json` + `measures.bundle.json` from the **published** measures only (24 bars);
   drafts go to `measures.preview.json`, which no page imports. Every bar is abatement in **2035** vs the
   2022 BTR1 baseline (`horizon_year`). `npm run bake -- --offline` rebakes from the committed bundles
   (no network, byte-identical when nothing changed).
-  `npm run bake -- --check` reports the curve diff vs the committed snapshot without writing. Needs
-  `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (drafts are anon-invisible per RLS); with no creds it
-  **skips** and keeps the committed snapshot, so builds never depend on backend reachability. `npm run build`
-  runs this automatically via the `prebuild` hook ⇒ an MCP/editor measure edit shows on the curve after a rebuild.
+  `npm run bake -- --check` reports the curve diff vs the committed snapshot without writing. With no
+  koregen-macc checkout (Cloudflare Pages) it **skips** and keeps the committed snapshot, so the build
+  never depends on the data repo; when only provenance would change it keeps the files too (`--force-write`
+  overrides). Every output carries `_provenance` (producer, macc-online sha, koregen-macc sha) and
+  `meta.sourceFile = git:koregen-macc@<sha>`. `npm run build` runs the bake via the `prebuild` hook.
+  Supabase is no longer a bake source (retired).
 - **ETL (provenance artifact, NOT in the build path):** `py scripts/etl.py` → regenerates the
   Excel-sourced `data/kz/{workbook.engine.json, model.excel.json}` (Excel id `excelVersion`, never the
   model version) for cross-checking

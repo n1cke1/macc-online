@@ -155,6 +155,16 @@ export interface Dataset {
   assumptions: Assumption[];
   projects: MaccPoint[]; // sorted ascending by mac (curve order)
   totals: DatasetTotals;
+  _provenance?: BakeProvenance;
+}
+
+/** Who baked a data file and from which commits (W3b). The same block is written into
+ *  model.data.json, both bundles and fingerprint.json. Not part of the modelVersion hash. */
+export interface BakeProvenance {
+  producer: string; // e.g. "macc-online scripts/bake.ts"
+  maccOnlineSha: string; // commit of the bake code (suffix -dirty when it had local changes)
+  dataRepo: string; // "koregen-macc"
+  dataSha: string; // commit of the measure tree (suffix -dirty when measures/ or library/ had local changes)
 }
 
 /** `data/<country>/workbook.engine.json` — seeds HyperFormula.buildFromSheets. */
@@ -173,8 +183,8 @@ export interface WorkbookEngine {
 export interface Fingerprint {
   modelVersion: string; // <country>-<12 hex of sha256(inputsSha256 + curveSha256)>
   country: string;
-  sourceFile: string; // where the measures were read from (supabase:measures+graph)
-  sourceDate: string; // ISO date of that read
+  sourceFile: string; // where the measures were read from (git:koregen-macc@<sha>)
+  sourceDate: string; // ISO date: commit date of that tree (the date of the read if it was dirty)
   horizonYear: number;
   baselineYear: number;
   baselineSource: string;
@@ -190,6 +200,7 @@ export interface Fingerprint {
     role: string;
   };
   display: string;
+  _provenance?: BakeProvenance;
 }
 
 // Sector palette + EN labels are overridden by the ETL's translation overlay,

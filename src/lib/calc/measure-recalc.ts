@@ -32,7 +32,7 @@ export function bundleMeasure(id: string): Measure | undefined {
   return bundle.measures.find((m) => m.id === id);
 }
 
-/** kz-N → numeric MaccPoint id (matches scripts/bake-from-supabase.ts so ids are stable
+/** kz-N → numeric MaccPoint id (matches scripts/bake.ts so ids are stable
  *  between the baked snapshot and a live recompute). All canonical ids are numeric-suffixed. */
 function numericId(id: string): number {
   const m = id.match(/(\d+)$/);

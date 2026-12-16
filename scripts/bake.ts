@@ -1,43 +1,51 @@
-// Bake the canonical MACC curve from Supabase (the measure-notation authority graph)
-// into data/<country>/model.data.json — the static dataset the chart/drill-down read.
+// Bake the canonical MACC curve from the measure tree in git (the public data repo
+// koregen-macc) into data/<country>/model.data.json and the bundles the page and tests read.
 //
-// This replaces the Excel ETL as the source of truth for the CURVE (projects + totals):
-// every bar is now a published measure document, computed through the same pure-TS calc
-// core the MCP/editor use, so an MCP edit becomes visible after a rebuild (Plan 1A).
-// The UI-config blocks (assumptions/sliders, sector palette, emissions meta) are carried
-// over from the existing dataset — they are app config, not curve data.
+// Every bar is a published measure document, computed through the same pure-TS calc core the
+// editor and the validator use. The UI-config blocks (assumptions/sliders, sector palette,
+// emissions meta) are carried over from the existing dataset — they are app config, not curve data.
 //
-//   npx tsx scripts/bake-from-supabase.ts --check   # report + parity, no write
-//   npx tsx scripts/bake-from-supabase.ts           # write model.data.json, bundles, fingerprint.json
-//   npx tsx scripts/bake-from-supabase.ts --offline # rebake from the committed bundle (no network)
+//   npm run bake                       # bake from koregen-macc (MACC_DATA_DIR, default ../koregen-macc)
+//   npm run bake -- --data-dir <path>  # bake from an explicit koregen-macc checkout
+//   npm run bake -- --check            # report + parity, no write
+//   npm run bake -- --offline          # rebake from the committed bundles (no data repo needed)
+//   npm run bake -- --force-write      # write even when only the provenance would change
 //
-// `--offline` re-runs the same bake over the measure documents + library already committed
-// in data/<country>/measures.bundle.json, so anyone can reproduce the curve from the repo
-// alone (and the bake can be re-run while Supabase is unreachable).
-//
-// Reads Supabase with the public anon key (graph tables + published measures are
-// world-readable per the 0007/0011 RLS), so the CF Pages build needs no secret. A
-// service-role key (.env.supabase.local) is accepted as a fallback for local runs;
-// either way the curve is filtered to scope==='published' deterministically.
+// Source of truth (W3b): measures/<cc>/*.yaml + library/ of koregen-macc, read as data only (see
+// load-git-source.ts). The committed data/<cc>/*.json stay the build input of the static site:
+// a build with no koregen-macc checkout next to it (Cloudflare Pages) keeps the committed snapshot.
+// `--offline` re-runs the same bake over the measure documents + library already committed in
+// data/<cc>/measures.bundle.json + measures.preview.json, so anyone can reproduce the curve from
+// this repository alone. The Supabase source is gone (the project is retired).
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { loadLibrary, loadMeasures } from '../src/lib/measure/load-supabase';
+import { isAbsolute, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { compute } from '../src/lib/measure/compute';
+import { ingest } from '../src/lib/measure/ingest';
 import { validate } from '../src/lib/measure/validate';
 import type { Library, Measure } from '../src/lib/measure/schema';
-import type { Assumption, Dataset, Fingerprint, MaccPoint } from '../data/schema';
+import type { Assumption, BakeProvenance, Dataset, Fingerprint, MaccPoint } from '../data/schema';
 import { computeModelVersion } from './model-version';
+import { loadGitSource } from './load-git-source';
 
 const REPO = new URL('..', import.meta.url);
+const REPO_DIR = fileURLToPath(REPO);
 const country = 'kz';
 const checkOnly = process.argv.includes('--check');
 const offline = process.argv.includes('--offline');
+const forceWrite = process.argv.includes('--force-write');
+const argValue = (name: string): string | undefined => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > 0 ? process.argv[i + 1] : undefined;
+};
 
 /** One horizon for the whole curve (decision Q5): every bar is abatement in HORIZON_YEAR
  *  against the BASELINE inventory. A measure without `horizon_year` is stamped with it. */
 const HORIZON_YEAR = 2035;
 const BASELINE = { year: 2022, source: 'UNFCCC BTR1' } as const;
+const PRODUCER = 'macc-online scripts/bake.ts';
 
 /** Stamp the curve horizon onto a measure document, keeping key order (right after `scope`). */
 function withHorizon(m: Measure): Measure {
@@ -49,35 +57,6 @@ function withHorizon(m: Measure): Measure {
   }
   if (!('horizon_year' in out)) out.horizon_year = HORIZON_YEAR;
   return out as unknown as Measure;
-}
-
-function envFrom(file: string): Record<string, string> {
-  try {
-    const raw = readFileSync(new URL(file, REPO), 'utf8');
-    const out: Record<string, string> = {};
-    for (const line of raw.split('\n')) {
-      const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/);
-      if (m) out[m[1]] = m[2].trim();
-    }
-    return out;
-  } catch {
-    return {};
-  }
-}
-
-// The public curve is the `published` measures only; drafts are baked into a separate
-// preview bundle (measures.preview.json) that no page imports. The bake reads with a
-// service-role key so the preview sees drafts (anon-invisible per RLS). When no creds are present
-// (a contributor's machine, or a build without the secret) the bake is SKIPPED and the
-// committed model.data.json snapshot is used as-is — so the static build never depends
-// on backend reachability (principle #1). On CF Pages the secret is set, so the curve
-// is rebuilt fresh from Supabase on every deploy (an MCP edit ⇒ next build shows it).
-function makeClient(): SupabaseClient | null {
-  const svc = envFrom('.env.supabase.local');
-  const url = process.env.SUPABASE_URL || svc.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || envFrom('.env.local').NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || svc.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false } });
 }
 
 /** kz-N → numeric MaccPoint id; non-numeric suffixes hash to a stable high id. */
@@ -163,9 +142,8 @@ function capexAssumptions(measures: Measure[], library: Library): Assumption[] {
   return out;
 }
 
-/** Per-measure scalar parity vs the existing (Excel-derived) dataset. Returns lines to report. */
-function parity(baked: MaccPoint[], prevPath: URL): { lines: string[]; mismatches: number; droppedIds: number[]; newIds: number[] } {
-  const prev: Dataset = JSON.parse(readFileSync(prevPath, 'utf8'));
+/** Per-measure scalar parity vs the previous dataset. Returns lines to report. */
+function parity(baked: MaccPoint[], prev: Dataset): { lines: string[]; mismatches: number; droppedIds: number[]; newIds: number[] } {
   const prevById = new Map(prev.projects.map((p) => [p.id, p]));
   const bakedById = new Map(baked.map((p) => [p.id, p]));
   const lines: string[] = [];
@@ -192,10 +170,22 @@ function parity(baked: MaccPoint[], prevPath: URL): { lines: string[]; mismatche
   return { lines, mismatches, droppedIds, newIds };
 }
 
-interface Source { library: Library; measures: Measure[]; label: string }
+interface Source {
+  library: Library;
+  measures: Measure[];
+  label: string;
+  /** meta.sourceFile / fingerprint.sourceFile for a fresh bake (offline keeps the committed one). */
+  sourceFile?: string;
+  sourceDate?: string;
+  provenance?: BakeProvenance;
+}
 
 /** Why a `published` measure must not be on the public curve, or null when it may. */
 function publishBlocker(m: Measure, library: Library): string | null {
+  // The schema gate first: a document that does not pass ingest (unknown keys, wrong types)
+  // never reaches the curve, whatever landed in the data repo.
+  const gate = ingest(m, library);
+  if (gate.errors.length) return `fails the ingest gate: ${gate.errors.slice(0, 3).join('; ')}`;
   let capex: number;
   try {
     capex = compute(m, library).capex;
@@ -223,25 +213,52 @@ function loadCommitted(): Source {
   return { library: bundles[0].library, measures: [...byId.values()], label: 'committed bundle' };
 }
 
-async function loadSource(): Promise<Source | null> {
-  if (offline) return loadCommitted();
-  const db = makeClient();
-  if (!db) return null;
-  return { library: await loadLibrary(db), measures: await loadMeasures(db), label: 'Supabase' };
+function maccOnlineSha(): string {
+  try {
+    const head = execFileSync('git', ['-C', REPO_DIR, 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const dirty = execFileSync('git', ['-C', REPO_DIR, 'status', '--porcelain', '--', 'scripts', 'src/lib', 'data/schema.ts', 'data/measure.schema.json'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() !== '';
+    return dirty ? `${head}-dirty` : head;
+  } catch {
+    return 'unknown';
+  }
 }
 
-async function main(): Promise<number> {
-  let src: Source | null;
-  try {
-    src = await loadSource();
-  } catch (e) {
-    // A paused or unreachable backend must not break the build: the committed snapshot stays.
-    if (offline) throw e;
-    console.warn(`bake-from-supabase: Supabase unreachable (${(e as Error).message}) — keeping committed model.data.json snapshot.`);
-    return 0;
+/** The koregen-macc checkout to bake from: --data-dir, else MACC_DATA_DIR, else ../koregen-macc. */
+function dataDir(): { dir: string; explicit: boolean } {
+  const given = argValue('data-dir') ?? process.env.MACC_DATA_DIR;
+  const raw = given ?? '../koregen-macc';
+  return { dir: isAbsolute(raw) ? raw : resolve(REPO_DIR, raw), explicit: given !== undefined };
+}
+
+function loadSource(): Source | null {
+  if (offline) return loadCommitted();
+  const { dir, explicit } = dataDir();
+  if (!existsSync(resolve(dir, 'measures', country))) {
+    if (explicit) throw new Error(`no koregen-macc measure tree at ${dir} (measures/${country}/ missing)`);
+    return null;
   }
+  const g = loadGitSource(dir, country);
+  return {
+    library: g.library,
+    measures: g.measures,
+    label: `koregen-macc@${g.sha.slice(0, 12)} (${dir})`,
+    sourceFile: `git:koregen-macc@${g.sha}`,
+    // A clean tree bakes with its commit date, so the same commit rebakes byte-identically.
+    sourceDate: g.dirty ? new Date().toISOString().slice(0, 10) : g.commitDate,
+    provenance: { producer: PRODUCER, maccOnlineSha: maccOnlineSha(), dataRepo: 'koregen-macc', dataSha: g.sha },
+  };
+}
+
+/** Drop the provenance fields, to tell a real content change from a provenance-only one. */
+function contentOf(v: unknown): string {
+  return JSON.stringify(v, (k, x) => (['_provenance', 'sourceFile', 'sourceDate', 'display'].includes(k) ? undefined : x));
+}
+
+function main(): number {
+  const src = loadSource();
   if (!src) {
-    console.log('bake-from-supabase: no Supabase creds (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY) — keeping committed model.data.json snapshot. (`--offline` rebakes from the committed bundle.)');
+    console.log(`bake: no koregen-macc checkout (set MACC_DATA_DIR or pass --data-dir) — keeping the committed data/${country} snapshot. (\`--offline\` rebakes from the committed bundles.)`);
     return 0;
   }
   const library = src.library;
@@ -254,9 +271,9 @@ async function main(): Promise<number> {
   if (offHorizon.length) {
     console.warn(`WARNING: measures off the ${HORIZON_YEAR} horizon: ${offHorizon.map((m) => `${m.id}=${m.horizon_year}`).join(', ')}`);
   }
-  // W1d guard: a measure marked published reaches the public curve only if it computes, is
-  // model-eligible (validate → готово) and has a non-zero CAPEX. kz-27 was published with
-  // CAPEX = 0 once; anything like it is held back into the preview with the reason.
+  // W1d guard: a measure marked published reaches the public curve only if it passes the ingest
+  // gate, computes, is model-eligible (validate → готово) and has a non-zero CAPEX. kz-27 was
+  // published with CAPEX = 0 once; anything like it is held back into the preview with the reason.
   const heldBack: Array<{ id: string; reason: string }> = [];
   const published: Measure[] = [];
   for (const m of all.filter((x) => x.scope === 'published')) {
@@ -284,20 +301,21 @@ async function main(): Promise<number> {
 
   const prevPath = new URL(`data/${country}/model.data.json`, REPO);
   const prev: Dataset = JSON.parse(readFileSync(prevPath, 'utf8'));
+  const prevFingerprint = JSON.parse(readFileSync(new URL(`data/${country}/fingerprint.json`, REPO), 'utf8')) as Fingerprint;
 
   console.log(`Loaded from ${src.label}: ${all.length} measures (${published.length} published, ${drafts.length} draft)`);
   if (drafts.length) console.log(`Drafts → preview bundle (not on the public curve): ${drafts.map((m) => m.id).join(', ')}`);
   console.log(`Curve: ${projects.length} bars · total abatement ${totals.abatementKt.toFixed(0)} kt · wavg MAC ${totals.weightedAvgMac.toFixed(2)} · no-regrets ${totals.noRegretsAbatementKt.toFixed(0)} kt`);
 
-  const { lines, mismatches, droppedIds, newIds } = parity(projects, prevPath);
-  console.log(`\nParity vs Excel-derived dataset (${prev.projects.length} bars):`);
-  if (droppedIds.length) console.log(`  dropped (in Excel, not on baked curve): ids ${droppedIds.join(', ')}`);
-  if (newIds.length) console.log(`  new (on baked curve, not in Excel): ids ${newIds.join(', ')}`);
+  const { lines, mismatches, droppedIds, newIds } = parity(projects, prev);
+  console.log(`\nParity vs the committed curve (${prev.projects.length} bars):`);
+  if (droppedIds.length) console.log(`  dropped (committed, not on the baked curve): ids ${droppedIds.join(', ')}`);
+  if (newIds.length) console.log(`  new (on the baked curve, not committed): ids ${newIds.join(', ')}`);
   console.log(`  per-measure scalar mismatches (shared ids): ${mismatches}`);
   for (const l of lines) console.log(l);
 
-  // The one model version (W1e): hash of the committed bake inputs + the baked curve. The same
-  // string goes into model.data.json, both bundles and fingerprint.json.
+  // The one model version (W1e): hash of the bake inputs + the baked curve. The same string goes
+  // into model.data.json, both bundles and fingerprint.json.
   const { modelVersion, inputsSha256, curveSha256 } = computeModelVersion(country, library, published, projects);
 
   // Levers + emission-factor assumptions are app config (carried over); the unit-CAPEX
@@ -307,15 +325,20 @@ async function main(): Promise<number> {
     ...capexAssumptions(onCurve, library),
   ];
 
+  // An offline rebake reproduces the committed snapshot, so it keeps its source, date and provenance.
+  const sourceFile = offline ? prev.meta.sourceFile : src.sourceFile!;
+  const sourceDate = offline ? prev.meta.sourceDate : src.sourceDate!;
+  const provenance = offline ? prev._provenance : src.provenance;
+  const prov = provenance ? { _provenance: provenance } : {};
+
   const dataset: Dataset = {
     schemaVersion: prev.schemaVersion,
     country,
     modelVersion,
     meta: {
       ...prev.meta,
-      // An offline rebake reproduces the committed snapshot, so it keeps its source + date.
-      sourceFile: offline ? prev.meta.sourceFile : 'supabase:measures+graph',
-      sourceDate: offline ? prev.meta.sourceDate : new Date().toISOString().slice(0, 10),
+      sourceFile,
+      sourceDate,
       horizonYear: HORIZON_YEAR,
       baselineYear: BASELINE.year,
       baselineSource: BASELINE.source,
@@ -324,13 +347,14 @@ async function main(): Promise<number> {
     assumptions,
     projects,
     totals,
+    ...prov,
   };
 
   // The client recompute bundle: the published measure set + library, so the slider/override
   // recompute runs the SAME pure-TS calc core over the baked data (no Excel engine, no
   // backend at runtime). Committed + refreshed here so the static core stays offline-safe.
   const bundlePath = new URL(`data/${country}/measures.bundle.json`, REPO);
-  const bundle = { country, modelVersion, library, measures: onCurve };
+  const bundle = { country, modelVersion, library, measures: onCurve, ...prov };
 
   // Draft preview: the measures not on the public curve, with their computed bars for
   // inspection. Shares the library of measures.bundle.json (not duplicated). No page imports it.
@@ -349,6 +373,7 @@ async function main(): Promise<number> {
     projects: previewBars,
     uncomputable,
     heldBack,
+    ...prov,
   };
 
   // fingerprint.json — the curve's identity card. The Excel workbook is listed as provenance
@@ -378,11 +403,24 @@ async function main(): Promise<number> {
       role: 'provenance of the seeded measures; not in the build path; pinned by measure-golden via model.excel.json',
     },
     display: `Model ${modelVersion} · abatement in ${HORIZON_YEAR} vs ${BASELINE.year} BTR1 · baked ${dataset.meta.sourceDate}`,
+    ...prov,
   };
   console.log(`modelVersion ${modelVersion} (inputs ${inputsSha256.slice(0, 12)} · curve ${curveSha256.slice(0, 12)})`);
 
   if (checkOnly) {
     console.log('\n--check: no files written.');
+    return 0;
+  }
+  // A rebake whose content equals the committed files (only provenance would move, e.g. a README
+  // commit in koregen-macc) leaves the files alone, so a build does not churn the working tree.
+  const readPrev = (u: URL) => (existsSync(u) ? JSON.parse(readFileSync(u, 'utf8')) : null);
+  const unchanged = !offline && !forceWrite
+    && contentOf(dataset) === contentOf(prev)
+    && contentOf(bundle) === contentOf(readPrev(bundlePath))
+    && contentOf(preview) === contentOf(readPrev(previewPath))
+    && contentOf(fingerprint) === contentOf(prevFingerprint);
+  if (unchanged) {
+    console.log(`\nContent unchanged vs the committed data/${country} (modelVersion ${modelVersion}); files kept. --force-write rewrites the provenance.`);
     return 0;
   }
   writeFileSync(prevPath, JSON.stringify(dataset, null, 2) + '\n', 'utf8');
@@ -395,7 +433,9 @@ async function main(): Promise<number> {
   return 0;
 }
 
-main().then((c) => process.exit(c)).catch((e) => {
+try {
+  process.exit(main());
+} catch (e) {
   console.error(e instanceof Error ? e.message : e);
   process.exit(1);
-});
+}

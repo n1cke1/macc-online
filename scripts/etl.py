@@ -10,7 +10,7 @@ Reads the source Excel workbook (read-only) and emits, for one country:
                                           (content hash + structural signature + source date).
                                           The LIVE curve (model.data.json) and its one
                                           `modelVersion` (fingerprint.json) come from
-                                          scripts/bake-from-supabase.ts, not from here.
+                                          scripts/bake.ts, not from here.
 
 Source: docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx (see MANIFEST.md there).
 

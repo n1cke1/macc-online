@@ -42,7 +42,7 @@
 
 - [`TRUST.md`](TRUST.md) — что такое каждый файл `data/kz/*.json` и какой тест его закрепляет;
 - [`data/kz/*.json`](data/kz/) — опубликованный датасет и входы запекания;
-- [`scripts/bake-from-supabase.ts`](scripts/bake-from-supabase.ts) — запекание кривой
+- [`scripts/bake.ts`](scripts/bake.ts) — запекание кривой
   (`npm run bake -- --offline` воспроизводит её из закоммиченных файлов);
 - [`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`](docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx) —
   исходная Excel-модель (провенанс первых 26 мер), [`scripts/etl.py`](scripts/etl.py) — её ETL.
@@ -123,7 +123,7 @@ The curve is not a black box. Published:
 
 - [`TRUST.md`](TRUST.md) — what each `data/kz/*.json` file is and which test pins it;
 - [`data/kz/*.json`](data/kz/) — the published dataset and the bake inputs;
-- [`scripts/bake-from-supabase.ts`](scripts/bake-from-supabase.ts) — the bake
+- [`scripts/bake.ts`](scripts/bake.ts) — the bake
   (`npm run bake -- --offline` reproduces the curve from the committed files);
 - [`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`](docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx) —
   the source Excel model (provenance of the first 26 measures), with its ETL [`scripts/etl.py`](scripts/etl.py).
