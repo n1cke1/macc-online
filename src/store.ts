@@ -39,6 +39,26 @@ export const useUi = create<UiState>((set) => ({
   toggleDisplaced: () => set((s) => ({ showDisplaced: !s.showDisplaced })),
 }));
 
+// ── Carbon-price readout (UI only; no model change) ──────────────────────────
+// The carbon price draws a horizontal line on the curve ("what clears at $X");
+// the abatement target draws a vertical one ("what reaching N Mt costs").
+// Both are read off the plotted merit order by src/lib/curve-readout.ts.
+export const CARBON_PRICE_DEFAULT = 50; // USD/t CO₂ — a starting point, not a forecast
+export const CARBON_PRICE_MAX = 300;
+export const TARGET_MT_DEFAULT = 50; // Mt CO₂eq/yr
+interface CarbonState {
+  price: number;
+  targetMt: number;
+  setPrice: (price: number) => void;
+  setTargetMt: (mt: number) => void;
+}
+export const useCarbon = create<CarbonState>((set) => ({
+  price: CARBON_PRICE_DEFAULT,
+  targetMt: TARGET_MT_DEFAULT,
+  setPrice: (price) => set({ price }),
+  setTargetMt: (targetMt) => set({ targetMt }),
+}));
+
 // ── Draft-overlay bridge (lightweight; safe to import in the static core) ────
 // The authoring layer (a lazy chunk that pulls in HyperFormula) computes the
 // draft measure and pushes ONLY its plottable result here. The chart reads it to

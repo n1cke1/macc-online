@@ -9,7 +9,7 @@ import { localPoint } from '@visx/event';
 import type { MaccPoint } from '@/lib/data';
 import { sectorColor, sectorLabel, pick } from '@/lib/data';
 import { ktToMt, fmtMac, fmtMt, fmtInt } from '@/lib/format';
-import { useUi, useScenario, useDraftOverlay } from '@/store';
+import { useUi, useScenario, useDraftOverlay, useCarbon } from '@/store';
 import { authoringEnabled } from '@/lib/config';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -35,6 +35,8 @@ function ChartInner({ width, height }: { width: number; height: number }) {
   const editorOpen = useDraftOverlay((s) => s.editorOpen);
   const draft = editorOpen ? draftBar : null;
   const tip = useTooltip<MaccPoint>();
+  const price = useCarbon((s) => s.price);
+  const targetMt = useCarbon((s) => s.targetMt);
 
   const bars = useMemo<Bar[]>(() => {
     // Build the point list; when an authoring draft is active, drop the measure it
@@ -71,13 +73,17 @@ function ChartInner({ width, height }: { width: number; height: number }) {
 
   const maxMt = bars.length ? bars[bars.length - 1].endMt : 1;
   const macs = bars.map((b) => b.p.mac);
+  // Keep the carbon-price line inside the plot even when it sits above every bar.
   const minMac = Math.min(0, ...macs);
-  const maxMac = Math.max(0, ...macs);
+  const maxMac = Math.max(0, price, ...macs);
   const pad = (maxMac - minMac) * 0.05 || 10;
 
   const x = scaleLinear({ domain: [0, maxMt], range: [0, innerW] });
   const y = scaleLinear({ domain: [minMac - pad, maxMac + pad], range: [innerH, 0] });
   const zeroY = y(0);
+  const priceY = y(price);
+  const targetX = x(Math.min(targetMt, maxMt));
+  const showTarget = targetMt > 0 && targetMt <= maxMt;
 
   if (!bars.length) {
     return <div className="grid h-full place-items-center text-muted">{t('empty')}</div>;
@@ -98,6 +104,8 @@ function ChartInner({ width, height }: { width: number; height: number }) {
             const isDraft = b.p.id === DRAFT_ID;
             const selected = selectedId === b.p.id;
             const dim = selectedId != null && !selected && !isDraft;
+            // Bars above the carbon-price line do not clear at that price — drawn paler.
+            const aboveLine = !isDraft && b.p.mac > price;
             return (
               <rect
                 key={b.p.id}
@@ -106,7 +114,7 @@ function ChartInner({ width, height }: { width: number; height: number }) {
                 width={bw}
                 height={Math.max(0.5, bh)}
                 fill={sectorColor(b.p.sector)}
-                opacity={isDraft ? 0.55 : dim ? 0.35 : 0.9}
+                opacity={isDraft ? 0.55 : dim ? 0.35 : aboveLine ? 0.4 : 0.9}
                 stroke={isDraft ? (draft?.warn ? '#d97706' : '#0f172a') : selected ? '#0f172a' : '#ffffff'}
                 strokeWidth={isDraft ? 2 : selected ? 1.5 : 0.5}
                 strokeDasharray={isDraft ? '4 2' : undefined}
@@ -120,6 +128,22 @@ function ChartInner({ width, height }: { width: number; height: number }) {
               />
             );
           })}
+          {/* Abatement target: vertical line at N Mt/yr. */}
+          {showTarget && (
+            <g pointerEvents="none" data-target-line="">
+              <line x1={targetX} x2={targetX} y1={0} y2={innerH} stroke="#7c3aed" strokeWidth={1.5} strokeDasharray="5 3" />
+              <text x={targetX + 4} y={12} fill="#7c3aed" fontSize={11} fontWeight={600}>
+                {fmtInt(targetMt, locale)} Mt
+              </text>
+            </g>
+          )}
+          {/* Carbon price: horizontal line at $X/t — bars below it clear. */}
+          <g pointerEvents="none" data-carbon-line="">
+            <line x1={0} x2={innerW} y1={priceY} y2={priceY} stroke="#dc2626" strokeWidth={1.5} strokeDasharray="6 3" />
+            <text x={4} y={priceY - 4} fill="#dc2626" fontSize={11} fontWeight={600}>
+              {t('priceLine', { price: fmtInt(price, locale) })}
+            </text>
+          </g>
           <AxisBottom
             top={innerH}
             scale={x}

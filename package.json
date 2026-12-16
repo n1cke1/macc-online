@@ -16,6 +16,8 @@
     "ingest-test": "tsx scripts/ingest-test.ts",
     "r8-test": "tsx scripts/r8-test.ts",
     "i18n-check": "tsx scripts/i18n-check.ts",
+    "readout-test": "tsx scripts/readout-test.ts",
+    "test": "npm run -s golden && npm run -s measure-golden && npm run -s ingest-test && npm run -s r8-test && npm run -s i18n-check && npm run -s readout-test",
     "gen-skill": "tsx scripts/gen-skill-bundle.ts",
     "gen-validator": "tsx scripts/gen-measure-validator.ts",
     "seed-library": "tsx scripts/seed-library.ts",

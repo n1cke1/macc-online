@@ -1,12 +1,14 @@
 {
   "app": {
     "title": "Marginal Abatement Cost Curve — Kazakhstan",
-    "subtitle": "Open, interactive scenario explorer",
+    "subtitle": "Abatement measures for Kazakhstan, each with sources you can check and numbers you can recompute",
+    "lead": "Every bar is a measure with its sources, formulas and inputs published. Set a carbon price to see which measures pay off, or change fuel prices and the cost of capital to recompute the curve in your browser.",
+    "propose": "Know a measure that is missing? <link>Propose it through the AI connector</link>.",
     "langName": "EN"
   },
   "meta": {
     "title": "Marginal Abatement Cost Curve — Kazakhstan",
-    "description": "Open, interactive MACC for Kazakhstan: abatement cost and potential measure by measure, recomputed live against fuel prices and the cost of capital."
+    "description": "Cited, recomputable abatement measures for Kazakhstan: cost and potential measure by measure, a carbon-price line, and live recalculation against fuel prices and the cost of capital."
   },
   "banner": {
     "scenario": "This is a scenario explorer, not a forecast.",
@@ -24,7 +26,19 @@
     "title": "MACC curve",
     "xAxis": "Cumulative abatement, Mt CO₂eq/yr",
     "yAxis": "MAC, USD/t CO₂",
-    "empty": "No data"
+    "empty": "No data",
+    "priceLine": "{price} USD/t"
+  },
+  "carbon": {
+    "title": "Carbon price",
+    "hint": "Draw a carbon price on the curve to see which measures pay off at it, or set an abatement target to see the price and cost of reaching it.",
+    "priceLabel": "Carbon price",
+    "clears": "At {price} USD/t, {count} of {total} measures clear: {mt} Mt CO₂eq/yr, {share}% of the curve.",
+    "clearsCost": "Their net cost is {cost} mUSD/yr.",
+    "targetLabel": "Abatement target",
+    "reach": "Reaching {mt} Mt/yr takes {count, plural, one {# measure} other {# measures}} and a carbon price of {mac} USD/t. The net cost is {cost} mUSD/yr.",
+    "unreachable": "The measures on the curve abate {total} Mt/yr in total, so {mt} Mt/yr is out of reach.",
+    "method": "Net cost is the area under the curve: MAC × abatement summed over the measures, with the last measure counted only as far as the target needs. A negative cost is a net saving."
   },
   "table": {
     "title": "Measures list",

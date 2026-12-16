@@ -35,7 +35,7 @@ export default function ConnectAiGate() {
     <>
       <button
         onClick={onClick}
-        className="rounded-md bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-violet-700"
+        className="rounded-md border border-violet-300 bg-white px-3 py-1.5 text-xs font-semibold text-violet-700 transition hover:bg-violet-50"
       >
         {locale === 'en' ? 'Connect AI' : 'Подключить AI'}
       </button>
