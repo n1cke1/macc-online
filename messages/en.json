@@ -16,6 +16,10 @@
     "more": "Learn more",
     "gotIt": "Got it"
   },
+  "horizon": {
+    "title": "Abatement in {year} vs the {base} BTR1 baseline.",
+    "body": "Every bar shows how much a measure cuts emissions in {year} compared with {base}. According to Kazakhstan's first Biennial Transparency Report to the UNFCCC (BTR1), emissions in {base} were {mt} Mt CO₂eq."
+  },
   "kpi": {
     "totalAbatement": "Total abatement",
     "noRegrets": "No-regrets share",

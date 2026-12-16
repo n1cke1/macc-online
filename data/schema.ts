@@ -80,6 +80,8 @@ export interface MaccPoint {
   // quality verdict. Hidden from the curve unless the user opts to show displaced
   // measures. Undefined on the canonical file points (never displaced).
   displaced?: boolean;
+  /** Year the abatement is realised (single curve horizon, 2035 vs the 2022 BTR1 baseline). */
+  horizonYear?: number;
   // Provenance: the Расчёты source cell feeding each MACC output.
   sourceCells?: { capex: string; opex: string; durationYrs: string; abatementKt: string };
   // Breakdown of CAPEX / OPEX into their main line items (from the Расчёты block).
@@ -127,6 +129,11 @@ export interface DatasetMeta {
   totalEmissionsExclLulucfMt: number;
   emissionsSource: string;
   enTranslationStatus: 'machine-draft-pending-review' | 'reviewed';
+  /** The single horizon every bar is measured at (abatement in this year)… */
+  horizonYear?: number;
+  /** …against this inventory year and source (UNFCCC BTR1, 2022 inventory). */
+  baselineYear?: number;
+  baselineSource?: string;
 }
 
 export interface DatasetTotals {

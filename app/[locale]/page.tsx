@@ -21,6 +21,7 @@ import McpConnectPanel from '@/components/measure/McpConnectPanel';
 import ConnectAiGate from '@/components/measure/ConnectAiGate';
 import ProposeMeasureLink from '@/components/measure/ProposeMeasureLink';
 import CarbonPricePanel from '@/components/macc/CarbonPricePanel';
+import HorizonBanner from '@/components/macc/HorizonBanner';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -53,6 +54,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <CommunityLoader />
 
       <div className="space-y-4">
+        <HorizonBanner />
         <MethodologyBanner />
         <KpiStrip />
         <HowToRead />

@@ -9,13 +9,18 @@
 //
 //   npx tsx scripts/bake-from-supabase.ts --check   # report + parity, no write
 //   npx tsx scripts/bake-from-supabase.ts           # write model.data.json + fingerprint
+//   npx tsx scripts/bake-from-supabase.ts --offline # rebake from the committed bundle (no network)
+//
+// `--offline` re-runs the same bake over the measure documents + library already committed
+// in data/<country>/measures.bundle.json, so anyone can reproduce the curve from the repo
+// alone (and the bake can be re-run while Supabase is unreachable).
 //
 // Reads Supabase with the public anon key (graph tables + published measures are
 // world-readable per the 0007/0011 RLS), so the CF Pages build needs no secret. A
 // service-role key (.env.supabase.local) is accepted as a fallback for local runs;
 // either way the curve is filtered to scope==='published' deterministically.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { loadLibrary, loadMeasures } from '../src/lib/measure/load-supabase';
 import { compute } from '../src/lib/measure/compute';
@@ -25,6 +30,24 @@ import type { Assumption, Dataset, MaccPoint } from '../data/schema';
 const REPO = new URL('..', import.meta.url);
 const country = 'kz';
 const checkOnly = process.argv.includes('--check');
+const offline = process.argv.includes('--offline');
+
+/** One horizon for the whole curve (decision Q5): every bar is abatement in HORIZON_YEAR
+ *  against the BASELINE inventory. A measure without `horizon_year` is stamped with it. */
+const HORIZON_YEAR = 2035;
+const BASELINE = { year: 2022, source: 'UNFCCC BTR1' } as const;
+
+/** Stamp the curve horizon onto a measure document, keeping key order (right after `scope`). */
+function withHorizon(m: Measure): Measure {
+  if (m.horizon_year !== undefined) return m;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(m)) {
+    out[k] = v;
+    if (k === 'scope') out.horizon_year = HORIZON_YEAR;
+  }
+  if (!('horizon_year' in out)) out.horizon_year = HORIZON_YEAR;
+  return out as unknown as Measure;
+}
 
 function envFrom(file: string): Record<string, string> {
   try {
@@ -81,6 +104,7 @@ function toPoint(measure: Measure, library: Library): MaccPoint {
     opexItems: c.opexItems,
     physicalItems: c.physicalItems,
     localInputs: c.localInputs,
+    horizonYear: measure.horizon_year ?? HORIZON_YEAR,
   };
 }
 
@@ -164,14 +188,38 @@ function parity(baked: MaccPoint[], prevPath: URL): { lines: string[]; mismatche
   return { lines, mismatches, droppedIds, newIds };
 }
 
-async function main(): Promise<number> {
+interface Source { library: Library; measures: Measure[]; label: string }
+
+/** The committed bake inputs: measure documents + library from the bundle(s) in data/<country>/. */
+function loadCommitted(): Source {
+  const files = ['measures.bundle.json', 'measures.preview.json']
+    .map((f) => new URL(`data/${country}/${f}`, REPO))
+    .filter((u) => existsSync(u));
+  const bundles = files.map((u) => JSON.parse(readFileSync(u, 'utf8')) as { library: Library; measures: Measure[] });
+  const byId = new Map<string, Measure>();
+  for (const b of bundles) for (const m of b.measures) byId.set(m.id, m);
+  return { library: bundles[0].library, measures: [...byId.values()], label: 'committed bundle' };
+}
+
+async function loadSource(): Promise<Source | null> {
+  if (offline) return loadCommitted();
   const db = makeClient();
-  if (!db) {
-    console.log('bake-from-supabase: no Supabase creds (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY) — keeping committed model.data.json snapshot.');
+  if (!db) return null;
+  return { library: await loadLibrary(db), measures: await loadMeasures(db), label: 'Supabase' };
+}
+
+async function main(): Promise<number> {
+  const src = await loadSource();
+  if (!src) {
+    console.log('bake-from-supabase: no Supabase creds (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY) — keeping committed model.data.json snapshot. (`--offline` rebakes from the committed bundle.)');
     return 0;
   }
-  const library = await loadLibrary(db);
-  const all = await loadMeasures(db);
+  const library = src.library;
+  const all = src.measures.map(withHorizon);
+  const offHorizon = all.filter((m) => m.horizon_year !== HORIZON_YEAR);
+  if (offHorizon.length) {
+    console.warn(`WARNING: measures off the ${HORIZON_YEAR} horizon: ${offHorizon.map((m) => `${m.id}=${m.horizon_year}`).join(', ')}`);
+  }
   const published = all.filter((m) => m.scope === 'published');
   const drafts = all.filter((m) => m.scope !== 'published');
 
@@ -190,7 +238,7 @@ async function main(): Promise<number> {
   const prevPath = new URL(`data/${country}/model.data.json`, REPO);
   const prev: Dataset = JSON.parse(readFileSync(prevPath, 'utf8'));
 
-  console.log(`Loaded from Supabase: ${all.length} measures (${published.length} published, ${drafts.length} draft)`);
+  console.log(`Loaded from ${src.label}: ${all.length} measures (${published.length} published, ${drafts.length} draft)`);
   if (drafts.length) console.log(`Drafts included on curve: ${drafts.map((m) => m.id).join(', ')}`);
   console.log(`Curve: ${projects.length} bars · total abatement ${totals.abatementKt.toFixed(0)} kt · wavg MAC ${totals.weightedAvgMac.toFixed(2)} · no-regrets ${totals.noRegretsAbatementKt.toFixed(0)} kt`);
 
@@ -220,8 +268,12 @@ async function main(): Promise<number> {
     modelVersion,
     meta: {
       ...prev.meta,
-      sourceFile: 'supabase:measures+graph',
-      sourceDate: new Date().toISOString().slice(0, 10),
+      // An offline rebake reproduces the committed snapshot, so it keeps its source + date.
+      sourceFile: offline ? prev.meta.sourceFile : 'supabase:measures+graph',
+      sourceDate: offline ? prev.meta.sourceDate : new Date().toISOString().slice(0, 10),
+      horizonYear: HORIZON_YEAR,
+      baselineYear: BASELINE.year,
+      baselineSource: BASELINE.source,
     },
     sectors: prev.sectors,
     assumptions,

@@ -19,6 +19,7 @@
       ],
       "technology_ref": "tech_feed_additive",
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "capex_denominator": {
@@ -183,6 +184,7 @@
       "product_ref": "prod_mwh",
       "technology_ref": "tech_coal_to_gas",
       "scope": "draft",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "comparison": {
         "service_unit_ref": "prod_mwh"
@@ -499,6 +501,7 @@
       ],
       "technology_ref": "tech_mine_degas",
       "scope": "draft",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "activity": {
@@ -721,6 +724,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -936,6 +940,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "product_ref": "prod_mwh",
       "comparison": {
@@ -1257,6 +1262,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -1730,6 +1736,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -1928,6 +1935,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -2303,6 +2311,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -2692,6 +2701,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -3213,6 +3223,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -3397,6 +3408,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -3771,6 +3783,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -4195,6 +4208,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -4466,6 +4480,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -4933,6 +4948,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -5149,6 +5165,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -5374,6 +5391,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -5599,6 +5617,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -5772,6 +5791,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -6019,6 +6039,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -6237,6 +6258,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -6448,6 +6470,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -6673,6 +6696,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -6899,6 +6923,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {
@@ -7117,6 +7142,7 @@
         }
       ],
       "scope": "published",
+      "horizon_year": 2035,
       "maturity_stage": "computed",
       "inputs": {
         "lifetime": {

@@ -9,7 +9,10 @@
     "totalEmissionsMt": 353,
     "totalEmissionsExclLulucfMt": 348.8,
     "emissionsSource": "UNFCCC BTR1 Kazakhstan (2024), inventory year 2022, GWP AR5",
-    "enTranslationStatus": "owner-reviewed"
+    "enTranslationStatus": "owner-reviewed",
+    "horizonYear": 2035,
+    "baselineYear": 2022,
+    "baselineSource": "UNFCCC BTR1"
   },
   "sectors": {
     "2": {
@@ -626,7 +629,8 @@
           "source": "Обучение и агрономическая поддержка (in_22_6)",
           "cell": "in:kz-22#training_capex"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 23,
@@ -743,7 +747,8 @@
           "source": "Инфраструктура ротационного выпаса (in_23_6)",
           "cell": "in:kz-23#rotation_factor"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 15,
@@ -860,7 +865,8 @@
           "source": "UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)",
           "cell": "in:kz-15#base_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 8,
@@ -1066,7 +1072,8 @@
           "source": "Engineering premise (workbook «Расчёты»)",
           "cell": "in:kz-8#gen_displaced_gwh"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 14,
@@ -1182,7 +1189,8 @@
           "source": "UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)",
           "cell": "in:kz-14#base_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 16,
@@ -1300,7 +1308,8 @@
           "source": "Удельный фактор постулирован; превышает коридор ref_degas_factor → мера остаётся draft",
           "cell": "in:kz-16#emission_factor"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 26,
@@ -1399,7 +1408,8 @@
           "source": "UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)",
           "cell": "in:kz-26#base_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 3,
@@ -1526,7 +1536,8 @@
           "source": "Доля солнца в ВИЭ-миксе (Расчёты in_3_3)",
           "cell": "in:kz-3#solar_share"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 6,
@@ -1679,7 +1690,8 @@
           "source": "Снижение потерь в теплосетях (Расчёты in_6_6)",
           "cell": "in:kz-6#loss_reduction"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 25,
@@ -1796,7 +1808,8 @@
           "source": "Газопоршневые генераторы (in_25_7)",
           "cell": "in:kz-25#generator_factor"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 9,
@@ -1885,7 +1898,8 @@
           "source": "Срок службы / срок проекта",
           "cell": "in:kz-9#lifetime"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 18,
@@ -1984,7 +1998,8 @@
           "source": "UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)",
           "cell": "in:kz-18#base_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 4,
@@ -2180,7 +2195,8 @@
           "source": "Engineering premise (workbook «Расчёты»)",
           "cell": "in:kz-4#gen_displaced_gwh"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 11,
@@ -2345,7 +2361,8 @@
           "source": "Engineering premise (workbook «Расчёты»)",
           "cell": "in:kz-11#heat_before_kgcal"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 17,
@@ -2472,7 +2489,8 @@
           "source": "Спутниковый мониторинг (in_17_7)",
           "cell": "in:kz-17#satellite_capex"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 28,
@@ -2573,7 +2591,8 @@
           "source": "Грузовой автотранспорт КЗ: грузооборот ~36 млрд ткм (БНС 2024: всего 514.5 − ж/д 327.9 − трубопровод 149.1 − морской 1.6) × EF тяжёлых дизельных грузовиков ~75 гCO₂/ткм ≈ 2.7 Мт",
           "cell": "in:kz-28#road_freight_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 20,
@@ -2688,7 +2707,8 @@
           "source": "Поголовье под программу 2550 тыс. голов",
           "cell": "in:kz-20#capex_denominator"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 13,
@@ -2869,7 +2889,8 @@
           "source": "Лист «Допущения» in_13_5 — avoided поддержание котельных",
           "cell": "in:kz-13#avoided_om_per_kw"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 7,
@@ -3014,7 +3035,8 @@
           "source": "Доля перехода (Расчёты in_7_7)",
           "cell": "in:kz-7#transition_share"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 21,
@@ -3131,7 +3153,8 @@
           "source": "UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)",
           "cell": "in:kz-21#base_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 19,
@@ -3240,7 +3263,8 @@
           "source": "Транспорт и хранение CO₂ (in_19_5)",
           "cell": "in:kz-19#transport_factor"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 12,
@@ -3374,7 +3398,8 @@
           "source": "UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)",
           "cell": "in:kz-12#base_emissions"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 5,
@@ -3481,7 +3506,8 @@
           "source": "Эскалация CAPEX (Расчёты!C182)",
           "cell": "in:kz-5#escalation"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 24,
@@ -3598,7 +3624,8 @@
           "source": "Питомники и логистика (in_24_6)",
           "cell": "in:kz-24#nursery_factor"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 2,
@@ -3770,7 +3797,8 @@
           "source": "",
           "cell": "in:kz-2#capex_denominator"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 1,
@@ -3887,7 +3915,8 @@
           "source": "30% ПНР от оборудования",
           "cell": "in:kz-1#project_factor"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 27,
@@ -4062,7 +4091,8 @@
           "source": "Замещаемая мощность 1163 МВт = 1163000 кВт",
           "cell": "in:kz-27#capex_denominator"
         }
-      ]
+      ],
+      "horizonYear": 2035
     },
     {
       "id": 10,
@@ -4218,7 +4248,8 @@
           "source": "Engineering premise (workbook «Расчёты»)",
           "cell": "in:kz-10#grid_growth_kt"
         }
-      ]
+      ],
+      "horizonYear": 2035
     }
   ],
   "totals": {
