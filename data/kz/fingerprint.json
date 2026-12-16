@@ -1,7 +1,7 @@
 {
   "modelVersion": "kz-aae613dc7e8f",
   "country": "kz",
-  "sourceFile": "git:koregen-macc@9a3a4ee8019bb94b3c03c4d6f34d107b059f2140",
+  "sourceFile": "git:koregen-macc@10ff59d9c8a267460f2d487877409d915aa171cd",
   "sourceDate": "2026-12-16",
   "horizonYear": 2035,
   "baselineYear": 2022,
@@ -50,8 +50,8 @@
   "display": "Model kz-aae613dc7e8f · abatement in 2035 vs 2022 BTR1 · baked 2026-12-16",
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "17b5cb236030eed4cc588d01a555d6c8bfa0d979",
+    "maccOnlineSha": "537ae85eb52b982750f442328b637d142e3ab50f",
     "dataRepo": "koregen-macc",
-    "dataSha": "9a3a4ee8019bb94b3c03c4d6f34d107b059f2140"
+    "dataSha": "10ff59d9c8a267460f2d487877409d915aa171cd"
   }
 }

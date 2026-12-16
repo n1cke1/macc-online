@@ -570,16 +570,15 @@
         },
         "q_gas": {
           "unit": "ГДж/тыс. м³",
-          "value": 33.5,
+          "value": 34,
           "binding": {
             "ref": "res:gas#lhv",
             "mode": "reuse"
           },
           "provenance": {
-            "citation": "ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК",
+            "citation": "Natural gas LHV ~34 GJ per 1000 m³ (library ind_gas_lhv)",
             "confidence": "medium",
-            "source_type": "standard",
-            "geo_applicability": "global"
+            "source_type": "literature"
           }
         },
         "cap_mw": {
@@ -593,16 +592,15 @@
         },
         "q_coal": {
           "unit": "ГДж/т",
-          "value": 18.9,
+          "value": 20,
           "binding": {
             "ref": "res:coal#lhv",
             "mode": "reuse"
           },
           "provenance": {
-            "citation": "IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV",
+            "citation": "Ekibastuz steam coal LHV ~20 GJ/t (library ind_coal_lhv)",
             "confidence": "medium",
-            "source_type": "standard",
-            "geo_applicability": "global"
+            "source_type": "literature"
           }
         },
         "eff_gas": {
@@ -899,13 +897,17 @@
         {
           "side": "new",
           "unit": "тыс. м³",
-          "price": 250,
+          "price": {
+            "ref": "res:gas#price"
+          },
           "resource_ref": "gas"
         },
         {
           "side": "retired",
           "unit": "т",
-          "price": 15,
+          "price": {
+            "ref": "res:coal#price"
+          },
           "resource_ref": "coal"
         }
       ],
@@ -919,7 +921,6 @@
         "ceiling_dim": "n_objects"
       },
       "comparison": {
-        "is_substitution": false,
         "service_unit_ref": "prod_process_heat"
       },
       "sector_ref": "1.A.2",
@@ -928,12 +929,13 @@
       "maturity_stage": "computed",
       "schema_version": 1,
       "technology_ref": "tech_coal_to_gas",
-      "created_objects": [],
       "mechanism_subtype": "fuel_switch",
       "created_technologies": [
         {
           "unit": "МВт",
-          "capacity": 1163,
+          "capacity": {
+            "ref": "in:cap_mw"
+          },
           "opex_musd": -31,
           "technology_ref": "tech_coal_to_gas",
           "capex_ud_factor": 1000
@@ -1493,12 +1495,12 @@
         "ru": "Переход с угля на газ в промышленном теплоснабжении"
       },
       "capex": 1744.5,
-      "opex": 128.18290968017058,
+      "opex": 126.78029684705879,
       "durationYrs": 20,
       "abatementKt": 1447.9830086399995,
-      "npv": 2701.9550174583105,
+      "npv": 2691.4782799746235,
       "discCo2Kt": 10815.627452020737,
-      "mac": 249.81953469130363,
+      "mac": 248.85086805313003,
       "cumAbatementStartKt": 0,
       "cumAbatementEndKt": 0,
       "capexItems": [
@@ -1525,7 +1527,7 @@
             "ru": "Natural gas",
             "en": "Natural gas"
           },
-          "value": 182.46949253731344,
+          "value": 179.7861176470588,
           "cell": "gas"
         },
         {
@@ -1533,7 +1535,7 @@
             "ru": "Coal",
             "en": "Coal"
           },
-          "value": -23.28658285714286,
+          "value": -22.005820800000006,
           "cell": "coal"
         }
       ],
@@ -1552,7 +1554,7 @@
             "ru": "Natural gas",
             "en": "Natural gas"
           },
-          "value": 729877.9701492537,
+          "value": 719144.4705882353,
           "unit": "тыс. м³",
           "cell": "gas"
         },
@@ -1561,7 +1563,7 @@
             "ru": "Coal",
             "en": "Coal"
           },
-          "value": 1552438.8571428575,
+          "value": 1467054.7200000002,
           "unit": "т",
           "cell": "coal"
         }
@@ -1582,9 +1584,9 @@
             "ru": "q_gas",
             "en": "q_gas"
           },
-          "value": 33.5,
+          "value": 34,
           "unit": "ГДж/тыс. м³",
-          "source": "ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК",
+          "source": "Natural gas LHV ~34 GJ per 1000 m³ (library ind_gas_lhv)",
           "cell": "in:kz-27#q_gas"
         },
         {
@@ -1602,9 +1604,9 @@
             "ru": "q_coal",
             "en": "q_coal"
           },
-          "value": 18.9,
+          "value": 20,
           "unit": "ГДж/т",
-          "source": "IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV",
+          "source": "Ekibastuz steam coal LHV ~20 GJ/t (library ind_coal_lhv)",
           "cell": "in:kz-27#q_coal"
         },
         {
@@ -1665,8 +1667,8 @@
   "heldBack": [],
   "_provenance": {
     "producer": "macc-online scripts/bake.ts",
-    "maccOnlineSha": "17b5cb236030eed4cc588d01a555d6c8bfa0d979",
+    "maccOnlineSha": "537ae85eb52b982750f442328b637d142e3ab50f",
     "dataRepo": "koregen-macc",
-    "dataSha": "9a3a4ee8019bb94b3c03c4d6f34d107b059f2140"
+    "dataSha": "10ff59d9c8a267460f2d487877409d915aa171cd"
   }
 }
