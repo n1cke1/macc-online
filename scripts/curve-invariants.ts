@@ -2,10 +2,13 @@
 // Plain TS, no framework; exits non-zero on failure. Pins what a reader of the curve relies on:
 //   • one horizon: every bar and every measure document is abatement in 2035 vs the 2022 BTR1 baseline;
 //   • the public curve + bundle hold published measures only; drafts live in the preview bundle;
-//   • no published measure has CAPEX = 0, and every one is model-eligible (kz-27 class, W1d).
+//   • no published measure has CAPEX = 0, and every one is model-eligible (kz-27 class, W1d);
+//   • one model version: the same `modelVersion` in every file that carries one, recomputable
+//     from the committed inputs (W1e; see TRUST.md).
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import type { Dataset } from '../data/schema';
+import { readdirSync, readFileSync } from 'node:fs';
+import type { Dataset, Fingerprint } from '../data/schema';
+import { computeModelVersion } from './model-version';
 import type { Library, Measure } from '../src/lib/measure/schema';
 import { compute } from '../src/lib/measure/compute';
 import { validate } from '../src/lib/measure/validate';
@@ -50,6 +53,23 @@ const zeroCapex = bundle.measures.filter((m) => Math.abs(compute(m, bundle.libra
 ok(zeroCapex.length === 0, `no published measure computes CAPEX = 0${zeroCapex.length ? ` (${zeroCapex.join(', ')})` : ''}`);
 const kz27 = preview.measures.find((m) => m.id === 'kz-27');
 ok(!bundle.measures.some((m) => m.id === 'kz-27') && kz27?.scope === 'draft', 'kz-27 stays a draft, off the public curve');
+
+console.log('one model version');
+const fingerprint = read<Fingerprint>('data/kz/fingerprint.json');
+const mv = data.modelVersion;
+ok([fingerprint.modelVersion, bundle.modelVersion, preview.modelVersion].every((v) => v === mv),
+  `model.data / fingerprint / bundle / preview share ${mv}`);
+const carriers = readdirSync(new URL('../data/kz/', import.meta.url))
+  .filter((f) => f.endsWith('.json'))
+  .filter((f) => 'modelVersion' in read<Record<string, unknown>>(`data/kz/${f}`))
+  .sort();
+ok(carriers.join(',') === 'fingerprint.json,measures.bundle.json,measures.preview.json,model.data.json',
+  `only the bake's files carry a modelVersion (${carriers.join(', ')})`);
+const re = computeModelVersion('kz', bundle.library, bundle.measures, data.projects);
+ok(re.modelVersion === mv && re.inputsSha256 === fingerprint.inputsSha256 && re.curveSha256 === fingerprint.curveSha256,
+  `modelVersion recomputes from the committed bundle + curve (${re.modelVersion})`);
+ok(!/^kz-[0-9a-f]{12}$/.test(fingerprint.excelProvenance.excelVersion) && fingerprint.excelProvenance.excelVersion.startsWith('xlsx-'),
+  `the Excel id is labelled as such (${fingerprint.excelProvenance.excelVersion}), not as a model version`);
 
 console.log(failures ? `\nFAIL (${failures})` : '\nPASS');
 process.exit(failures ? 1 : 0);

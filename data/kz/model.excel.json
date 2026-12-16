@@ -1,7 +1,17 @@
 {
   "schemaVersion": 1,
   "country": "kz",
-  "modelVersion": "kz-106bb570869a",
+  "excelVersion": "xlsx-106bb570869a",
+  "excelFingerprint": {
+    "excelVersion": "xlsx-106bb570869a",
+    "sourceFile": "MACC_KZ_29052026_rev.xlsx",
+    "sourceDate": "2026-05-29",
+    "sourceSha256": "d509a0f8d32e4994b5013edbd6f0184644a5b55eddd2ea4090314a6c30c53baa",
+    "etlVersion": "1",
+    "structuralSignature": "MACC:57x11:f205|Выбросы:46x10:f0|Расчёты:785x17:f617|Допущения:224x9:f0",
+    "formulaCount": 822,
+    "display": "Excel source v.106bb570869a · MACC_KZ_2026-05-29.xlsx"
+  },
   "meta": {
     "sourceFile": "MACC_KZ_29052026_rev.xlsx",
     "sourceDate": "2026-05-29",

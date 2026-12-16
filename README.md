@@ -9,8 +9,9 @@
 > ⚠️ **Это сценарный конструктор, а не прогноз.** Каждый вид привязан к датированной,
 > «отпечатанной» версии модели. Цифры показывают, *что было бы при заданных допущениях*.
 
-**Текущая версия модели:** `kz-4c2d4a8b30a3` · источник `MACC_KZ_2026-05-29.xlsx`
-Сводно: суммарное сокращение ≈ **214 353 кт CO₂-экв/год**, средневзвешенный MAC ≈ **95.6 USD/т**.
+**Версия модели** — строка `modelVersion` в [`data/kz/fingerprint.json`](data/kz/fingerprint.json)
+(одна и та же во всех файлах кривой; как она считается — в [`TRUST.md`](TRUST.md)). Каждый столбец
+показывает снижение выбросов в 2035 году относительно 2022 года (база BTR1).
 
 ## Что умеет
 
@@ -39,19 +40,21 @@
 
 Кривая — не «чёрный ящик». Опубликованы:
 
-- [`MACC_KZ_29052026_rev.xlsx`](MACC_KZ_29052026_rev.xlsx) — исходная Excel-модель;
-- [`scripts/etl.py`](scripts/etl.py) — ETL: `xlsx → data/kz/{workbook.engine.json, model.data.json, fingerprint.json}`;
-- [`data/kz/*.json`](data/kz/) — опубликованный датасет;
-- [`scripts/golden.ts`](scripts/golden.ts) — golden-тест: пересчёт через HyperFormula
-  сверяется с кэшированными значениями Excel.
+- [`TRUST.md`](TRUST.md) — что такое каждый файл `data/kz/*.json` и какой тест его закрепляет;
+- [`data/kz/*.json`](data/kz/) — опубликованный датасет и входы запекания;
+- [`scripts/bake-from-supabase.ts`](scripts/bake-from-supabase.ts) — запекание кривой
+  (`npm run bake -- --offline` воспроизводит её из закоммиченных файлов);
+- [`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`](docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx) —
+  исходная Excel-модель (провенанс первых 26 мер), [`scripts/etl.py`](scripts/etl.py) — её ETL.
 
 ```bash
 # воспроизвести датасет из Excel (нужен Python 3 + openpyxl 3.1.5)
 py scripts/etl.py            # перегенерировать data/kz/*.json
 py scripts/etl.py --check    # сверить с кэшем Excel, ничего не записывая
 
-# проверить, что движок пересчёта точно повторяет Excel
-npm run golden               # → PASS, 188/188 проверок
+# воспроизвести кривую и прогнать все проверки
+npm run bake -- --offline
+npm test
 ```
 
 Формулы модели предельно простые — только `IF`, `PV`, `SUM` (+ `^` и арифметика):
@@ -91,8 +94,9 @@ and the curve **recalculates in the browser** in real time.
 > ⚠️ **This is a scenario explorer, not a forecast.** Every view is tied to a dated, fingerprinted
 > model version. The numbers show *what it would look like under the given assumptions*.
 
-**Current model version:** `kz-4c2d4a8b30a3` · source `MACC_KZ_2026-05-29.xlsx`
-Totals: total abatement ≈ **214,353 kt CO₂eq/yr**, weighted-avg MAC ≈ **95.6 USD/t**.
+**Model version** — the `modelVersion` string in [`data/kz/fingerprint.json`](data/kz/fingerprint.json)
+(the same in every curve file; how it is computed is in [`TRUST.md`](TRUST.md)). Every bar is
+abatement in 2035 against the 2022 BTR1 baseline.
 
 ## Features
 
@@ -118,14 +122,16 @@ Totals: total abatement ≈ **214,353 kt CO₂eq/yr**, weighted-avg MAC ≈ **95
 
 The curve is not a black box. Published:
 
-- [`MACC_KZ_29052026_rev.xlsx`](MACC_KZ_29052026_rev.xlsx) — the source Excel model;
-- [`scripts/etl.py`](scripts/etl.py) — ETL producing `data/kz/*.json` + a fingerprint;
-- [`data/kz/*.json`](data/kz/) — the published dataset;
-- [`scripts/golden.ts`](scripts/golden.ts) — golden test: HyperFormula recalc vs Excel's cached values.
+- [`TRUST.md`](TRUST.md) — what each `data/kz/*.json` file is and which test pins it;
+- [`data/kz/*.json`](data/kz/) — the published dataset and the bake inputs;
+- [`scripts/bake-from-supabase.ts`](scripts/bake-from-supabase.ts) — the bake
+  (`npm run bake -- --offline` reproduces the curve from the committed files);
+- [`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`](docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx) —
+  the source Excel model (provenance of the first 26 measures), with its ETL [`scripts/etl.py`](scripts/etl.py).
 
 ```bash
-py scripts/etl.py --check    # verify against Excel's cached values, no writes
-npm run golden               # → PASS, 188/188 checks
+npm run bake -- --offline    # reproduce the curve from the committed files
+npm test                     # all checks
 ```
 
 The model uses only `IF`, `PV`, `SUM` (+ `^` and arithmetic):

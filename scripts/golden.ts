@@ -9,7 +9,7 @@ console.log(`  checks: ${r.checked}`);
 console.log(`  max abs diff: ${r.maxAbsDiff.toExponential(3)}`);
 
 if (r.pass) {
-  console.log('  RESULT: PASS — HyperFormula recalc matches the Excel cached values.');
+  console.log('  RESULT: PASS — the measure recompute reproduces the baked curve (model.data.json).');
   process.exit(0);
 }
 

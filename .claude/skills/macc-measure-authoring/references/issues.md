@@ -34,7 +34,7 @@ Title: `<category>: <one-line summary>` (category = measure-data | library | val
 Body — always include:
 - **id** of the measure (`kz-N`) and/or library entity (`ind_…`, `ref_…`, `sub:…#key`).
 - **expected vs actual** — the value/verdict you expected and what you got.
-- **model version** — the `modelVersion` from the dataset (e.g. `kz-sup-…`), so the report pins
+- **model version** — the `modelVersion` from the dataset (e.g. `kz-aae613dc7e8f`), so the report pins
   to a fingerprinted state.
 - the relevant **`validate_measure` / `compute_measure` output** snippet (e.g. the `unchecked`
   list, a check verdict, a `classificationIssues` entry).

@@ -161,22 +161,35 @@ export interface Dataset {
 export interface WorkbookEngine {
   meta: {
     sourceFile: string;
-    modelVersion: string;
+    excelVersion: string; // the workbook's id (xlsx-…), not the curve's modelVersion
     sheetOrder: string[];
   };
   // sheet name -> dense grid of cells (formula strings, literals, or null)
   sheets: Record<string, Array<Array<string | number | boolean | null>>>;
 }
 
-/** `data/<country>/fingerprint.json` — consumed by the UI version badge. */
+/** `data/<country>/fingerprint.json` — written by the bake; the curve's one `modelVersion`
+ *  (same string as model.data.json and both bundles). See TRUST.md. */
 export interface Fingerprint {
-  modelVersion: string;
-  sourceFile: string;
-  sourceDate: string;
-  sourceSha256: string;
-  etlVersion: string;
-  structuralSignature: string;
-  display: string; // e.g. "Model v.ab12cd34 · source MACC_KZ_2026-05-29.xlsx"
+  modelVersion: string; // <country>-<12 hex of sha256(inputsSha256 + curveSha256)>
+  country: string;
+  sourceFile: string; // where the measures were read from (supabase:measures+graph)
+  sourceDate: string; // ISO date of that read
+  horizonYear: number;
+  baselineYear: number;
+  baselineSource: string;
+  inputsSha256: string; // library + published measure documents (key-sorted JSON)
+  curveSha256: string; // baked bars (model.data.json projects)
+  publishedMeasures: string[];
+  previewMeasures: string[];
+  excelProvenance: {
+    file: string;
+    sha256: string;
+    sourceDate: string;
+    excelVersion: string; // the workbook's own id (xlsx-…), never the model version
+    role: string;
+  };
+  display: string;
 }
 
 // Sector palette + EN labels are overridden by the ETL's translation overlay,

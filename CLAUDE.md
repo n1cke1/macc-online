@@ -5,7 +5,7 @@ Guidance for Claude Code (and human contributors) working in this repo.
 ## What this is
 
 An **open, interactive, online MACC** (Marginal Abatement Cost Curve) tool for **Kazakhstan**, built
-from an existing Excel model (`MACC_KZ_29052026_rev.xlsx`). Anonymous users view a modern MACC chart,
+from an existing Excel model (`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`). Anonymous users view a modern MACC chart,
 drill into projects, and **live-recalculate** by changing global assumptions (coal/gas/electricity price,
 WACC). Signed-in experts (LinkedIn / Google / email) leave **anchored review comments**. Bilingual
 **RU (primary) + EN**.
@@ -27,7 +27,7 @@ the first deliverable). The full approved plan is the source of truth for scope 
    verifiable, not a black box. The Excel workbook + `scripts/etl.py` stay as the **provenance artifact**
    the seed was derived from (not in the build path; `npm run etl` regenerates the Excel-sourced JSON for cross-checking).
 3. **Honest framing.** It's a **scenario explorer, not a forecast** (prominent banner); every view is tied
-   to a **dated, fingerprinted model version**.
+   to a **dated, fingerprinted model version** — one `modelVersion` across the curve files, see `TRUST.md`.
 
 See `~/.claude/plans/macc-twinkly-dove.md` for the detailed rationale; design philosophy is also mirrored
 in Claude's project memory (`MEMORY.md`).
@@ -44,7 +44,7 @@ in Claude's project memory (`MEMORY.md`).
 - **Hosting:** **Cloudflare Pages** for the static core (free, unlimited bandwidth); GitHub Pages for the
   published artifacts. Runs at **$0/month** on free tiers; only optional cost is a custom domain (~$12/yr).
 
-## The data model (the crux) — `MACC_KZ_29052026_rev.xlsx`, 3 sheets
+## The data model (the crux) — `docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`, 3 sheets
 
 - **MACC** — curve table `A5:K32`: header row 5, **26 projects rows 6–31**, totals row 32. Columns:
   A sector(IPCC) · B id(1–26) · C variant · D name(RU) · E CAPEX(mUSD) · F OPEX(mUSD/yr, signed) ·
@@ -69,7 +69,7 @@ Sanity totals: total abatement ≈ 214,353 kt, weighted-avg MAC ≈ 95.6 USD/t (
 ## Planned layout (greenfield — most of this is not created yet)
 
 ```
-scripts/etl.py                 # xlsx → data/<country>/{workbook.engine.json, model.data.json} + fingerprint
+scripts/etl.py                 # xlsx → data/<country>/{workbook.engine.json, model.excel.json} (provenance)
 data/kz/*.json                 # first dataset; PUBLISHED for verification. Country-agnostic: data/<country>/
 src/lib/calc/                  # ONLY module importing HyperFormula: types, recalc(), modelVersion, golden test
 src/lib/export/                # scenario→JSON, curve→SVG/CSV, measures→CSV
@@ -92,7 +92,8 @@ supabase/{migrations,functions}/
   **skips** and keeps the committed snapshot, so builds never depend on backend reachability. `npm run build`
   runs this automatically via the `prebuild` hook ⇒ an MCP/editor measure edit shows on the curve after a rebuild.
 - **ETL (provenance artifact, NOT in the build path):** `py scripts/etl.py` → regenerates the
-  Excel-sourced `data/kz/{workbook.engine.json, model.data.json, fingerprint.json}` for cross-checking
+  Excel-sourced `data/kz/{workbook.engine.json, model.excel.json}` (Excel id `excelVersion`, never the
+  model version) for cross-checking
   the bake against the original workbook; `--check` verifies vs the Excel cached values without writing.
   EN labels live in the editable overlay `scripts/translations.en.json`.
 - **App:** Next.js 15 (App Router, **static export** `output: 'export'`) + Tailwind + next-intl `/[locale]`

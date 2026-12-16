@@ -8,7 +8,7 @@
 // over from the existing dataset — they are app config, not curve data.
 //
 //   npx tsx scripts/bake-from-supabase.ts --check   # report + parity, no write
-//   npx tsx scripts/bake-from-supabase.ts           # write model.data.json + fingerprint
+//   npx tsx scripts/bake-from-supabase.ts           # write model.data.json, bundles, fingerprint.json
 //   npx tsx scripts/bake-from-supabase.ts --offline # rebake from the committed bundle (no network)
 //
 // `--offline` re-runs the same bake over the measure documents + library already committed
@@ -26,7 +26,8 @@ import { loadLibrary, loadMeasures } from '../src/lib/measure/load-supabase';
 import { compute } from '../src/lib/measure/compute';
 import { validate } from '../src/lib/measure/validate';
 import type { Library, Measure } from '../src/lib/measure/schema';
-import type { Assumption, Dataset, MaccPoint } from '../data/schema';
+import type { Assumption, Dataset, Fingerprint, MaccPoint } from '../data/schema';
+import { computeModelVersion } from './model-version';
 
 const REPO = new URL('..', import.meta.url);
 const country = 'kz';
@@ -281,11 +282,9 @@ async function main(): Promise<number> {
   console.log(`  per-measure scalar mismatches (shared ids): ${mismatches}`);
   for (const l of lines) console.log(l);
 
-  const hash = createHash('sha256')
-    .update(JSON.stringify({ measures: published.map((m) => m.id).sort(), indicators: library.indicators }))
-    .digest('hex')
-    .slice(0, 12);
-  const modelVersion = `${country}-sup-${hash}`;
+  // The one model version (W1e): hash of the committed bake inputs + the baked curve. The same
+  // string goes into model.data.json, both bundles and fingerprint.json.
+  const { modelVersion, inputsSha256, curveSha256 } = computeModelVersion(country, library, published, projects);
 
   // Levers + emission-factor assumptions are app config (carried over); the unit-CAPEX
   // panel is regenerated from the library so it edits real technology.capex_ud values.
@@ -338,6 +337,36 @@ async function main(): Promise<number> {
     heldBack,
   };
 
+  // fingerprint.json — the curve's identity card. The Excel workbook is listed as provenance
+  // only; its own id (`excelVersion`) is never presented as the model version.
+  const excel = JSON.parse(readFileSync(new URL(`data/${country}/model.excel.json`, REPO), 'utf8')) as {
+    excelVersion: string;
+    excelFingerprint: { sourceFile: string; sourceSha256: string; sourceDate: string };
+  };
+  const fingerprintPath = new URL(`data/${country}/fingerprint.json`, REPO);
+  const fingerprint: Fingerprint = {
+    modelVersion,
+    country,
+    sourceFile: dataset.meta.sourceFile,
+    sourceDate: dataset.meta.sourceDate,
+    horizonYear: HORIZON_YEAR,
+    baselineYear: BASELINE.year,
+    baselineSource: BASELINE.source,
+    inputsSha256,
+    curveSha256,
+    publishedMeasures: published.map((m) => m.id).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })),
+    previewMeasures: drafts.map((m) => m.id).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })),
+    excelProvenance: {
+      file: `docs/research/macc-kz-2026-05/${excel.excelFingerprint.sourceFile}`,
+      sha256: excel.excelFingerprint.sourceSha256,
+      sourceDate: excel.excelFingerprint.sourceDate,
+      excelVersion: excel.excelVersion,
+      role: 'provenance of the seeded measures; not in the build path; pinned by measure-golden via model.excel.json',
+    },
+    display: `Model ${modelVersion} · abatement in ${HORIZON_YEAR} vs ${BASELINE.year} BTR1 · baked ${dataset.meta.sourceDate}`,
+  };
+  console.log(`modelVersion ${modelVersion} (inputs ${inputsSha256.slice(0, 12)} · curve ${curveSha256.slice(0, 12)})`);
+
   if (checkOnly) {
     console.log('\n--check: no files written.');
     return 0;
@@ -345,6 +374,7 @@ async function main(): Promise<number> {
   writeFileSync(prevPath, JSON.stringify(dataset, null, 2) + '\n', 'utf8');
   writeFileSync(bundlePath, JSON.stringify(bundle, null, 2) + '\n', 'utf8');
   writeFileSync(previewPath, JSON.stringify(preview, null, 2) + '\n', 'utf8');
+  writeFileSync(fingerprintPath, JSON.stringify(fingerprint, null, 2) + '\n', 'utf8');
   console.log(`\nWrote ${prevPath.pathname} — modelVersion ${modelVersion}`);
   console.log(`Wrote ${bundlePath.pathname} — ${onCurve.length} published measures + library`);
   console.log(`Wrote ${previewPath.pathname} — ${drafts.length} drafts (preview, not on the page)`);

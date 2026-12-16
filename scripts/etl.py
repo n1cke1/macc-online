@@ -6,9 +6,13 @@ Reads the source Excel workbook (read-only) and emits, for one country:
   data/<country>/workbook.engine.json  — full formula+literal grid seeding HyperFormula
   data/<country>/model.excel.json      — Excel-cached dataset (Dataset schema); the frozen
                                           provenance reference `measure-golden` pins against.
-                                          The LIVE curve (model.data.json) is baked from
-                                          Supabase by scripts/bake-from-supabase.ts.
-  data/<country>/fingerprint.json       — content hash + structural signature + source date
+                                          Carries the workbook's `excelVersion` + `excelFingerprint`
+                                          (content hash + structural signature + source date).
+                                          The LIVE curve (model.data.json) and its one
+                                          `modelVersion` (fingerprint.json) come from
+                                          scripts/bake-from-supabase.ts, not from here.
+
+Source: docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx (see MANIFEST.md there).
 
 Run:  py scripts/etl.py            (defaults to country=kz, source from CONFIG)
       py scripts/etl.py --check    (verify only, do not write)
@@ -45,7 +49,7 @@ from openpyxl.utils import get_column_letter
 ETL_VERSION = "1"
 SCHEMA_VERSION = 1
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = REPO_ROOT / "MACC_KZ_29052026_rev.xlsx"
+DEFAULT_SOURCE = REPO_ROOT / "docs" / "research" / "macc-kz-2026-05" / "MACC_KZ_29052026_rev.xlsx"
 TRANSLATIONS = REPO_ROOT / "scripts" / "translations.en.json"
 
 SHEET_MACC = "MACC"
@@ -183,17 +187,18 @@ def compute_fingerprint(source: Path, wb_f) -> dict:
     model_hash = hashlib.sha256(
         f"{sha}|{structural}|etl{ETL_VERSION}".encode()
     ).hexdigest()[:12]
-    model_version = f"kz-{model_hash}"
+    # The workbook's own id — NOT the curve's model version (that is the bake's modelVersion).
+    excel_version = f"xlsx-{model_hash}"
     source_date = parse_source_date(source.name)
     return {
-        "modelVersion": model_version,
+        "excelVersion": excel_version,
         "sourceFile": source.name,
         "sourceDate": source_date,
         "sourceSha256": sha,
         "etlVersion": ETL_VERSION,
         "structuralSignature": structural,
         "formulaCount": formula_total,
-        "display": f"Model v.{model_hash} · source MACC_KZ_{source_date}.xlsx",
+        "display": f"Excel source v.{model_hash} · MACC_KZ_{source_date}.xlsx",
     }
 
 
@@ -557,7 +562,7 @@ def run(source: Path, country: str, check_only: bool) -> int:
     totals = build_totals(macc_v, projects)
 
     errors = verify(macc_v, projects, totals)
-    print(f"Model version : {fingerprint['modelVersion']}")
+    print(f"Excel version : {fingerprint['excelVersion']}")
     print(f"Source date   : {fingerprint['sourceDate']}  ({fingerprint['formulaCount']} formula cells)")
     print(f"Projects      : {len(projects)}")
     print(f"Total abatement: {totals['abatementKt']:.1f} kt   (no-regrets {totals['noRegretsAbatementKt']:.0f} kt)")
@@ -577,7 +582,8 @@ def run(source: Path, country: str, check_only: bool) -> int:
     dataset = {
         "schemaVersion": SCHEMA_VERSION,
         "country": country,
-        "modelVersion": fingerprint["modelVersion"],
+        "excelVersion": fingerprint["excelVersion"],
+        "excelFingerprint": fingerprint,
         "meta": {
             "sourceFile": fingerprint["sourceFile"],
             "sourceDate": fingerprint["sourceDate"],
@@ -595,7 +601,7 @@ def run(source: Path, country: str, check_only: bool) -> int:
     engine_doc = {
         "meta": {
             "sourceFile": fingerprint["sourceFile"],
-            "modelVersion": fingerprint["modelVersion"],
+            "excelVersion": fingerprint["excelVersion"],
             "sheetOrder": wb_f.sheetnames,
         },
         "sheets": engine,
@@ -610,7 +616,8 @@ def run(source: Path, country: str, check_only: bool) -> int:
         print(f"  wrote {path.relative_to(REPO_ROOT)}  ({path.stat().st_size:,} bytes)")
 
     print("\nWriting:")
-    dump("fingerprint.json", fingerprint)
+    # fingerprint.json belongs to the bake (the curve's one modelVersion); the workbook's
+    # fingerprint travels inside model.excel.json as `excelFingerprint`.
     # The Excel-cached dataset is the frozen provenance reference (measure-golden's oracle),
     # NOT the live curve — that is baked from Supabase into model.data.json.
     dump("model.excel.json", dataset)

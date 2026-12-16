@@ -101,7 +101,7 @@ supabase functions deploy notify
 The verification artifacts are already in the repo and browsable on GitHub. The curve is now baked
 from the **measure-notation seed** (`data/kz/library/{graph,measures}.seed.json`) via
 `scripts/bake-from-supabase.ts` + the `measure-golden` test (per-measure bit-for-bit parity vs the
-original Excel). The Excel workbook (`MACC_KZ_29052026_rev.xlsx`) + `scripts/etl.py` + `scripts/golden.ts`
+original Excel). The Excel workbook (`docs/research/macc-kz-2026-05/MACC_KZ_29052026_rev.xlsx`) + `scripts/etl.py`
 remain as the **provenance artifact** the seed was derived from (run `npm run etl` to regenerate the
 Excel-sourced JSON for cross-checking), but they are no longer in the build path. If you also want a
 stable GitHub Pages link, enable **Settings → Pages → Deploy from a branch → `main` / root** — but the
