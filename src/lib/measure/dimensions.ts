@@ -6,11 +6,11 @@
 // pure data + dimensional algebra; the formula checker (slice 2+) walks a measure's AST over it.
 //
 // Canonical unit per base: energy=MWh · mass=t · mass_co2=tCO₂e · time=h · currency=USD ·
-// count=1 · area=ha · volume=m³. `scale` converts a value in the unit to the product of those
+// count=1 · area=ha · volume=m³ · length=km. `scale` converts a value in the unit to the product of those
 // canonical bases (value_canonical = value_unit × scale).
 
 export type BaseDim =
-  | 'energy' | 'mass' | 'mass_co2' | 'time' | 'currency' | 'count' | 'area' | 'volume';
+  | 'energy' | 'mass' | 'mass_co2' | 'time' | 'currency' | 'count' | 'area' | 'volume' | 'length';
 
 /** Exponent vector over base dims; an absent key means exponent 0. Scalar = `{}`. */
 export type Dimension = Partial<Record<BaseDim, number>>;
@@ -135,7 +135,7 @@ export function lookupUnit(unit: string): UnitInfo | undefined {
 
 /** The fixed physical basis. A library unit is a vector over THESE — new bases are not authorable. */
 export const BASE_DIMS: readonly BaseDim[] = [
-  'energy', 'mass', 'mass_co2', 'time', 'currency', 'count', 'area', 'volume',
+  'energy', 'mass', 'mass_co2', 'time', 'currency', 'count', 'area', 'volume', 'length',
 ];
 
 /** A unit as a library entity: the unit string + its dimension vector + canonical scale. */
